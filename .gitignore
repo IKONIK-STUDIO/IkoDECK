@@ -1,0 +1,204 @@
+
+# ==========================================
+# Python
+# ==========================================
+
+# Python bytecode and cache directories
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+
+# Python packaging and build outputs
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+
+# Python test and coverage caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Python type checker and linter caches
+.mypy_cache/
+.pyre/
+.ruff_cache/
+.dmypy.json
+.pytype/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+
+# ==========================================
+# ESP32 / PlatformIO / Arduino / ESP-IDF
+# ==========================================
+
+# PlatformIO project build directory
+.pio/
+
+# PlatformIO local configuration
+.platformio/
+
+# ESP-IDF build output
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults.old
+
+# ESP-IDF generated files and directories
+managed_components/
+dependencies.lock
+
+# Arduino build and temporary output
+arduino_build/
+arduino_cache/
+*.ino.eep
+*.ino.hex
+*.ino.with_bootloader.bin
+
+# Compiled firmware binaries and object files
+*.bin
+*.elf
+*.hex
+*.o
+*.a
+*.out
+*.map
+
+# Firmware debugging and crash output
+*.dump
+*.core
+core
+
+
+# ==========================================
+# IDE and Editor Files
+# ==========================================
+
+# Visual Studio Code workspace settings
+.vscode/
+
+# VS Code temporary files
+*.code-workspace
+
+# JetBrains IDE settings
+.idea/
+
+# Eclipse workspace files
+.project
+.classpath
+.settings/
+
+# Vim swap and backup files
+*.swp
+*.swo
+*~
+
+# Temporary editor files
+*.tmp
+*.bak
+*.orig
+
+
+# ==========================================
+# Operating System Files
+# ==========================================
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows metadata
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux desktop metadata
+.directory
+.Trash-*/
+
+
+# ==========================================
+# Secrets and Local Configuration
+# ==========================================
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration files
+*.local.json
+*.local.yaml
+*.local.yml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# SSH private keys
+id_rsa
+id_ed25519
+
+# Local credentials
+secrets/
+credentials.json
+
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+
+# Application and development logs
+*.log
+logs/
+
+# Temporary files
+*.temp
+*.cache
+*.lock.tmp
+
+# Runtime process files
+*.pid
+*.seed
+
+# Backup files
+*.backup
+*.old
+*.save
+
+
+# ==========================================
+# Project-Specific Local Files
+# ==========================================
+
+# Local test output
+test-results/
+coverage/
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Local generated documentation output
+site/
+```
