@@ -1,7 +1,5 @@
 # Temporary Wiring Guide
 
-<badge color="warning">Temporary test configuration - not final</badge>
-
 > **Important:** This document describes the current temporary test wiring of IkoDECK. It is not the final hardware design. Pin assignments, module connections, and power requirements may change during development.
 
 ## 1. Components
