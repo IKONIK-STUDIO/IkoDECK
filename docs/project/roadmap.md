@@ -90,7 +90,7 @@ This document tracks the development phases, milestones, and current status of t
 | :--- | :--- | :--- |
 | Document the project goals and requirements | `docs/` | Done |
 | Document the serial communication protocol | `docs/` | In Progress |
-| Document the bill of materials | `BOM/` | Done |
+| Document the bill of materials | `BOM/` | Planned |
 | Create the security policy | `SECURITY.md` | Done |
 | Create the AI usage policy | `AI_USAGE.md` | Done |
 | Create GitHub issue templates | `.github/` | Done |
