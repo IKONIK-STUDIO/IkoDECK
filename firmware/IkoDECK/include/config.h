@@ -1,5 +1,8 @@
 #pragma once
 
+// SERIAL BAUD RATE
+#define SERIAL_BAUD_RATE 115200
+
 // TFT Display - ILI9488
 
 #define TFT_SCLK 18 // ESP32 GPIO18

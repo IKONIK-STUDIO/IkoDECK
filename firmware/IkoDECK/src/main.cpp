@@ -19,8 +19,6 @@ Storage storage;
 Buttons buttons;
 
 void setup() {
-    Serial.begin(115200);
-
     potentiometers.initialize();
     display.initializeDisplay();
     storage.initializeStorage(display.getDisplaySPI());
