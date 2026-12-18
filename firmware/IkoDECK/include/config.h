@@ -4,7 +4,7 @@
 
 #define TFT_SCLK 18 // ESP32 GPIO18
 #define TFT_MOSI 23 // ESP32 GPIO23
-#define TFT_MISO -1 // Not used
+#define TFT_MISO 19 // ESP32 GPIO19
 #define TFT_CS 17 // ESP32 GPIO17
 #define TFT_DC 4 // ESP32 GPIO4
 #define TFT_RST 22 // ESP32 GPIO22

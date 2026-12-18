@@ -1,7 +1,9 @@
-#include <Arduino.h> // Include the Arduino library for ESP32
+// Include Arduino Library
+#include <Arduino.h>
 
-#include "potentiometers.h" // Include the header file for potentiometer functions
-#include "config.h" // Include the configuration header file for pin definitions
+// Include the libraries
+#include "potentiometers.h"
+#include "config.h"
 
 void Potentiometers::initialize() {
     // Initialize potentiometers pin
