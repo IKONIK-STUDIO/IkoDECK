@@ -144,6 +144,10 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
                 Serial.println("STREAM_DECK_UPDATE_COMPLETE");
             }
         } else {
+            if (error == ImageError::IMAGE_SIZE_INCOMPLETE) {
+                Serial.println("PICTURE_LOSS");
+            }
+
             sendErrorMessage(static_cast<uint8_t>(error) + 10);
         }
 
@@ -195,12 +199,19 @@ void SerialProtocol::handleTransferTimeout(ImageManager& imageManager) {
     if (receiveState == ReceiveState::WAITING_FOR_MESSAGE) return;
 
     if (millis() - lastActivityTime >= SERIAL_IMAGE_TIMEOUT_MS) {
+        bool imageDataIncomplete = receiveState == ReceiveState::RECEIVING_IMAGE && receivedImageBytes < IMAGE_DATA_SIZE;
+
         imageManager.abortImageTransfer();
 
-        sendErrorMessage(5);
+        if (imageDataIncomplete) {
+            // Keep the current image active so the PC can retry it.
+            Serial.println("PICTURE_LOSS");
+        } else {
+            updateActive = false;
+            receivedImageCount = 0;
+        }
 
-        updateActive = false;
-        receivedImageCount = 0;
+        sendErrorMessage(5);
 
         resetReceiveState();
     }
