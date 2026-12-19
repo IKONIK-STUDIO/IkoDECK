@@ -1,151 +1,237 @@
-// Include Arduino Library
 #include <Arduino.h>
-
-// Include the libraries
 #include <SD.h>
+#include <SPI.h>
+#include <cstdlib>
 
-// Include the header file
 #include "storage.h"
+#include "serial_protocol.h"
 #include "config.h"
 
-void Storage::initializeStorage(SPIClass& spi) {
-    // Initialize the SD card with the provided SPI instance and chip select pin
-    if (!SD.begin(SD_CS, spi)) Serial.println("ERROR: MicroSD initialization failed!");
-}
+extern SerialProtocol serialProtocol;
 
-void Storage::createImagesDirectory() {
-    SD.mkdir("/images"); // Create the "images" directory on the SD card
-}
+bool Storage::initializeStorage(SPIClass& spi) {
+    if (!SD.begin(SD_CS, spi)) {
+        serialProtocol.sendErrorMessage(17);
 
-void Storage::createPicture(const char* fileName, const uint8_t* imageData, size_t dataSize) {
-    // Construct the full path for the image file
-    String path = "/images/";
-    path += fileName;
-    path += ".png";
-
-    File image = SD.open(path.c_str(), FILE_WRITE); // Open the image file for writing
-
-    // Check if the file was opened successfully
-    if (!image) {
-        Serial.println("ERROR: Failed to create PNG!");
-        return;
+        isInitialized = false;
+        return false;
     }
 
-    image.write(imageData, dataSize); // Write the image data to the file
-    image.close(); // Close the file after writing
+    isInitialized = true;
+
+    return true;
 }
 
-void Storage::clearImagesDirectory() {
-    File root = SD.open("/images"); // Open the "images" directory on the SD card
-
-    // Check if the directory was opened successfully and if it is a directory
-    if (!root || !root.isDirectory()) {
-        Serial.println("ERROR: Failed to open images directory!");
-        return;
+bool Storage::createImagesDirectory() {
+    if (!isInitialized) {
+        serialProtocol.sendErrorMessage(18);
+        return false;
     }
 
-    File entry = root.openNextFile(); // Open the first file in the "images" directory
+    if (SD.exists("/images")) {
+        File directory = SD.open("/images");
 
-    // Loop through all files in the "images" directory and remove them
-    while (entry) {
-        String filename = "/images/" + String(entry.name()); // Construct the full path for the file
-
-        // Check if the entry is a file (not a directory) and remove it
-        if (!entry.isDirectory()) {
-            entry.close();
-            SD.remove(filename.c_str());
-        } else {
-            entry.close();
+        if (directory && directory.isDirectory()) {
+            directory.close();
+            return true;
         }
 
-        entry = root.openNextFile(); // Open the next file in the "images" directory
+        if (directory) {
+            directory.close();
+        }
+
+        return false;
     }
 
-    root.close(); // Close the "images" directory after clearing all files
+    if (!SD.mkdir("/images")) {
+        serialProtocol.sendErrorMessage(19);
+        return false;
+    }
+
+    return true;
+}
+
+bool Storage::createPicture(const char* fileName, const uint8_t* imageData, size_t dataSize) {
+    if (!isInitialized) {
+        serialProtocol.sendErrorMessage(18);
+        return false;
+    }
+
+    if (fileName == nullptr || imageData == nullptr || dataSize == 0) {
+        serialProtocol.sendErrorMessage(20);
+        return false;
+    }
+
+    String path = "/images/";
+    path += fileName;
+    path += ".rgb565";
+
+    if (SD.exists(path.c_str())) {
+        if (!SD.remove(path.c_str())) {
+            serialProtocol.sendErrorMessage(21);
+            return false;
+        }
+    }
+
+    File image = SD.open(path.c_str(), FILE_WRITE);
+
+    if (!image) {
+        serialProtocol.sendErrorMessage(22);
+        return false;
+    }
+
+    size_t bytesWritten = image.write(imageData, dataSize);
+    image.close();
+
+    if (bytesWritten != dataSize) {
+        SD.remove(path.c_str());
+        serialProtocol.sendErrorMessage(23);
+        return false;
+    }
+
+    return true;
+}
+
+bool Storage::clearImagesDirectory() {
+    if (!isInitialized) {
+        serialProtocol.sendErrorMessage(18);
+        return false;
+    }
+
+    File root = SD.open("/images");
+
+    if (!root || !root.isDirectory()) {
+        serialProtocol.sendErrorMessage(24);
+        return false;
+    }
+
+    File entry = root.openNextFile();
+
+    while (entry) {
+        String path = "/images/";
+        path += entry.name();
+
+        bool isDirectory = entry.isDirectory();
+        entry.close();
+
+        if (isDirectory) {
+            root.close();
+            serialProtocol.sendErrorMessage(25);
+            return false;
+        }
+
+        if (!SD.remove(path.c_str())) {
+            root.close();
+            serialProtocol.sendErrorMessage(26);
+            return false;
+        }
+
+        entry = root.openNextFile();
+    }
+
+    root.close();
+
+    return true;
 }
 
 bool Storage::checkSDCardIsEmpty() {
-    File root = SD.open("/"); // Open the root directory of the SD card
+    if (!isInitialized) return false;
 
-    // Check if the root directory was opened successfully and if it is a directory
-    if (!root || !root.isDirectory()) {
-        Serial.println("ERROR: Failed to open root directory!");
-        return;
-    }
+    File root = SD.open("/");
 
-    File entry = root.openNextFile(); // Open the first file in the root directory
+    if (!root || !root.isDirectory()) return false;
 
-    // Check if there is any file in the root directory
-    if (entry) {
-        // Check if the entry is a directory and if its name is "images"
-        if (entry.isDirectory()) return false;
-        else Serial.println("ERROR: Wrong file structure! The first entry in the root directory is not the 'images' directory.");
-        
-        // Close the entry file after checking
-        entry.close();
-    }
+    File entry = root.openNextFile();
+    bool isEmpty = !entry;
 
-    root.close(); // Close the root directory
+    if (entry) entry.close();
+
+    root.close();
+
+    return isEmpty;
 }
 
 bool Storage::checkSDCardFileStructure() {
-    File root = SD.open("/"); // Open the root directory of the SD card
-    File entry = root.openNextFile(); // Open the first file in the root directory
+    if (!isInitialized) return false;
 
-    if (entry.name() == "images") {
-        // Loop through the images directory and check if all files are PNG files
-        for (int i = 0; i < 6; i++) {
-            File image = entry.openNextFile(); // Open the next file in the "images" directory
-            String filename = image.name(); // Get the name of the file
-            
-            // Check if the file name ends with ".png"
-            if (!filename.endsWith(".png")) {
-                Serial.println("ERROR: Found a non-PNG file in the images directory: " + filename);
-                return false;
-            }
-        }
-    } else {
-        Serial.println("ERROR: The first entry in the root directory is not the 'images' directory.");
+    File directory = SD.open("/images");
+
+    if (!directory || !directory.isDirectory()) {
+        serialProtocol.sendErrorMessage(27);
         return false;
     }
 
-    entry.close(); // Close the entry file
-    root.close(); // Close the root directory
+    int imageCount = 0;
+    File entry = directory.openNextFile();
 
-    return true; // Return true if all checks passed
+    while (entry) {
+        if (entry.isDirectory()) {
+            entry.close();
+            directory.close();
+            return false;
+        }
+
+        String filename = entry.name();
+
+        if (!filename.endsWith(".rgb565")) {
+            entry.close();
+            directory.close();
+            return false;
+        }
+
+        imageCount++;
+
+        entry.close();
+        entry = directory.openNextFile();
+    }
+
+    directory.close();
+
+    return imageCount == 6;
 }
 
 bool Storage::readFile(const char* path, uint8_t*& buffer, size_t& fileSize) {
-    File file = SD.open(path, FILE_READ); // Open the file for reading
+    buffer = nullptr;
+    fileSize = 0;
 
-    // Check if the file was opened successfully
+    if (!isInitialized || path == nullptr) return false;
+
+    File file = SD.open(path, FILE_READ);
+
     if (!file) {
-        Serial.println("ERROR: Failed to open file!");
+        serialProtocol.sendErrorMessage(28);
         return false;
     }
 
-    fileSize = file.size(); // Get the size of the file
+    fileSize = file.size();
 
-    buffer = new uint8_t[fileSize]; // Allocate memory for the buffer to hold the file data
-
-    // Check if memory allocation was successful
-    if (!buffer) {
-        Serial.println("ERROR: Memory allocation failed!");
+    if (fileSize == 0) {
         file.close();
+        serialProtocol.sendErrorMessage(29);
         return false;
     }
 
-    size_t bytesRead = file.read(buffer, fileSize); // Read the file data into the buffer
+    buffer = static_cast<uint8_t*>(malloc(fileSize));
 
-    file.close(); // Close the file after reading
+    if (buffer == nullptr) {
+        file.close();
+        fileSize = 0;
 
-    // Check if the entire file was read successfully
+        serialProtocol.sendErrorMessage(30);
+        return false;
+    }
+
+    size_t bytesRead = file.read(buffer, fileSize);
+    file.close();
+
     if (bytesRead != fileSize) {
-        Serial.println("ERROR: Failed to read entire file!");
-        delete[] buffer;
+        free(buffer);
         buffer = nullptr;
+        fileSize = 0;
+
+        serialProtocol.sendErrorMessage(32);
         return false;
     }
 
-    return true; // Return true if the file was read successfully
+    return true;
 }

@@ -1,38 +1,24 @@
-// Include Arduino Library
-#include "Arduino.h"
+#include <Arduino.h>
+#include <cstring>
 
-// Include the header file
 #include "serial_protocol.h"
 #include "config.h"
 #include "image_manager.h"
 
-ImageManager imageManager;
-
 void SerialProtocol::initialize() {
-    Serial.begin(SERIAL_BAUD_RATE); // Initialize the serial communication with the specified baud rate
-    while (!Serial); // Wait for the serial port to be ready
+    Serial.begin(SERIAL_BAUD_RATE);
 
-    // Wait for the Stream Deck to send the initialization message
-    while (!isInitialized) {
-        Serial.println("STREAM_DECK_INITIAL"); // Send the initialization message to the Stream Deck
+    lastActivityTime = millis();
 
-        // Wait for a response from the Stream Deck
-        if (Serial.available()) {
-            String message = Serial.readStringUntil('\n'); // Read the incoming message from the Stream Deck
-
-            if (message == "STREAM_DECK_INITIAL") isInitialized = true; // If the Stream Deck responds with the initialization message, set isInitialized to true
-        }
-    }
+    Serial.println("STREAM_DECK_INITIAL");
 }
 
 void SerialProtocol::sendKeyPress(uint8_t key) {
-    // Send a key press event over the serial connection
     Serial.print("KEY_PRESS_");
     Serial.println(key);
 }
 
 void SerialProtocol::sendPotentiometerValue(uint8_t potNumber, int value) {
-    // Send a potentiometer value event over the serial connection
     Serial.print("POT_");
     Serial.print(potNumber);
     Serial.print("_VALUE_");
@@ -40,20 +26,305 @@ void SerialProtocol::sendPotentiometerValue(uint8_t potNumber, int value) {
 }
 
 void SerialProtocol::sendPotentiometerButtonPress(uint8_t potNumber) {
-    // Send a potentiometer button press event over the serial connection
     Serial.print("POT_");
     Serial.print(potNumber);
     Serial.println("_BUTTON_PRESS");
 }
 
-void SerialProtocol::checkSerial() {
-    if (Serial.available()) {
-        String message = Serial.readStringUntil('\n');
-
-        if (message == "STREAM_DECK_UPDATE") {
-            Serial.println("STREAM_DECK_UPDATE");
-
-            imageManager.beginImageTransfer();
-        }
+void SerialProtocol::checkSerial(ImageManager& imageManager) {
+    if (!isInitialized && millis() - lastActivityTime >= 1000) {
+        Serial.println("STREAM_DECK_INITIAL");
+        lastActivityTime = millis();
     }
+
+    if (receiveState == ReceiveState::RECEIVING_IMAGE) {
+        processImageData(imageManager);
+        handleTransferTimeout(imageManager);
+        return;
+    }
+
+    handleTransferTimeout(imageManager);
+
+    while (Serial.available()) {
+        char incomingByte = Serial.read();
+
+        lastActivityTime = millis();
+
+        if (incomingByte == '\n') {
+            messageBuffer[messageLength] = '\0';
+
+            processMessage(messageBuffer, imageManager);
+
+            messageLength = 0;
+
+            if (receiveState == ReceiveState::RECEIVING_IMAGE) {
+                processImageData(imageManager);
+                return;
+            }
+
+            continue;
+        }
+
+        if (incomingByte == '\r') continue;
+
+        if (messageLength >= sizeof(messageBuffer) - 1) {
+            messageLength = 0;
+            sendErrorMessage(1);
+            continue;
+        }
+
+        messageBuffer[messageLength++] = incomingByte;
+    }
+}
+
+void SerialProtocol::processMessage(const char* message, ImageManager& imageManager) {
+    if (!isInitialized) {
+        if (strcmp(message, "STREAM_DECK_INITIAL") == 0) {
+            Serial.println("STREAM_DECK_INITIAL");
+            isInitialized = true;
+        }
+
+        return;
+    }
+
+    if (strcmp(message, "STREAM_DECK_UPDATE") == 0) {
+        if (receiveState != ReceiveState::WAITING_FOR_MESSAGE) {
+            sendErrorMessage(2);
+            return;
+        }
+
+        imageManager.beginUpdate();
+
+        receivedImageCount = 0;
+        updateActive = true;
+
+        Serial.println("STREAM_DECK_UPDATE");
+        return;
+    }
+
+    if (strcmp(message, "PICTURE_START") == 0) {
+        if (!updateActive || receiveState != ReceiveState::WAITING_FOR_MESSAGE) {
+            sendErrorMessage(2);
+            return;
+        }
+
+        ImageError error = imageManager.beginImageTransfer();
+
+        if (error != ImageError::NONE) {
+            sendErrorMessage(static_cast<uint8_t>(error) + 10);
+            return;
+        }
+
+        receivedImageBytes = 0;
+        receiveState = ReceiveState::RECEIVING_IMAGE;
+        lastActivityTime = millis();
+
+        return;
+    }
+
+    if (strcmp(message, "PICTURE_END") == 0) {
+        if (receiveState != ReceiveState::WAITING_FOR_IMAGE_END) {
+            sendErrorMessage(3);
+            resetReceiveState();
+            imageManager.abortImageTransfer();
+            return;
+        }
+
+        ImageError error = imageManager.finishImageTransfer();
+
+        if (error == ImageError::NONE) {
+            Serial.println("PICTURE_LOSSLESS");
+
+            receivedImageCount++;
+
+            if (receivedImageCount >= TOTAL_IMAGES) {
+                updateActive = false;
+                receivedImageCount = 0;
+
+                Serial.println("STREAM_DECK_UPDATE_COMPLETE");
+            }
+        } else {
+            sendErrorMessage(static_cast<uint8_t>(error) + 10);
+        }
+
+        resetReceiveState();
+        return;
+    }
+
+    sendErrorMessage(4);
+}
+
+void SerialProtocol::processImageData(ImageManager& imageManager) {
+    uint8_t buffer[512];
+
+    while (Serial.available() > 0 && receivedImageBytes < IMAGE_DATA_SIZE) {
+        size_t remainingBytes = IMAGE_DATA_SIZE - receivedImageBytes;
+
+        size_t availableBytes = static_cast<size_t>(Serial.available());
+
+        size_t bytesToRead = availableBytes < sizeof(buffer) ? availableBytes : sizeof(buffer);
+
+        bytesToRead = min(bytesToRead, remainingBytes);
+
+        size_t bytesRead = Serial.read(buffer, bytesToRead);
+
+        if (bytesRead == 0) break;
+
+        ImageError error = imageManager.receiveImageData(buffer, bytesRead);
+
+        if (error != ImageError::NONE) {
+            sendErrorMessage(static_cast<uint8_t>(error) + 10);
+
+            imageManager.abortImageTransfer();
+            resetReceiveState();
+
+            return;
+        }
+
+        receivedImageBytes += bytesRead;
+        lastActivityTime = millis();
+    }
+
+    if (receivedImageBytes == IMAGE_DATA_SIZE) {
+        receiveState = ReceiveState::WAITING_FOR_IMAGE_END;
+        messageLength = 0;
+    }
+}
+
+void SerialProtocol::handleTransferTimeout(ImageManager& imageManager) {
+    if (receiveState == ReceiveState::WAITING_FOR_MESSAGE) return;
+
+    if (millis() - lastActivityTime >= SERIAL_IMAGE_TIMEOUT_MS) {
+        imageManager.abortImageTransfer();
+
+        sendErrorMessage(5);
+
+        updateActive = false;
+        receivedImageCount = 0;
+
+        resetReceiveState();
+    }
+}
+
+void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
+    Serial.print("ERROR: ");
+
+    switch (errorCode) {
+        case 1:
+            Serial.println("Message too long");
+            break;
+
+        case 2:
+            Serial.println("Message received in an invalid state");
+            break;
+
+        case 3:
+            Serial.println("Invalid PICTURE_END");
+            break;
+
+        case 4:
+            Serial.println("Unknown message");
+            break;
+
+        case 5:
+            Serial.println("Image transfer timeout");
+            break;
+
+        case 11:
+            Serial.println("Memory allocation failed");
+            break;
+
+        case 12:
+            Serial.println("Invalid image data");
+            break;
+
+        case 13:
+            Serial.println("Image size exceeded the allowed limit");
+            break;
+
+        case 14:
+            Serial.println("Incomplete image received");
+            break;
+
+        case 15:
+            Serial.println("SD card storage error");
+            break;
+
+        case 16:
+            Serial.println("Invalid image number");
+            break;
+
+        case 17:
+            Serial.println("SD initialization failed");
+            break;
+
+        case 18:
+            Serial.println("SD card not initialized");
+            break;
+
+        case 19:
+            Serial.println("Directory creation failed");
+            break;
+
+        case 20:
+            Serial.println("Invalid file data");
+            break;
+
+        case 21:
+            Serial.println("File removal failed");
+            break;
+
+        case 22:
+            Serial.println("File creation failed");
+            break;
+
+        case 23:
+            Serial.println("File write failed");
+            break;
+
+        case 24:
+            Serial.println("Failed to open images directory");
+            break;
+
+        case 25:
+            Serial.println("Nested directory found");
+            break;
+
+        case 26:
+            Serial.println("File removal failed");
+            break;
+
+        case 27:
+            Serial.println("Images directory missing or inaccessible");
+            break;
+
+        case 28:
+            Serial.println("Failed to open file");
+            break;
+
+        case 29:
+            Serial.println("Empty file");
+            break;
+
+        case 30:
+            Serial.println("Memory allocation failed");
+            break;
+
+        case 32:
+            Serial.println("File read failed");
+            break;
+
+        default:
+            Serial.println("Unknown error code");
+            break;
+    }
+}
+
+void SerialProtocol::resetReceiveState() {
+    receiveState = ReceiveState::WAITING_FOR_MESSAGE;
+
+    receivedImageBytes = 0;
+    messageLength = 0;
+
+    lastActivityTime = millis();
 }

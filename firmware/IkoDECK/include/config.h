@@ -1,7 +1,8 @@
 #pragma once
 
-// SERIAL BAUD RATE
+// SERIAL
 #define SERIAL_BAUD_RATE 115200
+#define SERIAL_IMAGE_TIMEOUT_MS 5000
 
 // TFT Display - ILI9488
 

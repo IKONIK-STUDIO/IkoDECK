@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SPI.h>
+#include <TFT_eSPI.h>
 
 class Display {
 public:
