@@ -29,7 +29,3 @@ if __name__ == "__main__":
         print(f"Possible IkoDECK found on {port}")
     else:
         print("No IkoDECK found, Please check the cable (It must support data transware) , and the drivers")
-
-
-
-         

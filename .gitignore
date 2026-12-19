@@ -3,6 +3,16 @@
 # Python
 # ==========================================
 
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs and dumps
+logs/
+
+# User data
+user_data/
+
 # Python bytecode and cache directories
 __pycache__/
 *.py[cod]
@@ -82,6 +92,7 @@ arduino_cache/
 *.dump
 *.core
 core
+!desktop/core/
 
 
 # ==========================================
