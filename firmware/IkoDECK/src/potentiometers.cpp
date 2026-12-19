@@ -25,18 +25,10 @@ void Potentiometers::update() {
     pot2ButtonPressed = digitalRead(POT_2_BUTTON_PIN) == LOW;
 }
 
-int Potentiometers::getPot1Value() {
-    return pot1Value; // Return pot1Value
-}
+int Potentiometers::getPot1Value() {return pot1Value;} // Return pot1Value
 
-int Potentiometers::getPot2Value() {
-    return pot2Value; // Return pot2Value
-}
+int Potentiometers::getPot2Value() {return pot2Value;} // Return pot2Value
 
-bool Potentiometers::isPot1ButtonPressed() {
-    return pot1ButtonPressed; // Return pot1ButtonPressed
-}
+bool Potentiometers::isPot1ButtonPressed() {return pot1ButtonPressed;} // Return pot1ButtonPressed
 
-bool Potentiometers::isPot2ButtonPressed() {
-    return pot2ButtonPressed; // Return pot2ButtonPressed
-}
+bool Potentiometers::isPot2ButtonPressed() {return pot2ButtonPressed;} // Return pot2ButtonPressed
