@@ -1,4 +1,4 @@
-// Inlclude Arduino Library
+// Include Arduino Library
 #include <Arduino.h>
 
 // Include the header files

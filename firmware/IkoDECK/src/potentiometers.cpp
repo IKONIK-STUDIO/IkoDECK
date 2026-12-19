@@ -30,7 +30,7 @@ int Potentiometers::getPot1Value() {
 }
 
 int Potentiometers::getPot2Value() {
-    return pot2Value; // Return pot2value
+    return pot2Value; // Return pot2Value
 }
 
 bool Potentiometers::isPot1ButtonPressed() {
