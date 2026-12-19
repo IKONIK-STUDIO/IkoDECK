@@ -1,10 +1,13 @@
+// Include Arduino and standard libraries
 #include <Arduino.h>
 #include <cstring>
 
+// Include the project header files
 #include "serial_protocol.h"
 #include "config.h"
 #include "image_manager.h"
 
+// Start serial communication and announce the device
 void SerialProtocol::initialize() {
     Serial.begin(SERIAL_BAUD_RATE);
 
@@ -13,11 +16,13 @@ void SerialProtocol::initialize() {
     Serial.println("STREAM_DECK_INITIAL");
 }
 
+// Send a button press message to the PC
 void SerialProtocol::sendKeyPress(uint8_t key) {
     Serial.print("KEY_PRESS_");
     Serial.println(key);
 }
 
+// Send a potentiometer value to the PC
 void SerialProtocol::sendPotentiometerValue(uint8_t potNumber, int value) {
     Serial.print("POT_");
     Serial.print(potNumber);
@@ -25,32 +30,39 @@ void SerialProtocol::sendPotentiometerValue(uint8_t potNumber, int value) {
     Serial.println(value);
 }
 
+// Send a potentiometer button press message to the PC
 void SerialProtocol::sendPotentiometerButtonPress(uint8_t potNumber) {
     Serial.print("POT_");
     Serial.print(potNumber);
     Serial.println("_BUTTON_PRESS");
 }
 
+// Read and process incoming serial data
 void SerialProtocol::checkSerial(ImageManager& imageManager) {
+    // Repeat the initialization message until the PC responds
     if (!isInitialized && millis() - lastActivityTime >= 1000) {
         Serial.println("STREAM_DECK_INITIAL");
         lastActivityTime = millis();
     }
 
+    // Read image bytes separately from line-based messages
     if (receiveState == ReceiveState::RECEIVING_IMAGE) {
         processImageData(imageManager);
         handleTransferTimeout(imageManager);
         return;
     }
 
+    // Check whether the active image transfer has timed out
     handleTransferTimeout(imageManager);
 
+    // Read incoming line-based messages
     while (Serial.available()) {
         char incomingByte = Serial.read();
 
         lastActivityTime = millis();
 
         if (incomingByte == '\n') {
+            // Process a message after its line ending arrives
             messageBuffer[messageLength] = '\0';
 
             processMessage(messageBuffer, imageManager);
@@ -67,6 +79,7 @@ void SerialProtocol::checkSerial(ImageManager& imageManager) {
 
         if (incomingByte == '\r') continue;
 
+        // Reject messages that exceed the input buffer
         if (messageLength >= sizeof(messageBuffer) - 1) {
             messageLength = 0;
             sendErrorMessage(1);
@@ -77,7 +90,9 @@ void SerialProtocol::checkSerial(ImageManager& imageManager) {
     }
 }
 
+// Handle one complete command from the PC
 void SerialProtocol::processMessage(const char* message, ImageManager& imageManager) {
+    // Complete the device initialization handshake
     if (!isInitialized) {
         if (strcmp(message, "STREAM_DECK_INITIAL") == 0) {
             Serial.println("STREAM_DECK_INITIAL");
@@ -87,6 +102,7 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
         return;
     }
 
+    // Start a new image update session
     if (strcmp(message, "STREAM_DECK_UPDATE") == 0) {
         if (receiveState != ReceiveState::WAITING_FOR_MESSAGE) {
             sendErrorMessage(2);
@@ -102,6 +118,7 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
         return;
     }
 
+    // Begin receiving the next image
     if (strcmp(message, "PICTURE_START") == 0) {
         if (!updateActive || receiveState != ReceiveState::WAITING_FOR_MESSAGE) {
             sendErrorMessage(2);
@@ -122,6 +139,7 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
         return;
     }
 
+    // Finish receiving and save the current image
     if (strcmp(message, "PICTURE_END") == 0) {
         if (receiveState != ReceiveState::WAITING_FOR_IMAGE_END) {
             sendErrorMessage(3);
@@ -155,9 +173,11 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
         return;
     }
 
+    // Report commands that are not recognized
     sendErrorMessage(4);
 }
 
+// Read available image data in bounded chunks
 void SerialProtocol::processImageData(ImageManager& imageManager) {
     uint8_t buffer[512];
 
@@ -166,6 +186,7 @@ void SerialProtocol::processImageData(ImageManager& imageManager) {
 
         size_t availableBytes = static_cast<size_t>(Serial.available());
 
+        // Limit each read to the buffer size and remaining image data
         size_t bytesToRead = availableBytes < sizeof(buffer) ? availableBytes : sizeof(buffer);
 
         bytesToRead = min(bytesToRead, remainingBytes);
@@ -174,6 +195,7 @@ void SerialProtocol::processImageData(ImageManager& imageManager) {
 
         if (bytesRead == 0) break;
 
+        // Pass each received chunk to the image manager
         ImageError error = imageManager.receiveImageData(buffer, bytesRead);
 
         if (error != ImageError::NONE) {
@@ -189,12 +211,14 @@ void SerialProtocol::processImageData(ImageManager& imageManager) {
         lastActivityTime = millis();
     }
 
+    // Wait for the end command after receiving the complete image
     if (receivedImageBytes == IMAGE_DATA_SIZE) {
         receiveState = ReceiveState::WAITING_FOR_IMAGE_END;
         messageLength = 0;
     }
 }
 
+// Handle a timeout during the current image transfer
 void SerialProtocol::handleTransferTimeout(ImageManager& imageManager) {
     if (receiveState == ReceiveState::WAITING_FOR_MESSAGE) return;
 
@@ -217,6 +241,7 @@ void SerialProtocol::handleTransferTimeout(ImageManager& imageManager) {
     }
 }
 
+// Send a user-readable message for the given error code
 void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
     Serial.print("ERROR: ");
 
@@ -331,6 +356,7 @@ void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
     }
 }
 
+// Reset receive tracking before processing the next command
 void SerialProtocol::resetReceiveState() {
     receiveState = ReceiveState::WAITING_FOR_MESSAGE;
 
