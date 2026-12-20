@@ -1,3 +1,4 @@
+from core.terminal_dump import terminal_dump
 from core.picture_upload import upload_picture
 from core.serial_io import update_picture
 from core.auto_find_deck import find_deck
@@ -22,16 +23,9 @@ print("All pictures sent")
 
 port = find_deck()
 if port:
-    ...
+    pass
 
-LOG_DIR = Path(__file__).resolve().parent / "logs"
-LOG_DIR.mkdir(exist_ok=True)
-print(LOG_DIR.resolve())
-def terminal_dump(data):
-    print("===========DUMP===========")
-    print(json.dumps(data, indent = 2, default=str))
-    print("--DUMP END--")
-    print("==========================")
+terminal_dump()
 
 terminal_dump({"ports": port, "status": "test"})
 ser.close()
