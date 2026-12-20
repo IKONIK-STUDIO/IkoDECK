@@ -1,9 +1,8 @@
-from desktop.core.serial_io import key_size
 from pathlib import Path
 from PIL import Image
 import serial
 
-MAX_RETRIES = 3
+MAX_RETRIES = 10
 KEYS = 6
 UPDATE_TOKEN = "STREAM_DECK_UPDATE"
 PICTURE_START = "PICTURE_START"
@@ -11,5 +10,58 @@ PICTURE_END = "PICTURE_END"
 PICTURE_LOSSLESS = "PICTURE_LOSSLESS"
 PICTURE_LOSS = "PICTURE_LOSS"
 
+
 def _write_line(ser: serial.Serial, text: str) -> None:
     ser.write(text.encode("ascii") + b"\n")
+    ser.flush()
+
+
+def _read_line(ser: serial.Serial) -> str:
+    return ser.readline().decode("ascii", errors="replace").script()
+
+
+def image_to_rgb565(path: Path, size: tuple[int, int]) -> bytes:
+    with Image.open(path) as img:
+        data = img.convert("RGB").resize(size, Image.LANCZOS).tobytes()
+
+    out = bytearray(len(data) // 3*2)
+    for i in range(0, len(data), 3):
+        r, g, b = data[i], data[i + 1], data[i + 2]
+        value = ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)
+        j = i // 3*2
+        out[j] = value >> 8
+        out[j + 1] = value & 0xFF
+    return bytes(out)
+
+
+def send_picture(ser: serial.Serial, payload: bytes) -> None:
+    _write_line(ser, PICTURE_START)
+    ser.write(payload)
+    _write_line(ser, PICTURE_END)
+
+
+def update_picture(ser: serial.Serial, image_path: list[Path]) -> None:
+    if len(image_path) != KEYS:
+        raise ValueError(f"Expected {KEYS} picture, got {len(image_path)}")
+
+    _write_line(ser, UPDATE_TOKEN)
+    if _read_line(ser) != UPDATE_TOKEN:
+        raise RuntimeError("DECK did not confirm the update")
+
+    key_size = load_key_size()
+
+    for index, path in enumerate(image_path, start=1):
+        payload = image_to_rgb565(path, key_size)
+
+        for attempt in range(1, MAX_RETRIES + 1):
+            send_picture(ser, payload)
+            reply = _read_line(ser)
+
+            if reply == PICTURE_LOSSLESS:
+                break
+            if reply == PICTURE_LOSS:
+                print(f"Picture {index} lost, resending ({attempt} / {MAX_RETRIES})")
+            else:
+                print(f"Picture {index}: unexpected reply {reply!r}, resending ({attempt} / {MAX_RETRIES})")
+        else:
+            raise RuntimeError(f"Picture {index} failed after {MAX_RETRIES} attempts")
