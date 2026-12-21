@@ -95,7 +95,6 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
     // Complete the device initialization handshake
     if (!isInitialized) {
         if (strcmp(message, "STREAM_DECK_INITIAL") == 0) {
-            Serial.println("STREAM_DECK_INITIAL");
             isInitialized = true;
         }
 
