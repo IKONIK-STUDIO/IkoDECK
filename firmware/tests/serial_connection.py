@@ -4,6 +4,7 @@ from config import SERIAL_PORT, BAUD_RATE, READ_TIMEOUT, COMMAND_TIMEOUT
 
 def openSerial():
     global ser
+
     ser = serial.Serial(
         port = SERIAL_PORT,
         baudrate = BAUD_RATE,

@@ -1,117 +1,115 @@
-import serial
 import time
-from config import SERIAL_PORT, BAUD_RATE, READ_TIMEOUT, COMMAND_TIMEOUT
-from serial_connection import openSerial, closeSerial, ser
+import serial_connection
 
 def con001():
-    openSerial()
-    response = ser.readline()
+    serial_connection.openSerial()
+    response = serial_connection.ser.readline()
 
-    closeSerial()
+    serial_connection.closeSerial()
     return (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL"
 
 def con002():
-    openSerial()
+    serial_connection.openSerial()
 
-    response = ser.readline()
+    response = serial_connection.ser.readline()
     if (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL":
-        ser.write(b"STREAM_DECK_INITIAL\n")
+        serial_connection.ser.write(b"STREAM_DECK_INITIAL\n")
 
         time.sleep(2)
-        if ser.in_waiting > 0:
-            closeSerial()
+        if serial_connection.ser.in_waiting > 0:
+            serial_connection.closeSerial()
             return False
         
-        closeSerial()
+        serial_connection.closeSerial()
         return True
 
-    closeSerial()
+    serial_connection.closeSerial()
     return False
 
 def con003():
-    openSerial()
+    serial_connection.openSerial()
 
-    response = ser.readline()
+    response = serial_connection.ser.readline()
     if (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL":
-        ser.write(b"HELLO\n")
+        serial_connection.ser.write(b"HELLO\n")
     
         time.sleep(2)
-        if ser.in_waiting > 0:
-            closeSerial()
+        if serial_connection.ser.in_waiting > 0:
+            serial_connection.closeSerial()
     
             return True
 
-    closeSerial()
+    serial_connection.closeSerial()
     return False
 
 def con004():
-    openSerial()
-    ser.write(b"HELLO\n")
+    serial_connection.openSerial()
+    serial_connection.ser.write(b"HELLO\n")
 
-    response = ser.readline()
+    response = serial_connection.ser.readline()
     if (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL":
-        ser.write(b"STREAM_DECK_INITIAL\n")
+        serial_connection.ser.write(b"STREAM_DECK_INITIAL\n")
     
         time.sleep(2)
-        if ser.in_waiting > 0:
-            closeSerial()
+        if serial_connection.ser.in_waiting > 0:
+            serial_connection.closeSerial()
     
             return False
 
-        closeSerial()
+        serial_connection.closeSerial()
         return True
 
-    closeSerial()
+    serial_connection.closeSerial()
     return False
 
 def con005():
-    openSerial()
+    serial_connection.openSerial()
 
-    response = ser.readline()
+    response = serial_connection.ser.readline()
     if (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL":
-        ser.write(b"STREAM_DECK_INITIAL\nSTREAM_DECK_INITIAL\n")
+        serial_connection.ser.write(b"STREAM_DECK_INITIAL\nSTREAM_DECK_INITIAL\n")
         time.sleep(3)
 
-        response = ser.readline()
+        response = serial_connection.ser.readline()
         if (response.decode("utf-8", errors="replace").strip()) == "ERROR: Unknown message":
-            closeSerial()
+            serial_connection.closeSerial()
             return True
 
-    closeSerial()
+    serial_connection.closeSerial()
     return False
 
 def con006():
-    openSerial()
+    serial_connection.openSerial()
     time.sleep(3)
-    response = ser.readline()
+    response = serial_connection.ser.readline()
 
-    closeSerial()
+    serial_connection.closeSerial()
     return (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL"
 
 def con007():
-    openSerial()
+    serial_connection.openSerial()
     time.sleep(3)
 
     for i in range(2):
-        response = ser.readline()
+        response = serial_connection.ser.readline()
     
-    closeSerial()
+    serial_connection.closeSerial()
     return (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL"
 
 def con008():
-    openSerial()
+    serial_connection.openSerial()
 
-    response = ser.readline()
+    response = serial_connection.ser.readline()
     if (response.decode("utf-8", errors="replace").strip()) == "STREAM_DECK_INITIAL":
-        ser.write(b"STREAM_DECK_INITIAL\r\n")
+        serial_connection.ser.write(b"STREAM_DECK_INITIAL\r\n")
 
         time.sleep(2)
-        if ser.in_waiting > 0:
-            closeSerial()
+        if serial_connection.ser.in_waiting > 0:
+            serial_connection.closeSerial()
             return False
         
-        closeSerial()
+        serial_connection.closeSerial()
         return True
 
-    closeSerial()
+    serial_connection.closeSerial()
     return False

@@ -1,2 +1,1 @@
-from . import con_test
-from . import pro_test
+from . import con_test, pro_test
