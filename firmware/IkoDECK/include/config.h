@@ -29,10 +29,12 @@
 #define BUTTON_COL_2 26 // ESP32 GPIO26
 #define BUTTON_COL_3 27 // ESP32 GPIO27
 
-// Rotary Potentiometers
+// Rotary Encoders
 
-#define POT_1_PIN 34 // ESP32 GPIO34
-#define POT_2_PIN 35 // ESP32 GPIO35
+#define ENCODER_1_A_PIN 34
+#define ENCODER_1_B_PIN 35
+#define ENCODER_1_BUTTON_PIN 13
 
-#define POT_1_BUTTON_PIN 13 // ESP32 GPIO13
-#define POT_2_BUTTON_PIN 14 // ESP32 GPIO14
+#define ENCODER_2_A_PIN 36
+#define ENCODER_2_B_PIN 39
+#define ENCODER_2_BUTTON_PIN 14
