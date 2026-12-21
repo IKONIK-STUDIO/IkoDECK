@@ -1,10 +1,11 @@
-from tests_suites import con_test, pro_test, upd_test
+from tests_suites import con_test, pro_test, upd_test, img_test
 
 response = input("WELCOME TO IKODECK FIRMWARE TESTER\n" \
 "What test would you like to run?\n" \
 "\t- CON-001 - CON-008\n" \
 "\t- PRO-001 - PRO-015\n" \
-"\t- UPD-001 - UPD-006\n")
+"\t- UPD-001 - UPD-006\n" \
+"\t- IMG-001 - IMG-005")
 
 tests = {
     "CON-001": con_test.con001,
@@ -37,7 +38,13 @@ tests = {
     "UPD-003": upd_test.upd003,
     "UPD-004": upd_test.upd004,
     "UPD-005": upd_test.upd005,
-    "UPD-006": upd_test.upd006
+    "UPD-006": upd_test.upd006,
+
+    "IMG-001": img_test.img001,
+    "IMG-002": img_test.img002,
+    "IMG-003": img_test.img003,
+    "IMG-004": img_test.img004,
+    "IMG-005": img_test.img005
 }
 
 test = tests.get(response)
