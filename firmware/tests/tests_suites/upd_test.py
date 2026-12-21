@@ -6,6 +6,7 @@ from pathlib import Path
 TEST_DATA_DIR = Path(__file__).resolve().parents[1] / "test_data"
 
 def upd001():
+    # SENDING STREAM DECK UPDATE AFTER INITIALIZATION
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
         time.sleep(1)
@@ -19,6 +20,7 @@ def upd001():
     return False
 
 def upd002():
+    # SENDING 2 STREAM DECK UPDATE MESSAGES AFTER INITIALIZATION
     if serial_connection.initialization():
         for i in range(2):
             serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
@@ -33,6 +35,7 @@ def upd002():
     return False
 
 def upd003():
+    # SENDING STREAM DECK UPDATE, PICTURE START, STREAM DECK UPDATE AFTER INITIALIZATION
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
         time.sleep(1)
@@ -50,6 +53,7 @@ def upd003():
     return False
 
 def upd004():
+    # SENDING STREAM DECK UPDATE AFTER INITIALIZION AND A PICTURE
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
         time.sleep(1)
@@ -74,6 +78,7 @@ def upd004():
     return False
 
 def upd005():
+    # WAITING FOR A TIMEOUT AFTER INITIALIZATION AND STREAM DECK UPDATE
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
         time.sleep(7)
@@ -88,6 +93,7 @@ def upd005():
     return False
 
 def upd006():
+    # SENDING ANOTHER STREAM DECK UPDATE AFTER INITIALIZATION AND A SUCCESFULL PICTURE UPDATE
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
         time.sleep(1)

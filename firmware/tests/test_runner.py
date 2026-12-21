@@ -1,5 +1,7 @@
+# IMPORTS
 from tests_suites import con_test, pro_test, upd_test, img_test, str_test
 
+# FANCY CLI INTERFACE
 print("\n" + "=" * 42)
 print("       IKODECK FIRMWARE TESTER")
 print("=" * 42)
@@ -12,6 +14,7 @@ print("  STR-001 - STR-003  | Stress")
 
 response = input("\nTesztazonosító (például CON-001): ").strip().upper()
 
+# DICTIONARY WITH EVERY FUNCTION
 tests = {
     "CON-001": con_test.con001,
     "CON-002": con_test.con002,
@@ -61,6 +64,7 @@ tests = {
     "STR-003": str_test.str003
 }
 
+# FANCY CLI INTERFACE STUFF
 test = tests.get(response)
 if test is None:
     print(f"\nIsmeretlen tesztazonosító: {response}")

@@ -6,6 +6,7 @@ from pathlib import Path
 TEST_DATA_DIR = Path(__file__).resolve().parents[1] / "test_data"
 
 def str001():
+    # SENDING 60 PICTURES FOR STRESS TEST
     if serial_connection.initialization():
         for j in range(10):
             serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
@@ -31,6 +32,7 @@ def str001():
     return False
 
 def str002():
+    # SENDING 300 PICTURES FOR STRESS TEST
     if serial_connection.initialization():
         for j in range(50):
             serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
@@ -56,6 +58,7 @@ def str002():
     return False
 
 def str003():
+    # SENDING 600 PICTURES FOR STRESS TEST
     if serial_connection.initialization():
         for j in range(100):
             serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")

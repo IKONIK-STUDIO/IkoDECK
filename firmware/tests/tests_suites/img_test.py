@@ -3,8 +3,10 @@ import serial_connection
 
 from pathlib import Path
 
+# TEST IMAGE DIRECTORY
 TEST_DATA_DIR = Path(__file__).resolve().parents[1] / "test_data"
 
+# SENDING PICTURE START AFTER INITIALIZATION
 def img001():
     if serial_connection.initialization():
         serial_connection.ser.write(b"PICTURE_START\n")
@@ -18,6 +20,7 @@ def img001():
         serial_connection.closeSerial()
     return False
 
+# SENDING STREAM DECK UPDATE AND PICTURE START AFTER INITIALIZATION
 def img002():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -34,6 +37,7 @@ def img002():
     
     return False
 
+# SENDING 2 PICTURE START MESSAGES AFTER STREAM DECK UPDATE
 def img003():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\nPICTURE_START\n")
@@ -50,6 +54,7 @@ def img003():
 
     return False
 
+# SENDING 6 PICTURES THEN ANOTHER PICTURE START
 def img004():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\n")
@@ -77,6 +82,7 @@ def img004():
     serial_connection.closeSerial()
     return False
 
+# WAITING FOR A TIMEOUT AFTER PICTURE START
 def img005():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -93,6 +99,7 @@ def img005():
 
     return False
 
+# SENDING A WHITE PICTURE
 def img006():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -112,6 +119,7 @@ def img006():
 
     return False
 
+# SENDING A ZERO PICTURE
 def img007():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -131,6 +139,7 @@ def img007():
 
     return False
 
+# SENDING A RANDOM PICTURE
 def img008():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -150,6 +159,7 @@ def img008():
 
     return False
 
+# SENDING A PATTERN PICTURE
 def img009():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
@@ -169,6 +179,7 @@ def img009():
 
     return False
 
+# SENDING AN ALTERNATING PICTURE
 def img010():
     if serial_connection.initialization():
         serial_connection.ser.write(b"STREAM_DECK_UPDATE\nPICTURE_START\n")
