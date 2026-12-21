@@ -84,7 +84,7 @@ def con005():
         time.sleep(3)
 
         response = ser.readline()
-        if (response.decode("utf-8", errors="replace").strip()) == "ERROR: Unkown message":
+        if (response.decode("utf-8", errors="replace").strip()) == "ERROR: Unknown message":
             closeSerial()
             return True
 
