@@ -5,7 +5,7 @@ response = input("WELCOME TO IKODECK FIRMWARE TESTER\n" \
 "\t- CON-001 - CON-008\n" \
 "\t- PRO-001 - PRO-015\n" \
 "\t- UPD-001 - UPD-006\n" \
-"\t- IMG-001 - IMG-005")
+"\t- IMG-001 - IMG-010")
 
 tests = {
     "CON-001": con_test.con001,
@@ -44,7 +44,12 @@ tests = {
     "IMG-002": img_test.img002,
     "IMG-003": img_test.img003,
     "IMG-004": img_test.img004,
-    "IMG-005": img_test.img005
+    "IMG-005": img_test.img005,
+    "IMG-006": img_test.img006,
+    "IMG-007": img_test.img007,
+    "IMG-008": img_test.img008,
+    "IMG-009": img_test.img009,
+    "IMG-010": img_test.img010
 }
 
 test = tests.get(response)
