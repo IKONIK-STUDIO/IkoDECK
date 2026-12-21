@@ -1,12 +1,16 @@
 from tests_suites import con_test, pro_test, upd_test, img_test, str_test
 
-response = input("WELCOME TO IKODECK FIRMWARE TESTER\n" \
-"What test would you like to run?\n" \
-"\t- CON-001 - CON-008\n" \
-"\t- PRO-001 - PRO-015\n" \
-"\t- UPD-001 - UPD-006\n" \
-"\t- IMG-001 - IMG-010\n" \
-"\t- STR-001 - STR-003\n")
+print("\n" + "=" * 42)
+print("       IKODECK FIRMWARE TESTER")
+print("=" * 42)
+print("Elérhető tesztek:")
+print("  CON-001 - CON-008  | Connection")
+print("  PRO-001 - PRO-015  | Protocol")
+print("  UPD-001 - UPD-006  | Update")
+print("  IMG-001 - IMG-010  | Image")
+print("  STR-001 - STR-003  | Stress")
+
+response = input("\nTesztazonosító (például CON-001): ").strip().upper()
 
 tests = {
     "CON-001": con_test.con001,
@@ -58,5 +62,21 @@ tests = {
 }
 
 test = tests.get(response)
-if test is not None:
-    test()
+if test is None:
+    print(f"\nIsmeretlen tesztazonosító: {response}")
+else:
+    print("\n" + "-" * 42)
+    print(f"Teszt futtatása: {response}")
+    print("-" * 42)
+
+    try:
+        passed = test()
+    except Exception as error:
+        print(f"Eredmény: FUTÁSI HIBA — {error}")
+    else:
+        if passed:
+            print("Eredmény: SIKERES")
+        else:
+            print("Eredmény: SIKERTELEN")
+
+    print("-" * 42)
