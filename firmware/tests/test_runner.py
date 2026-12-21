@@ -3,7 +3,7 @@ from tests_suites import con_test, pro_test
 response = input("WELCOME TO IKODECK FIRMWARE TESTER\n" \
 "What test would you like to run?\n" \
 "\t- CON-001 - CON-008\n" \
-"\t- PRO-001 - PRO-008\n")
+"\t- PRO-001 - PRO-015\n")
 
 tests = {
     "CON-001": con_test.con001,
@@ -22,7 +22,14 @@ tests = {
     "PRO-005": pro_test.pro005,
     "PRO-006": pro_test.pro006,
     "PRO-007": pro_test.pro007,
-    "PRO-008": pro_test.pro008
+    "PRO-008": pro_test.pro008,
+    "PRO-009": pro_test.pro009,
+    "PRO-010": pro_test.pro010,
+    "PRO-011": pro_test.pro011,
+    "PRO-012": pro_test.pro012,
+    "PRO-013": pro_test.pro013,
+    "PRO-014": pro_test.pro014,
+    "PRO-015": pro_test.pro015
 }
 
 test = tests.get(response)
