@@ -1,18 +1,7 @@
 import serial
 import time
 from config import SERIAL_PORT, BAUD_RATE, READ_TIMEOUT, COMMAND_TIMEOUT
-
-def openSerial():
-    global ser
-    ser = serial.Serial(
-        port = SERIAL_PORT,
-        baudrate = BAUD_RATE,
-        timeout = READ_TIMEOUT,
-        write_timeout = COMMAND_TIMEOUT
-    )
-
-def closeSerial():
-    ser.close()
+from serial_connection import openSerial, closeSerial, ser
 
 def con001():
     openSerial()
