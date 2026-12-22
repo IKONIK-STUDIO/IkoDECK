@@ -25,7 +25,6 @@ port = find_deck()
 if port:
     pass
 
-terminal_dump()
 
 terminal_dump({"ports": port, "status": "test"})
 ser.close()

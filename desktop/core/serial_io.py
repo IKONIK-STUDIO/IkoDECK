@@ -1,3 +1,4 @@
+from core.picture_upload import load_key_size
 from pathlib import Path
 from PIL import Image
 import serial
@@ -17,7 +18,7 @@ def _write_line(ser: serial.Serial, text: str) -> None:
 
 
 def _read_line(ser: serial.Serial) -> str:
-    return ser.readline().decode("ascii", errors="replace").script()
+    return ser.readline().decode("ascii", errors="replace").strip()
 
 
 def image_to_rgb565(path: Path, size: tuple[int, int]) -> bytes:
@@ -47,7 +48,7 @@ def update_picture(ser: serial.Serial, image_path: list[Path]) -> None:
     _write_line(ser, UPDATE_TOKEN)
     if _read_line(ser) != UPDATE_TOKEN:
         raise RuntimeError("DECK did not confirm the update")
-
+    key_size = load_key_size()
     for index, path in enumerate(image_path, start=1):
         payload = image_to_rgb565(path, key_size)
 

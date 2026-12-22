@@ -14,14 +14,15 @@ DEVICE_LAYOUT = LAYOUT_DIR / "ili9488.json"
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
 def load_key_size() -> tuple[int, int]:
-    if not DEVICE_LAYOUT.is_file:
+    if not DEVICE_LAYOUT.is_file():
         return key_size
 
     try:
-        with open(DEVICE_LAYOUT, encode="utf-8") as f:
+        with open(DEVICE_LAYOUT, encoding="utf-8") as f:
             data = json.load(f)
         w, h = data["key_size_px"]
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+        return int[w], int[h]
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
         print(f"Layout file problem ({e}), using default key size")
         return key_size
 
@@ -50,7 +51,7 @@ def create_default_layout() -> None:
         "version": 1,
         "display": {
             "driver": "ILI9488",
-            "resolution": [430, 320],
+            "resolution": [480, 320],
             "grid": [3, 2],
             "key_size_mm": [20, 20],
         },
