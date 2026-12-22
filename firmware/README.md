@@ -127,7 +127,7 @@ The display uses the ILI9488 driver through TFT_eSPI and is initialized with rot
 
 The Python serial test harness is in `firmware/tests/`. Its dependencies are listed in `firmware/tests/requirements.txt`; the current file lists `pyserial` without a pinned version. The runner is interactive and expects a test ID. It defaults to `COM3` and 115200 baud; port and image parameters are set in `firmware/tests/config.py`.
 
-Setup and run instructions are in [Development Setup](../docs/development/setup.md). These serial tests require a connected device and are separate from compiling the firmware with `pio run`.
+See the [firmware test harness README](tests/README.md) for requirements, configuration, and test IDs. These serial tests require a connected device and are separate from compiling the firmware with `pio run`.
 
 ## Related Documentation
 
