@@ -34,11 +34,11 @@ void RotaryEncoders::update() {
         encoder2Position
     );
 
-    encoder1ButtonPressed = digitalRead(ENCODER_1_A_PIN) == LOW;
-    encoder2ButtonPressed = digitalRead(ENCODER_2_A_PIN) == LOW;
+    encoder1ButtonPressed = digitalRead(ENCODER_1_BUTTON_PIN) == LOW;
+    encoder2ButtonPressed = digitalRead(ENCODER_2_BUTTON_PIN) == LOW;
 }
 
-void RotaryEncoders::updateEncoder(uint8_t pinA, uint8_t pinB, uint8_t &lastState, int8_t transition, int &position) {
+void RotaryEncoders::updateEncoder(uint8_t pinA, uint8_t pinB, uint8_t &lastState, int8_t &transition, int &position) {
     static const int8_t transitionTable[16] = {
         0, -1, 1, 0,
         1, 0, 0, -1,

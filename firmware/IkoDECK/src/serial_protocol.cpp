@@ -91,6 +91,8 @@ void SerialProtocol::checkSerial(ImageManager& imageManager, Display& display) {
     }
 }
 
+const bool SerialProtocol::isUpdateActive() {return updateActive;}
+
 // Handle one complete command from the PC
 void SerialProtocol::processMessage(const char* message, ImageManager& imageManager, Display& display) {
     // Complete the device initialization handshake
@@ -156,10 +158,12 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
             receivedImageCount++;
 
             if (receivedImageCount >= TOTAL_IMAGES) {
-                updateActive = false;
                 receivedImageCount = 0;
 
+                display.clearScreen(5);
                 imageManager.displayAllImages(display);
+
+                updateActive = false;
 
                 Serial.println("STREAM_DECK_UPDATE_COMPLETE");
             }

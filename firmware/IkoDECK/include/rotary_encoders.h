@@ -30,7 +30,7 @@ private:
         uint8_t pinA,
         uint8_t pinB,
         uint8_t &lastState,
-        int8_t transition,
+        int8_t &transition,
         int &position
     );
 };
