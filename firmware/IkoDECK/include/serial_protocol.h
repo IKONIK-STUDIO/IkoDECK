@@ -9,7 +9,7 @@ class SerialProtocol {
 public:
     void initialize();
     void checkSerial(ImageManager& imageManager, Display& display);
-    const bool isUpdateActive();
+    bool isUpdateActive() const;
 
     void sendKeyPress(uint8_t key);
     void sendPotentiometerValue(uint8_t potNumber, int value);

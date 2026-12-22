@@ -91,7 +91,7 @@ void SerialProtocol::checkSerial(ImageManager& imageManager, Display& display) {
     }
 }
 
-const bool SerialProtocol::isUpdateActive() {return updateActive;}
+bool SerialProtocol::isUpdateActive() const {return updateActive;}
 
 // Handle one complete command from the PC
 void SerialProtocol::processMessage(const char* message, ImageManager& imageManager, Display& display) {
@@ -160,7 +160,6 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
             if (receivedImageCount >= TOTAL_IMAGES) {
                 receivedImageCount = 0;
 
-                display.clearScreen(5);
                 imageManager.displayAllImages(display);
 
                 updateActive = false;

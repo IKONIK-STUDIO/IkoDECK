@@ -79,7 +79,7 @@ void Display::drawPicture(uint8_t pictureNum, const uint16_t* imageData) {
             break;
         
         default:
-            break;
+            return;
     }
 
     tft.pushImage(x, y, 131, 131, imageData);
