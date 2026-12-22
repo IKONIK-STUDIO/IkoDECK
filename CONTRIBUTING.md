@@ -90,6 +90,7 @@ Use the repository's `.github/PULL_REQUEST_TEMPLATE.md` when creating a Pull Req
 - GPIO assignments must remain consistent with the wiring documentation.
 - Any GPIO assignment change requires updates to both `firmware/README.md` and `docs/assembly/wiring-guide.md`.
 - Button identification and image handling must remain consistent with the documented device behavior.
+- Rotary encoder messages must remain consistent with `communication-protocol.md` and the desktop interface requirements.
 - Firmware changes must be tested with the relevant hardware whenever possible.
 - Do not introduce undocumented protocol messages or change existing message behavior without coordinating with the desktop application developer.
 
@@ -130,6 +131,7 @@ Examples:
 | :--- | :--- |
 | GPIO assignment change | `firmware/README.md` and `docs/assembly/wiring-guide.md` |
 | Serial protocol change | `communication-protocol.md` and relevant desktop/firmware documentation |
+| New device input or protocol message | `communication-protocol.md` and relevant desktop/firmware documentation |
 | New or modified desktop functionality | Relevant documentation in `docs/` |
 | Component replacement | `BOM/BOM.csv` and relevant hardware documentation |
 | CAD or enclosure modification | Relevant CAD and assembly documentation |

@@ -1,4 +1,3 @@
-
 # Development Roadmap
 
 This document tracks the development phases, milestones, and current status of the IkoDECK project.
@@ -11,6 +10,8 @@ This document tracks the development phases, milestones, and current status of t
 | In Progress | The task is currently being worked on. |
 | Testing | The task has been implemented and is being tested. |
 | Done | The task has been completed. |
+
+Firmware implementation statuses refer to functionality present in the source. Hardware and end-to-end testing are tracked separately.
 
 ## Phase 1: Hardware Design, CAD and PCB
 
@@ -28,12 +29,13 @@ This document tracks the development phases, milestones, and current status of t
 | Task | Component | Status |
 | :--- | :--- | :--- |
 | Set up the ESP32 firmware project | `firmware/` | Done |
-| Implement detection of the six physical buttons | `firmware/` | Planned |
-| Identify individual button presses | `firmware/` | Planned |
-| Implement serial communication | `firmware/` | Planned |
-| Implement image reception | `firmware/` | Planned |
-| Implement image transfer verification responses | `firmware/` | Planned |
-| Display the received images in their assigned areas | `firmware/` | Planned |
+| Implement detection of the six physical buttons | `firmware/` | Done |
+| Identify individual button presses | `firmware/` | Done |
+| Implement two rotary encoders and their push buttons | `firmware/` | Done |
+| Implement serial communication | `firmware/` | Done |
+| Implement image reception | `firmware/` | Done |
+| Implement image transfer verification responses | `firmware/` | Done |
+| Display the received images in their assigned areas | `firmware/` | Done |
 | Test firmware functionality with the hardware | `firmware/` | Planned |
 
 ## Phase 3: Serial Communication Protocol
@@ -45,9 +47,10 @@ This document tracks the development phases, milestones, and current status of t
 | Define the picture transfer sequence (`PICTURE_START` / `PICTURE_END`) | Protocol | Done |
 | Define image transfer verification (`PICTURE_LOSSLESS` / `PICTURE_LOSS`) | Protocol | Done |
 | Define button press messages (`KEY_PRESS_(1-6)`) | Protocol | Done |
-| Finalize byte-level framing and image length handling | Protocol | Planned |
-| Define timeout and retry limits | Protocol | Planned |
-| Agree on serial communication settings | Protocol | Planned |
+| Define rotary encoder messages | Protocol | Done |
+| Finalize byte-level framing and image length handling | Protocol | Done |
+| Define timeout and retry limits | Protocol | In Progress |
+| Agree on serial communication settings | Protocol | Done |
 | Implement and test the protocol on both sides | `desktop/` / `firmware/` | Planned |
 
 ## Phase 4: Python Desktop Application
@@ -65,6 +68,7 @@ This document tracks the development phases, milestones, and current status of t
 | Handle image transfer errors and retransmission | `desktop/` | Planned |
 | Implement configurable executable paths | `desktop/` | Planned |
 | Implement button actions, including application launching | `desktop/` | Planned |
+| Handle rotary encoder position and push-button messages | `desktop/` | Planned |
 | Implement the Discord microphone mute toggle | `desktop/` | Planned |
 | Design and implement the PySide6 graphical interface | `desktop/` | Planned |
 | Test the application on supported operating systems | `desktop/` | Planned |
@@ -89,17 +93,17 @@ This document tracks the development phases, milestones, and current status of t
 | Task | Component | Status |
 | :--- | :--- | :--- |
 | Document the project goals and requirements | `docs/` | Done |
-| Document the serial communication protocol | `docs/` | In Progress |
-| Document the bill of materials | `BOM/` | Planned |
+| Document the serial communication protocol | `docs/` | Done |
+| Document the bill of materials | `BOM/` | Done |
 | Create the security policy | `SECURITY.md` | Done |
 | Create the AI usage policy | `AI_USAGE.md` | Done |
 | Create GitHub issue templates | `.github/` | Done |
 | Create the pull request template | `.github/` | Done |
-| Document hardware assembly and wiring | `docs/` | Planned |
+| Document hardware assembly and wiring | `docs/` | In Progress |
 | Add CAD, PCB and manufacturing source files | `docs/` / Hardware | Planned |
-| Add build documentation and project photographs | `docs/` | Planned |
-| Prepare the final project README | Repository root | Planned |
-| Review and verify the complete documentation | `docs/` | Planned |
+| Add build documentation and project photographs | `docs/` | In Progress |
+| Prepare the final project README | Repository root | In Progress |
+| Review and verify the complete documentation | `docs/` | In Progress |
 
 ---
 

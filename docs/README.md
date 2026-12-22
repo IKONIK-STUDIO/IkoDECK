@@ -12,11 +12,12 @@ Use this page to find the documentation relevant to your role and task.
 2. [Wiring Guide](assembly/wiring-guide.md) - Check the current electrical connections and pin assignments.
 3. [Assembly Guide](assembly/assembly-guide.md) - Follow the physical assembly instructions.
 4. [Troubleshooting](assembly/troubleshooting.md) - Diagnose common hardware problems.
+5. [Firmware Installation](usage/installation.md#esp32-firmware-installation) - Build and upload the firmware to the ESP32.
 
 ### For Users
 
 1. [System Overview](architecture/system-overview.md) - Learn how the device and desktop application work together.
-2. [Installation Guide](usage/installation.md) - Learn how to install and configure the software.
+2. [Desktop Application Installation](usage/installation.md#desktop-application-installation) - Check the desktop application's planned installation steps and current status.
 3. [User Guide](usage/user-guide.md) - Learn how to use and configure IkoDECK.
 
 ### For Developers
@@ -32,7 +33,7 @@ Use this page to find the documentation relevant to your role and task.
 For developers and contributors who need to understand the internal structure and communication of IkoDECK.
 
 - [System Overview](architecture/system-overview.md) - Explains the main components of IkoDECK and how they work together.
-- [Communication Protocol](architecture/communication-protocol.md) - Documents the serial communication messages and data exchange between the ESP32 and desktop application.
+- [Communication Protocol](architecture/communication-protocol.md) - Documents the serial messages for image transfer, buttons, and rotary encoders.
 
 ## Assembly and Hardware (`assembly/`)
 
@@ -68,7 +69,7 @@ For developers who need information about external resources, libraries, depende
 
 For people installing, configuring, and using IkoDECK.
 
-- [Installation Guide](usage/installation.md) - Explains how to install and prepare the desktop application.
+- [Desktop Application Installation](usage/installation.md) - Defines the planned end-user installation topics; details are in progress.
 - [User Guide](usage/user-guide.md) - Describes how to configure the six buttons and use the device's available functions.
 
 ---

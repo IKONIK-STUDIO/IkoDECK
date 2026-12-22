@@ -1,4 +1,3 @@
-
 # IkoDECK Communication Protocol
 
 **Status:** Draft  
@@ -16,10 +15,10 @@ The protocol uses a serial connection between the PC and the DECK.
 
 The two sides have different responsibilities:
 
-- **PC:** Discovers the device, initiates communication, sends display images, and receives button-press notifications.
-- **DECK:** Responds to initialization, receives display images, checks whether image data was received completely, and reports physical button presses.
+- **PC:** Discovers the device, initiates communication, sends display images, and receives button and rotary input notifications.
+- **DECK:** Responds to initialization, receives display images, reports image-transfer results, and sends physical input notifications.
 
-The exact serial communication settings have not yet been specified.
+Communication uses serial at 115200 baud. Text messages end with a newline (`\n`); the firmware ignores carriage returns (`\r`).
 
 ## 3. Message Definitions
 
@@ -38,7 +37,7 @@ The message names below are written exactly as currently defined.
 1. The PC scans the available serial ports, looking for the value `STREAM_DECK_INITIAL`.
 2. When the PC detects this value, it sends `STREAM_DECK_INITIAL` back to the DECK.
 
-The exact timing, message framing, and behavior when initialization fails have not yet been specified.
+The DECK repeats its initialization message while waiting for the PC response.
 
 ### 3.2 Picture Update Handshake and Transfer
 
@@ -77,8 +76,11 @@ This process is repeated until all six images have been transferred.
 | `PICTURE_END` | PC -> DECK | Marks the end of the image transfer. |
 | `PICTURE_LOSSLESS` | DECK -> PC | Indicates that the image data was received completely. |
 | `PICTURE_LOSS` | DECK -> PC | Indicates that the image data was not received completely. The PC must resend it. |
+| `STREAM_DECK_UPDATE_COMPLETE` | DECK -> PC | Indicates that all six images have been received. |
 
-The exact image encoding and the method used by the DECK to determine whether all data arrived have not yet been specified.
+Each image is a 131 × 131 pixel RGB565 image, with the high byte sent first for each pixel. The PC sends exactly 34,322 bytes per image, followed by the `PICTURE_END` message. The DECK's image-transfer inactivity timeout is 5 seconds. The PC must wait for the corresponding image result before sending the next image.
+
+`PICTURE_LOSS` indicates that the DECK did not receive the full image payload before its transfer timeout. The PC should resend that image. Other failures are reported with an `ERROR: ...` message and do not indicate that the image should be treated as successfully transferred.
 
 ### 3.4 Key Press
 
@@ -92,21 +94,27 @@ The DECK sends a message identifying which of the six buttons was pressed.
 
 The number identifies the button, from 1 to 6. The PC receives this notification and handles the corresponding configured action.
 
-The exact message representation and timing requirements have not yet been specified.
+Messages are newline-terminated. The firmware sends a press notification when a button is pressed; it does not send a release notification.
+
+### 3.5 Rotary Encoder Events
+
+The DECK reports changes from its two rotary encoders and press events from their push buttons.
+
+| Message format | Direction | Meaning |
+|---|---|---|
+| `POT_1_VALUE_<integer>` | DECK -> PC | Rotary encoder 1 position changed. |
+| `POT_2_VALUE_<integer>` | DECK -> PC | Rotary encoder 2 position changed. |
+| `POT_1_BUTTON_PRESS` | DECK -> PC | Rotary encoder 1 button pressed. |
+| `POT_2_BUTTON_PRESS` | DECK -> PC | Rotary encoder 2 button pressed. |
+
+As with the six matrix buttons, encoder button release events are not sent. The desktop application must recognize these messages to support the rotary controls.
 
 ## 4. Pending Protocol Decisions
 
 The following details must be agreed upon before the protocol can be considered fully specified:
 
-- Serial communication settings, including baud rate.
-- Exact message framing and how the receiver identifies message boundaries.
-- How the length of the image data is determined.
-- Exact representation of each message on the serial connection, including whether messages use line endings or another delimiter.
-- Image format and requirements for the transferred image data.
-- How the DECK determines that all image data has arrived.
-- Maximum resend attempts and timeout behavior.
-- Whether the PC waits for confirmation after each image before sending the next one.
-- Exact representation of `KEY_PRESS_(1-6)`.
+- Maximum resend attempts and desktop-side timeout behavior.
+- Desktop-side actions assigned to the rotary encoder messages.
 
 Until these decisions are agreed upon, implementations must not assume values or behavior that are not defined in this document.
 
