@@ -3,11 +3,12 @@
 #include <Arduino.h>
 
 class ImageManager;
+class Display;
 
 class SerialProtocol {
 public:
     void initialize();
-    void checkSerial(ImageManager& imageManager);
+    void checkSerial(ImageManager& imageManager, Display& display);
 
     void sendKeyPress(uint8_t key);
     void sendPotentiometerValue(uint8_t potNumber, int value);
@@ -35,7 +36,7 @@ private:
 
     unsigned long lastActivityTime = 0;
 
-    void processMessage(const char* message, ImageManager& imageManager);
+    void processMessage(const char* message, ImageManager& imageManager, Display& display);
 
     void processImageData(ImageManager& imageManager);
 

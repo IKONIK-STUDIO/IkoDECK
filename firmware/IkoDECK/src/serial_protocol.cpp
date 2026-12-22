@@ -6,6 +6,7 @@
 #include "serial_protocol.h"
 #include "config.h"
 #include "image_manager.h"
+#include "display.h"
 
 // Start serial communication and announce the device
 void SerialProtocol::initialize() {
@@ -38,7 +39,7 @@ void SerialProtocol::sendPotentiometerButtonPress(uint8_t potNumber) {
 }
 
 // Read and process incoming serial data
-void SerialProtocol::checkSerial(ImageManager& imageManager) {
+void SerialProtocol::checkSerial(ImageManager& imageManager, Display& display) {
     // Repeat the initialization message until the PC responds
     if (!isInitialized && millis() - lastActivityTime >= 1000) {
         Serial.println("STREAM_DECK_INITIAL");
@@ -65,7 +66,7 @@ void SerialProtocol::checkSerial(ImageManager& imageManager) {
             // Process a message after its line ending arrives
             messageBuffer[messageLength] = '\0';
 
-            processMessage(messageBuffer, imageManager);
+            processMessage(messageBuffer, imageManager, display);
 
             messageLength = 0;
 
@@ -91,7 +92,7 @@ void SerialProtocol::checkSerial(ImageManager& imageManager) {
 }
 
 // Handle one complete command from the PC
-void SerialProtocol::processMessage(const char* message, ImageManager& imageManager) {
+void SerialProtocol::processMessage(const char* message, ImageManager& imageManager, Display& display) {
     // Complete the device initialization handshake
     if (!isInitialized) {
         if (strcmp(message, "STREAM_DECK_INITIAL") == 0) {
@@ -157,6 +158,8 @@ void SerialProtocol::processMessage(const char* message, ImageManager& imageMana
             if (receivedImageCount >= TOTAL_IMAGES) {
                 updateActive = false;
                 receivedImageCount = 0;
+
+                imageManager.displayAllImages(display);
 
                 Serial.println("STREAM_DECK_UPDATE_COMPLETE");
             }
