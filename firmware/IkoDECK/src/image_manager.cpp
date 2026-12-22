@@ -111,6 +111,54 @@ void ImageManager::abortImageTransfer() {
     isReceiving = false;
 }
 
+void ImageManager::displayAllImages(Display& display) {
+    char fileName[32];
+    uint8_t* buffer = nullptr;
+    uint16_t* pixelData = nullptr;
+    size_t fileSize = 0;
+
+    display.clearScreen(1);
+
+    for (int j = 0; j < 6; j++) {
+        snprintf(
+            fileName,
+            sizeof(fileName),
+            "/images/img%u.rgb565",
+            static_cast<unsigned>(j + 1)
+        );
+
+        if (!storage.readFile(fileName, buffer, fileSize)){
+            return;
+        }
+
+        if (fileSize != IMAGE_DATA_SIZE) {
+            free(buffer);
+            return;
+        }
+
+        pixelData = static_cast<uint16_t*>(malloc(IMAGE_DATA_SIZE));
+
+        if (pixelData == nullptr) {
+            free(buffer);
+            return;
+        }
+
+        for (size_t i = 0; i < IMAGE_DATA_SIZE / 2; i++) {
+            uint16_t pixel = (static_cast<uint16_t>(buffer[i * 2]) << 8) | buffer[i * 2 + 1];
+
+            pixelData[i] = pixel;
+        }
+
+        display.drawPicture(j + 1, pixelData);
+        
+        free(pixelData);
+        pixelData = nullptr;
+
+        free(buffer);
+        buffer = nullptr;
+    }
+}
+
 // Free the image buffer when it has been allocated
 void ImageManager::releaseImageMemory() {
     if (imageData != nullptr) {

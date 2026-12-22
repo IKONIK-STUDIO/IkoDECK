@@ -2,7 +2,10 @@
 
 #include <Arduino.h>
 
+#include "display.h"
+
 class Storage;
+class Display;
 
 constexpr size_t IMAGE_WIDTH = 131;
 constexpr size_t IMAGE_HEIGHT = 131;
@@ -29,12 +32,12 @@ public:
     void beginUpdate();
 
     ImageError beginImageTransfer();
-
     ImageError receiveImageData(const uint8_t* data, size_t length);
-
     ImageError finishImageTransfer();
 
     void abortImageTransfer();
+
+    void displayAllImages(Display& display);
 
     ImageError getLastError() const;
 
