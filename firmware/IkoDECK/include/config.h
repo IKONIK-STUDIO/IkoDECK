@@ -22,7 +22,7 @@
 
 // Button Matrix
 
-#define BUTTON_ROW_1 32 // ESP32 GPIO32
+#define BUTTON_ROW_1 5 // ESP32 GPIO5
 #define BUTTON_ROW_2 33 // ESP32 GPIO33
 
 #define BUTTON_COL_1 25 // ESP32 GPIO25
