@@ -22,7 +22,7 @@ The following assignments match the current firmware configuration.
 | :--- | :--- | :--- |
 | `GPIO18` | TFT / MicroSD | Shared SPI SCK |
 | `GPIO23` | TFT / MicroSD | Shared SPI MOSI |
-| `GPIO19` | TFT / MicroSD | Shared SPI MISO |
+| `GPIO19` | MicroSD module | SPI MISO (SD DO) |
 | `GPIO17` | TFT display | CS |
 | `GPIO4` | TFT display | DC |
 | `GPIO22` | TFT display | RST |
@@ -43,12 +43,12 @@ The following assignments match the current firmware configuration.
 
 The TFT display and MicroSD module use the SPI interface.
 
-The currently assigned shared SPI signals are:
+The display and MicroSD module share the SPI clock and controller-to-device data line:
 
 - `GPIO18` - SCK
 - `GPIO23` - MOSI
 
-Both the TFT and MicroSD module use `GPIO19` for MISO.
+The MicroSD module's `DO/MISO` connects to `GPIO19`. The TFT display's `SDO/MISO` pin is not connected; the display only needs the clock, MOSI, and its control pins for the current write-only use.
 
 Separate chip-select pins are assigned:
 
@@ -60,7 +60,6 @@ Additional TFT control pins:
 - `GPIO4` - DC
 - `GPIO22` - RST
 
-Connect the TFT display's `SDO/MISO` pin to `GPIO19`, shared with the MicroSD module's MISO signal.
 
 ## 4. Six-Button Matrix
 

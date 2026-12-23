@@ -45,7 +45,7 @@ These are the GPIO assignments configured by the firmware. The [temporary wiring
 |---|---:|---|
 | TFT and MicroSD SPI SCLK | 18 | Shared SPI clock |
 | TFT and MicroSD SPI MOSI | 23 | Shared SPI data out |
-| TFT and MicroSD SPI MISO | 19 | Shared SPI data in |
+| MicroSD SPI MISO (DO) | 19 | SD card data out to ESP32; TFT SDO/MISO is not connected |
 | TFT chip select | 17 | TFT_eSPI configuration |
 | TFT data/command | 4 | TFT_eSPI configuration |
 | TFT reset | 22 | TFT_eSPI configuration |
@@ -60,7 +60,7 @@ These are the GPIO assignments configured by the firmware. The [temporary wiring
 | Encoder 2 phase A / phase B | 36 / 39 | `INPUT` |
 | Encoder 2 push button | 14 | `INPUT_PULLUP`; pressed LOW |
 
-GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no internal pull-ups. The encoder phase inputs are configured as plain `INPUT` pins, so their electrical idle levels must be provided by the encoder circuit or wiring. The TFT and MicroSD share SPI signals, including MISO, and use separate chip-select pins.
+GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no internal pull-ups. The encoder phase inputs are configured as plain `INPUT` pins, so their electrical idle levels must be provided by the encoder circuit or wiring. The TFT and MicroSD share SCLK and MOSI and use separate chip-select pins. GPIO19 is connected to the MicroSD module's MISO/DO; the TFT's SDO/MISO pin is left unconnected.
 
 ## Source Layout
 
@@ -77,7 +77,7 @@ GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no interna
 
 ## Startup and Main Loop
 
-At startup the firmware initializes serial communication and sends `STREAM_DECK_INITIAL`. It repeats this message after one second without received serial activity until the PC responds with the same line. It then initializes the encoders, button matrix, display, and SD card, and ensures the `/images` directory exists. If the SD card contains six `.rgb565` files in that directory, the firmware attempts to display the six images.
+At startup the firmware initializes serial communication and sends `STREAM_DECK_INITIAL`. It repeats this message after one second without received serial activity until the PC responds with the same line. It then initializes the encoders, button matrix, display, and SD card, and ensures the `/images` directory exists. The SD startup checks card initialization and FAT mounting before initializing the normal SD filesystem interface. If the SD card contains six `.rgb565` files in that directory, the firmware attempts to display the six images.
 
 Each loop calls the serial protocol handler first. While an image update is active, the loop skips encoder and button sampling so control events are not sent during image reception. Otherwise, the firmware samples both encoders and the button matrix and sends messages for changed positions or new presses.
 
