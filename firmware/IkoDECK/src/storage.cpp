@@ -2,6 +2,7 @@
 #include <Arduino.h>
 #include <SD.h>
 #include <SPI.h>
+#include <sd_diskio.h>
 #include <cstdlib>
 
 // Include the project header files
@@ -13,7 +14,37 @@
 extern SerialProtocol serialProtocol;
 
 // Initialize the SD card using the shared SPI bus
+// Keep the SD card inactive while the display starts using the shared bus
+void Storage::prepareChipSelect() {
+    pinMode(SD_CS, OUTPUT);
+    digitalWrite(SD_CS, HIGH);
+}
+
 bool Storage::initializeStorage(SPIClass& spi) {
+    // Ensure the SPI bus is ready before checking the card
+    if (!spi.begin()) {
+        return false;
+    }
+
+    // Check card communication separately from filesystem mounting
+    uint8_t diagnosticDrive = sdcard_init(SD_CS, &spi, 4000000);
+    if (diagnosticDrive == 0xFF) {
+        return false;
+    }
+
+    // Check that the card's FAT filesystem can be mounted
+    bool diagnosticMount = sdcard_mount(diagnosticDrive, "/sd_diag", 1, false);
+    if (diagnosticMount) {
+        sdcard_unmount(diagnosticDrive);
+    }
+    // Release the temporary diagnostic mount before normal SD initialization
+    sdcard_uninit(diagnosticDrive);
+
+    if (!diagnosticMount) {
+        return false;
+    }
+
+    // Initialize the SD library for the rest of the storage operations
     if (!SD.begin(SD_CS, spi)) {
         serialProtocol.sendErrorMessage(17);
 

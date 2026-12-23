@@ -5,6 +5,7 @@
 
 class Storage {
 public:
+    void prepareChipSelect();
     bool initializeStorage(SPIClass& spi);
     bool createImagesDirectory();
 

@@ -1,11 +1,15 @@
 // Include the TFT display library
 #include <TFT_eSPI.h>
+#include "config.h"
 
 // Include the display class declaration
 #include "display.h"
 
 // Initialize the TFT display and set its rotation
 void Display::initializeDisplay() {
+    // Keep the display deselected until its SPI initialization begins
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, HIGH);
     tft.init();
     tft.setRotation(1);
 }

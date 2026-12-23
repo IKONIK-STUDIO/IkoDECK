@@ -30,6 +30,7 @@ void setup() {
     rotaryEncoders.initialize();
     buttons.initialize();
 
+    storage.prepareChipSelect(); // Keep the SD card deselected before initializing the shared SPI bus
     display.initializeDisplay(); // Initialize the display
 
     // Initialize the storage and create the images directory
