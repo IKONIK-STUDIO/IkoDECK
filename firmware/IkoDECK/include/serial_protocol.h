@@ -10,6 +10,7 @@ public:
     void initialize();
     void checkSerial(ImageManager& imageManager, Display& display);
     bool isUpdateActive() const;
+    bool isInitialized() const;
 
     void sendKeyPress(uint8_t key);
     void sendPotentiometerValue(uint8_t potNumber, int value);
@@ -25,7 +26,7 @@ private:
 
     ReceiveState receiveState = ReceiveState::WAITING_FOR_MESSAGE;
 
-    bool isInitialized = false;
+    bool initialized = false;
     bool updateActive = false;
     
     uint8_t receivedImageCount = 0;

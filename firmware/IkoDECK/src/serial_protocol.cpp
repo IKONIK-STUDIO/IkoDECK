@@ -41,7 +41,7 @@ void SerialProtocol::sendPotentiometerButtonPress(uint8_t potNumber) {
 // Read and process incoming serial data
 void SerialProtocol::checkSerial(ImageManager& imageManager, Display& display) {
     // Repeat the initialization message until the PC responds
-    if (!isInitialized && millis() - lastActivityTime >= 1000) {
+    if (!initialized && millis() - lastActivityTime >= 1000) {
         Serial.println("STREAM_DECK_INITIAL");
         lastActivityTime = millis();
     }
@@ -93,12 +93,14 @@ void SerialProtocol::checkSerial(ImageManager& imageManager, Display& display) {
 
 bool SerialProtocol::isUpdateActive() const {return updateActive;}
 
+bool SerialProtocol::isInitialized() const {return initialized;}
+
 // Handle one complete command from the PC
 void SerialProtocol::processMessage(const char* message, ImageManager& imageManager, Display& display) {
     // Complete the device initialization handshake
-    if (!isInitialized) {
+    if (!initialized) {
         if (strcmp(message, "STREAM_DECK_INITIAL") == 0) {
-            isInitialized = true;
+            initialized = true;
         }
 
         return;

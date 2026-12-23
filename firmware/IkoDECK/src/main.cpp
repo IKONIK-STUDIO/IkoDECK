@@ -54,7 +54,7 @@ void setup() {
 void loop() {
     serialProtocol.checkSerial(imageManager, display);
 
-    if (serialProtocol.isUpdateActive()) {
+    if (serialProtocol.isUpdateActive() || !serialProtocol.isInitialized()) {
         return;
     }
 
