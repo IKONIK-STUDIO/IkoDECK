@@ -58,7 +58,7 @@ These are the GPIO assignments configured by the firmware. The [temporary wiring
 | Encoder 1 phase A / phase B | 34 / 35 | `INPUT` |
 | Encoder 1 push button | 13 | `INPUT_PULLUP`; pressed LOW |
 | Encoder 2 phase A / phase B | 36 / 39 | `INPUT` |
-| Encoder 2 push button | 14 | `INPUT_PULLUP`; pressed LOW |
+| Encoder 2 push button | 21 | `INPUT_PULLUP`; pressed LOW |
 
 GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no internal pull-ups. The encoder phase inputs are configured as plain `INPUT` pins, so their electrical idle levels must be provided by the encoder circuit or wiring. The TFT and MicroSD share SCLK and MOSI and use separate chip-select pins. GPIO19 is connected to the MicroSD module's MISO/DO; the TFT's SDO/MISO pin is left unconnected.
 

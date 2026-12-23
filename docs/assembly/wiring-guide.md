@@ -37,7 +37,7 @@ The following assignments match the current firmware configuration.
 | `GPIO13` | Rotary encoder 1 | Push button |
 | `GPIO36` | Rotary encoder 2 | Phase A |
 | `GPIO39` | Rotary encoder 2 | Phase B |
-| `GPIO14` | Rotary encoder 2 | Push button |
+| `GPIO21` | Rotary encoder 2 | Push button |
 
 ## 3. Display and MicroSD Connections
 
@@ -84,7 +84,7 @@ The row pins are outputs; the firmware drives the active row LOW. The column pin
 | Encoder 1 push button | `GPIO13` |
 | Encoder 2 phase A | `GPIO36` |
 | Encoder 2 phase B | `GPIO39` |
-| Encoder 2 push button | `GPIO14` |
+| Encoder 2 push button | `GPIO21` |
 
 The phase pins are configured as inputs without internal pull-ups. GPIO34, GPIO35, GPIO36, and GPIO39 are input-only pins on the ESP32. The push-button pins use `INPUT_PULLUP` and are active LOW.
 
