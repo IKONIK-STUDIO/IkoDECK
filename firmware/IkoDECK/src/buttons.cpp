@@ -20,7 +20,6 @@ const int cols[3] = {
     BUTTON_COL_3
 };
 
-
 void Buttons::initialize() {
     // Initialize button states
     for (int i = 0; i < 6; i++) {
@@ -40,7 +39,6 @@ void Buttons::initialize() {
         pinMode(cols[i], INPUT_PULLUP);
     }
 }
-
 
 void Buttons::update() {
     for (int row = 0; row < 2; row++) {
@@ -66,7 +64,6 @@ void Buttons::update() {
         digitalWrite(rows[row], HIGH); // Deactivate the current row
     }
 }
-
 
 bool Buttons::isPressed(int buttonNumber) {
     if (buttonNumber < 1 || buttonNumber > 6) return false; // Valid button numbers: 1-6

@@ -3,6 +3,8 @@
 #include "rotary_encoders.h"
 #include "config.h"
 
+#define ENCODER_BUTTON_DEBOUNCE_MS 25
+
 void RotaryEncoders::initialize() {
     pinMode(ENCODER_1_A_PIN, INPUT);
     pinMode(ENCODER_1_B_PIN, INPUT);
@@ -15,6 +17,13 @@ void RotaryEncoders::initialize() {
 
     encoder1LastState = (digitalRead(ENCODER_1_A_PIN) << 1) | digitalRead(ENCODER_1_B_PIN);
     encoder2LastState = (digitalRead(ENCODER_2_A_PIN) << 1) | digitalRead(ENCODER_2_B_PIN);
+
+    encoder1ButtonLastReading = digitalRead(ENCODER_1_BUTTON_PIN) == LOW;
+    encoder2ButtonLastReading = digitalRead(ENCODER_2_BUTTON_PIN) == LOW;
+    encoder1ButtonPressed = encoder1ButtonLastReading;
+    encoder2ButtonPressed = encoder2ButtonLastReading;
+    encoder1ButtonLastChangeTime = millis();
+    encoder2ButtonLastChangeTime = millis();
 }
 
 void RotaryEncoders::update() {
@@ -34,8 +43,27 @@ void RotaryEncoders::update() {
         encoder2Position
     );
 
-    encoder1ButtonPressed = digitalRead(ENCODER_1_BUTTON_PIN) == LOW;
-    encoder2ButtonPressed = digitalRead(ENCODER_2_BUTTON_PIN) == LOW;
+    // Accept button states only after the input remains stable
+    bool encoder1ButtonReading = digitalRead(ENCODER_1_BUTTON_PIN) == LOW;
+    bool encoder2ButtonReading = digitalRead(ENCODER_2_BUTTON_PIN) == LOW;
+
+    if (encoder1ButtonReading != encoder1ButtonLastReading) {
+        encoder1ButtonLastReading = encoder1ButtonReading;
+        encoder1ButtonLastChangeTime = millis();
+    }
+
+    if (encoder2ButtonReading != encoder2ButtonLastReading) {
+        encoder2ButtonLastReading = encoder2ButtonReading;
+        encoder2ButtonLastChangeTime = millis();
+    }
+
+    if (millis() - encoder1ButtonLastChangeTime >= ENCODER_BUTTON_DEBOUNCE_MS) {
+        encoder1ButtonPressed = encoder1ButtonLastReading;
+    }
+
+    if (millis() - encoder2ButtonLastChangeTime >= ENCODER_BUTTON_DEBOUNCE_MS) {
+        encoder2ButtonPressed = encoder2ButtonLastReading;
+    }
 }
 
 void RotaryEncoders::updateEncoder(uint8_t pinA, uint8_t pinB, uint8_t &lastState, int8_t &transition, int &position) {

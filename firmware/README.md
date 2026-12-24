@@ -50,7 +50,7 @@ These are the GPIO assignments configured by the firmware. The [temporary wiring
 | TFT data/command | 4 | TFT_eSPI configuration |
 | TFT reset | 22 | TFT_eSPI configuration |
 | MicroSD chip select | 16 | `SD.begin()` |
-| Button matrix row 1 | 5 | Output; active row driven LOW |
+| Button matrix row 1 | 32 | Output; active row driven LOW |
 | Button matrix row 2 | 33 | Output; active row driven LOW |
 | Button matrix column 1 | 25 | `INPUT_PULLUP` |
 | Button matrix column 2 | 26 | `INPUT_PULLUP` |
@@ -62,7 +62,6 @@ These are the GPIO assignments configured by the firmware. The [temporary wiring
 
 GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no internal pull-ups. The encoder phase inputs are configured as plain `INPUT` pins, so their electrical idle levels must be provided by the encoder circuit or wiring. The TFT and MicroSD share SCLK and MOSI and use separate chip-select pins. GPIO19 is connected to the MicroSD module's MISO/DO; the TFT's SDO/MISO pin is left unconnected.
 
-GPIO5 is an ESP32 strapping pin. The button matrix should not force it to an unintended level during reset or boot.
 
 ## Source Layout
 
@@ -100,7 +99,7 @@ The matrix has two rows and three columns. The firmware scans columns with inter
 
 ### Rotary encoders
 
-The firmware tracks quadrature position changes for both encoders and reads both push buttons as active-low inputs. Position values are sent when they change. Encoder push buttons send press events only.
+The firmware tracks quadrature position changes for both encoders and reads both push buttons as active-low inputs. Push-button states must remain stable for 25 ms before they are accepted, which filters contact bounce. Position values are sent when they change. Encoder push buttons send press events only.
 
 | Event | Message format |
 |---|---|

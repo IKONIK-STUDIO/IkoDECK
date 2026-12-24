@@ -27,7 +27,7 @@ The following assignments match the current firmware configuration.
 | `GPIO4` | TFT display | DC |
 | `GPIO22` | TFT display | RST |
 | `GPIO16` | MicroSD module | CS |
-| `GPIO5` | Button matrix | ROW1 |
+| `GPIO32` | Button matrix | ROW1 |
 | `GPIO33` | Button matrix | ROW2 |
 | `GPIO25` | Button matrix | COL1 |
 | `GPIO26` | Button matrix | COL2 |
@@ -67,7 +67,7 @@ The six physical buttons are arranged in a 2×3 matrix.
 
 | Matrix Signal | ESP32 GPIO |
 | :--- | :--- |
-| ROW1 | `GPIO5` |
+| ROW1 | `GPIO32` |
 | ROW2 | `GPIO33` |
 | COL1 | `GPIO25` |
 | COL2 | `GPIO26` |
@@ -75,7 +75,6 @@ The six physical buttons are arranged in a 2×3 matrix.
 
 The row pins are outputs; the firmware drives the active row LOW. The column pins use `INPUT_PULLUP`. The individual physical button-to-matrix-position mapping is not specified in this document.
 
-`GPIO5` is an ESP32 strapping pin. Keep the button matrix from forcing it to an unintended level while the ESP32 resets or boots.
 
 ## 5. Rotary Encoders
 

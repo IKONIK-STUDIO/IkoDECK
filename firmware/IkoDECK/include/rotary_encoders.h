@@ -19,6 +19,11 @@ private:
 
     bool encoder1ButtonPressed;
     bool encoder2ButtonPressed;
+    bool encoder1ButtonLastReading;
+    bool encoder2ButtonLastReading;
+
+    unsigned long encoder1ButtonLastChangeTime;
+    unsigned long encoder2ButtonLastChangeTime;
 
     uint8_t encoder1LastState;
     uint8_t encoder2LastState;
