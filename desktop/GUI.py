@@ -81,7 +81,7 @@ class DebugWindow(QMainWindow):
         self.log.setMaximumBlockCount(5000)
         self.key_label = QLabel("Last key: -")
         save_btn = QPushButton("Save log")
-        clear_btn = QPushButton("Clear log")
+        clear_btn = QPushButton("Clear terminal")
         status_row = QHBoxLayout()
         status_row.addWidget(self.key_label, 1)
         status_row.addWidget(save_btn)
