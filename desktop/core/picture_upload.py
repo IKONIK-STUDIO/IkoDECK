@@ -3,15 +3,12 @@ import os
 import uuid
 from pathlib import Path
 from PIL import Image
+from tools.config import APP_DATA, ALLOWED_EXTENSION, IMAGES_DIR, LAYOUT_DIR, DEVICE_LAYOUT
 
-ALLOWED_EXTENSION = {".png"}
+
 key_size = (131, 131) #160 x 160 px
-
-APP_DATA = Path(os.getenv("APPDATA", Path.home())) / "IkoDECKapp"
-IMAGES_DIR = APP_DATA / "images"
-LAYOUT_DIR = APP_DATA / "layout"
-DEVICE_LAYOUT = LAYOUT_DIR / "ili9488.json"
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+#app data allowed extensions, images dir, layout dir, device layout
 
 def load_key_size() -> tuple[int, int]:
     if not DEVICE_LAYOUT.is_file():

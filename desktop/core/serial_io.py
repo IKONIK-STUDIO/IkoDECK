@@ -1,16 +1,9 @@
+from tools.config import MAX_RETRIES, KEYS, UPDATE_TOKEN, PICTURE_START, PICTURE_END, PICTURE_LOSS, PICTURE_LOSSLESS
 from core.picture_upload import load_key_size
 from pathlib import Path
 from PIL import Image
 import serial
-
-MAX_RETRIES = 10
-KEYS = 6
-UPDATE_TOKEN = "STREAM_DECK_UPDATE"
-PICTURE_START = "PICTURE_START"
-PICTURE_END = "PICTURE_END"
-PICTURE_LOSSLESS = "PICTURE_LOSSLESS"
-PICTURE_LOSS = "PICTURE_LOSS"
-
+import time
 
 def _write_line(ser: serial.Serial, text: str) -> None:
     ser.write(text.encode("ascii") + b"\n")
@@ -45,9 +38,13 @@ def update_picture(ser: serial.Serial, image_path: list[Path]) -> None:
     if len(image_path) != KEYS:
         raise ValueError(f"Expected {KEYS} picture, got {len(image_path)}")
 
+    log(f"PC: {UPDATE_TOKEN}")
     _write_line(ser, UPDATE_TOKEN)
-    if _read_line(ser) != UPDATE_TOKEN:
-        raise RuntimeError("DECK did not confirm the update")
+    reply = _read_line(ser)
+    log(f"DECK: {reply or '(no reply)'}")
+    if reply != UPDATE_TOKEN:
+        raise RuntimeError("DECK did not comfirm the update")
+
     key_size = load_key_size()
     for index, path in enumerate(image_path, start=1):
         payload = image_to_rgb565(path, key_size)
@@ -55,6 +52,7 @@ def update_picture(ser: serial.Serial, image_path: list[Path]) -> None:
         for attempt in range(1, MAX_RETRIES + 1):
             send_picture(ser, payload)
             reply = _read_line(ser)
+            time.sleep(3)
 
             if reply == PICTURE_LOSSLESS:
                 break

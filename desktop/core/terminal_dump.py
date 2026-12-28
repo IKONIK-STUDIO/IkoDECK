@@ -1,9 +1,7 @@
+from tools.config import LOG_DIR
 from datetime import datetime
 from pathlib import Path
 import json
-
-LOG_DIR = Path(__file__).resolve().parent / "logs"
-
 
 def terminal_dump(data) -> None:
     print("===========DUMP===========")

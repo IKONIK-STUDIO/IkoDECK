@@ -1,6 +1,6 @@
+import time
 import sys
 from pathlib import Path
-
 import serial
 from serial.tools import list_ports
 from PySide6.QtCore import QThread, QTimer, Signal
@@ -8,21 +8,17 @@ from PySide6.QtWidgets import (
     QApplication, QComboBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit,
     QMainWindow, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
-
-from core.picture_upload import upload_picture
+from core.picture_upload import upload_picture, ALLOWED_EXTENSION
 from core.serial_io import update_picture
 from core.terminal_dump import dump_to_file
-
-BAUD = 115200
-KEY_PRESS_PREFIX = "KEY_PRESS_"
-POLL_MS = 50
-IDLE_TIMEOUT = 0.1
-UPDATE_TIMEOUT = 2
+from tools.config import BAUD, KEY_PRESS_PREFIX, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT
+from core.auto_find_deck import find_deck
 
 
 class UpdateWorker(QThread):
     succeeded = Signal()
     failed = Signal(str)
+    line = Signal(str)
 
     def __init__(self, ser: serial.Serial, paths: list[Path]):
         super().__init__()
@@ -31,7 +27,7 @@ class UpdateWorker(QThread):
 
     def run(self):
         try:
-            update_picture(self.ser, self.paths)
+            update_picture(self.ser, self.paths, log=self.line.emit)
             self.succeeded.emit()
         except Exception as e:
             self.failed.emit(f"{type(e).__name__}: {e}")
@@ -121,6 +117,7 @@ class DebugWindow(QMainWindow):
     def refresh_ports(self):
         current = self.port_box.currentText()
         self.port_box.clear()
+        self.port_box.addItem("Auto-find")
         for info in list_ports.comports():
             self.port_box.addItem(info.device)
         idx = self.port_box.findText(current)
@@ -134,16 +131,25 @@ class DebugWindow(QMainWindow):
             self.connect_port()
 
     def connect_port(self):
-        port = self.port_box.currentText()
-        if not port:
-            QMessageBox.warning(self, "No port", "No serial port selected.")
-            return
-        try:
-            self.ser = serial.Serial(port, BAUD, timeout=IDLE_TIMEOUT)
-        except serial.SerialException as e:
-            QMessageBox.critical(self, "Connection failed", str(e))
-            return
+        choice = self.port_box.currentText()
 
+        if choice == "Auto-find":
+            self.log_line("Scannig for IkoDECK (this can take a few seconds)...")
+            time.sleep(1)
+            self.ser = find_deck()
+            if self.ser is None:
+                QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable (must support data transware)")
+                return
+            port = self.ser.port
+        else:
+            port = choice
+            try:
+                self.ser = serial.Serial(port, BAUD, timeout=IDLE_TIMEOUT)
+            except serial.SerialException as e:
+                QMessageBox.critical(self, "Connection failed", str(e))
+                return
+            
+        self.ser.timeout = IDLE_TIMEOUT
         self.log_line(f"Connected to {port} at {BAUD} baud")
         self.connect_btn.setText("Disconnect")
         self.timer.start()
@@ -162,9 +168,10 @@ class DebugWindow(QMainWindow):
         self.update_send_button()
 
     def select_pictures(self):
+        patterns = " ".join(f"*{ext}" for ext in sorted(ALLOWED_EXTENSION))
         files, _ = QFileDialog.getOpenFileNames(
             self, "Select 6 pictures", "",
-            "Images (*.png *.jpg *.jpeg *.bmp *.gif)",
+            f"Supported images ({patterns})",
         )
         if not files:
             return
@@ -188,11 +195,12 @@ class DebugWindow(QMainWindow):
         self.send_btn.setEnabled(ready)
 
     def send_pictures(self):
-        self.timer.stop()  # pause key polling so the update owns the port
+        self.timer.stop()
         self.ser.timeout = UPDATE_TIMEOUT
 
         self.log_line("TX: STREAM_DECK_UPDATE + 6 pictures")
         self.worker = UpdateWorker(self.ser, self.pictures)
+        self.worker.line.connect(self.log_line)
         self.worker.succeeded.connect(lambda: self.log_line("Update finished"))
         self.worker.failed.connect(lambda msg: self.log_line(f"ERROR: {msg}"))
         self.worker.finished.connect(self.on_worker_finished)
