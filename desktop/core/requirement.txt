@@ -1,8 +1,0 @@
-THIS IS REQUIREMENT FOR THE GUI
-    the only required extension for the code 
-    PySide6 :
-        pip install PySide6
-        paste this command in cmd
-
-    this is a crutial part of the GUI the whole code depends on it 
-    in short this is a tool to create GUIs same as thinker but a little better
