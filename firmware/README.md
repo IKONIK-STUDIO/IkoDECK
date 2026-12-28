@@ -70,7 +70,7 @@ GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no interna
 | `src/main.cpp` | Initializes modules and coordinates serial, encoder, and button processing in the main loop. |
 | `src/serial_protocol.cpp` | Implements the initialization handshake, line commands, image byte reception, transfer timeouts, and serial messages. |
 | `src/buttons.cpp` | Scans the 2 × 3 button matrix and debounces its six inputs. |
-| `src/rotary_encoders.cpp` | Reads two quadrature encoders and their push buttons. |
+| `src/rotary_encoders.cpp` | Reads two quadrature encoders and debounces their push buttons. |
 | `src/image_manager.cpp` | Receives fixed-size image data, saves image files through `Storage`, and requests display drawing. |
 | `src/storage.cpp` | Initializes the SD card and reads, writes, and checks files under `/images`. |
 | `src/display.cpp` | Initializes the TFT and draws images at their assigned positions. |
@@ -78,7 +78,7 @@ GPIO34, GPIO35, GPIO36, and GPIO39 are input-only ESP32 pins and have no interna
 
 ## Startup and Main Loop
 
-At startup the firmware initializes serial communication and sends `STREAM_DECK_INITIAL`. It repeats this message after one second without received serial activity until the PC responds with the same line. It then initializes the encoders, button matrix, display, and SD card, and ensures the `/images` directory exists. The SD startup checks card initialization and FAT mounting before initializing the normal SD filesystem interface. If the SD card contains six `.rgb565` files in that directory, the firmware attempts to display the six images.
+At startup the firmware initializes serial communication and sends `STREAM_DECK_INITIAL`. It repeats this message after one second without received serial activity until the PC responds with the same line. It then initializes the encoders, button matrix, display, and SD card, and ensures the `/images` directory exists. SD startup first initializes the card and mounts its FAT filesystem through the framework's low-level SD functions, releases that temporary mount, then initializes the normal Arduino `SD` interface on the same SPI bus. If the SD card contains six `.rgb565` files in that directory, the firmware attempts to display the six images.
 
 Each loop calls the serial protocol handler first. While an image update is active, the loop skips encoder and button sampling so control events are not sent during image reception. Otherwise, the firmware samples both encoders and the button matrix and sends messages for changed positions or new presses.
 

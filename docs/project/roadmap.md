@@ -20,9 +20,9 @@ Firmware implementation statuses refer to functionality present in the source. H
 | Define the hardware requirements and layout | Hardware | In Progress |
 | Design the enclosure and physical button layout | Hardware / CAD | In Progress |
 | Create the 3D CAD model | Hardware / CAD | Planned |
-| Design the PCB | Hardware / PCB | Planned |
+| Design the Main and Matrix PCBs | Hardware / PCB | In Progress |
 | Verify component placement and physical compatibility | Hardware / CAD / PCB | Planned |
-| Prepare the manufacturing files and source files | Hardware / CAD / PCB | Planned |
+| Prepare the manufacturing files and source files | Hardware / CAD / PCB | In Progress |
 
 ## Phase 2: ESP32 Firmware
 
@@ -100,7 +100,7 @@ Firmware implementation statuses refer to functionality present in the source. H
 | Create GitHub issue templates | `.github/` | Done |
 | Create the pull request template | `.github/` | Done |
 | Document hardware assembly and wiring | `docs/` | In Progress |
-| Add CAD, PCB and manufacturing source files | `docs/` / Hardware | Planned |
+| Add PCB design sources and Gerber archives | `hardware/` | In Progress |
 | Add build documentation and project photographs | `docs/` | In Progress |
 | Prepare the final project README | Repository root | In Progress |
 | Review and verify the complete documentation | `docs/` | In Progress |

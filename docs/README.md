@@ -43,6 +43,10 @@ For people building, assembling, testing, or modifying the physical device.
 - [Wiring Guide](assembly/wiring-guide.md) - Documents the current electrical connections, power requirements, and GPIO assignments.
 - [Troubleshooting](assembly/troubleshooting.md) - Helps identify and resolve common hardware and connection problems.
 
+## Hardware Design Files (`hardware/`)
+
+The repository's [`hardware/` directory](../hardware/README.md) contains the Main and Matrix KiCad projects and their Gerber archives. The hardware README lists the available source and manufacturing files; consult it before fabrication.
+
 ## Development Guides (`development/`)
 
 For developers working on the Python desktop application or ESP32 firmware.
