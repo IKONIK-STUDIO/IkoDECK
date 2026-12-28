@@ -1,0 +1,810 @@
+(kicad_sch (version 20260306)(generator "eeschema")(generator_version "10.0")(uuid "a72f98c2-d4b1-5ef8-943a-b942f5effc68")(paper "A4")(title_block(title "IkoDECK  /  Matrix")(rev ""))(lib_symbols
+	(symbol "Connector:Conn_01x05_Pin"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x05_Pin"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x05, script generated"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_locked" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x05_Pin_1_1"
+			(rectangle
+				(start 0.8636 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start 0.8636 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start 0.8636 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start 0.8636 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start 0.8636 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 5.08) (xy 0.8636 5.08)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 2.54) (xy 0.8636 2.54)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy 0.8636 0)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -2.54) (xy 0.8636 -2.54)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -5.08) (xy 0.8636 -5.08)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at 5.08 5.08 180)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -5.08 180)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+	(text "IkoDECK   /   Matrix" (exclude_from_sim no) (at 20 18 0) (effects (font (size 3 3)) (justify left)) (uuid "cab45886-b5e2-536c-ac85-1f8d88de5da2"))
+
+	(text "01    Active keys   /   one switch per aperture" (exclude_from_sim no) (at 20 32 0) (effects (font (size 1.7 1.7)) (justify left)) (uuid "6f772b8b-2089-5cd1-93b7-3856f3d0e5f4"))
+
+	(text "02    Mechanical supports   /   isolated contacts" (exclude_from_sim no) (at 166 32 0) (effects (font (size 1.7 1.7)) (justify left)) (uuid "d1151262-2ef3-56a4-b72b-056230d9c5ba"))
+
+	(text "03    To Main J5   /   1:1" (exclude_from_sim no) (at 20 153 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "4355c10b-40ae-5a45-93a5-bc6d581453ca"))
+
+	(text "K goes to the row. A goes to the switch." (exclude_from_sim no) (at 80 160 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f1cb342c-cf2b-5154-8624-6cf9d2fbd5f5"))
+
+	(text "Scan one row LOW. Read columns with pull-ups." (exclude_from_sim no) (at 80 166 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0dbebcaa-ee81-5b54-8b88-8eb48a339450"))
+
+	(text "SW1 to SW6 on the right of each aperture." (exclude_from_sim no) (at 80 172 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "67073a1c-2494-5642-9edc-2b5a28e06e5f"))
+
+(wire(pts(xy 40.64 163.83)(xy 45.72 163.83))(stroke(width 0)(type default))(uuid "2dda9acd-8f0b-5d8e-a725-186d9c8adeae"))
+(label "COL3" (at 45.72 163.83 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "b6f60bda-1b46-570b-ad7b-cbb5a31c0d9f"))
+(wire(pts(xy 40.64 166.37)(xy 45.72 166.37))(stroke(width 0)(type default))(uuid "1f8d6168-a2ef-5cbb-8109-29de3644d23f"))
+(label "COL2" (at 45.72 166.37 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "cb7ee841-76b4-5e5b-8a29-0a43b4cd61d2"))
+(wire(pts(xy 40.64 168.91)(xy 45.72 168.91))(stroke(width 0)(type default))(uuid "c5cdf0c6-9ce4-5775-902a-dac08f064fb2"))
+(label "COL1" (at 45.72 168.91 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "114b5c5e-967f-5a6b-b0b2-955af32aa601"))
+(wire(pts(xy 40.64 171.45)(xy 45.72 171.45))(stroke(width 0)(type default))(uuid "7104fb38-06a6-5910-aa73-74db4638ae67"))
+(label "ROW1" (at 45.72 171.45 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "2932ec20-fc63-58a0-a009-5a16f6fd1e86"))
+(wire(pts(xy 40.64 173.99)(xy 45.72 173.99))(stroke(width 0)(type default))(uuid "6f240de5-6dd1-5456-b15c-059325922371"))
+(label "ROW2" (at 45.72 173.99 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "154f99bc-aff3-5614-afaf-4e324cf032eb"))
+(symbol(lib_id "Connector:Conn_01x05_Pin")(at 35.56 168.91 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "c2516b92-72bb-5f1e-9d83-6cb17afc4649")(property "Reference" "J1"(at 35.56 157.4800 0)(effects(font(size 1.12 1.12))))(property "Value" "MAIN"(at 35.56 160.0200 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"(at 35.56 162.5600 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "4dcc4e6e-9f65-5094-be73-3b758173e545"))(pin "2"(uuid "b697e917-fd79-5aa6-b643-bc1154287de0"))(pin "3"(uuid "67cecb0d-ea92-596b-b1ee-b4883c33690d"))(pin "4"(uuid "bf4beaf5-7e18-5dcd-b752-dda2978c062d"))(pin "5"(uuid "a894c8ab-2efa-5b60-b9f6-6aac558531c2"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "J1")(unit 1)))))
+	(text "K1" (exclude_from_sim no) (at 20 48.26 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "63755877-bbdf-5c1d-9855-2b38eaae90eb"))
+
+(wire(pts(xy 48.26 48.26)(xy 43.18 48.26))(stroke(width 0)(type default))(uuid "7c0eacbf-9729-52eb-8e37-3d5f392b0e4d"))
+(label "ROW1" (at 43.18 48.26 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "72046eb8-0ba4-565a-ab6b-319f1b432438"))
+(wire(pts(xy 55.88 48.26)(xy 60.96 48.26))(stroke(width 0)(type default))(uuid "db19ae13-9fc8-5ef8-9a6d-5b6af2530669"))
+(label "KEY1" (at 60.96 48.26 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "d01c3659-ac0c-5b17-a8e7-7988e3ad73f8"))
+(symbol(lib_id "Device:D")(at 52.07 48.26 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "55e0bf5e-e7fa-5a8e-9bab-8af3fd68eb60")(property "Reference" "D1"(at 52.07 41.9100 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 44.4500 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 46.9900 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "212ad343-2060-5f64-b811-10bbac9465cd"))(pin "2"(uuid "8ed3a3d5-cd2c-5e70-a93d-553cbc7969bf"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D1")(unit 1)))))
+(wire(pts(xy 99.06 48.26)(xy 93.98 48.26))(stroke(width 0)(type default))(uuid "6887a489-6bb9-5af0-888d-dfa93585b0b2"))
+(label "KEY1" (at 93.98 48.26 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "3b4558b0-32a3-507b-890b-9b1a4929e2cd"))
+(wire(pts(xy 109.22 48.26)(xy 114.3 48.26))(stroke(width 0)(type default))(uuid "f57c39d1-8c80-573f-b815-a2b7708b211c"))
+(label "COL1" (at 114.3 48.26 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "5b8fd07e-8416-5e1a-b176-181f699413ed"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 48.26 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "dec08680-fc9e-5b26-bb63-8a3885053007")(property "Reference" "SW1"(at 104.14 41.9100 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 44.4500 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 46.9900 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "d2a3cada-1447-5489-b08d-9f21f97f32b1"))(pin "2"(uuid "7bee0af0-a6e1-5a7a-a4d5-0ca28fe44873"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW1")(unit 1)))))
+(no_connect (at 190.5 48.26)(uuid "6af67f27-cd78-5e04-ae08-49db90a79edb"))
+(no_connect (at 200.66 48.26)(uuid "4506a230-b6a4-524e-a1ab-0920422a0120"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 48.26 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "2aff105e-2bc6-5d3d-a4fb-aad318cb7a74")(property "Reference" "SW7"(at 195.58 41.9100 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 44.4500 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 46.9900 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "c0c526f7-f1da-52aa-9598-26f550cfdf30"))(pin "2"(uuid "4f9cfb8e-cacc-5bfb-93af-1f8b6b755794"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW7")(unit 1)))))
+(no_connect (at 214.63 48.26)(uuid "5e747e5e-a473-58bc-b902-2d3ab18d4d07"))
+(no_connect (at 224.79 48.26)(uuid "0d2a9ed5-66d3-5a84-9de3-d4b9291843a2"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 48.26 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "086fb024-246e-53e0-a1b5-335f77970be8")(property "Reference" "SW8"(at 219.71 41.9100 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 44.4500 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 46.9900 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "9611397e-577b-5fe7-894b-5a90e6a97640"))(pin "2"(uuid "58be546d-3609-5b6f-958c-de265c398f8b"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW8")(unit 1)))))
+(no_connect (at 238.76 48.26)(uuid "183cb87e-4612-509a-873d-5da32910c32f"))
+(no_connect (at 248.92 48.26)(uuid "4e091c12-965c-5484-8f53-00d53e4e5ed1"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 48.26 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "a2c835ee-83ee-5833-9913-2028c3ccf704")(property "Reference" "SW9"(at 243.84 41.9100 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 44.4500 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 46.9900 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "64a2fbfc-fc48-5564-bf3c-6144f70c4996"))(pin "2"(uuid "25a1ef19-962c-5682-9272-a7ae6b56081d"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW9")(unit 1)))))
+	(text "K2" (exclude_from_sim no) (at 20 64.77 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "11414126-47a9-5f59-8d9c-686d0fb804f8"))
+
+(wire(pts(xy 48.26 64.77)(xy 43.18 64.77))(stroke(width 0)(type default))(uuid "6018cf4c-b4ad-50da-b456-6305643504de"))
+(label "ROW1" (at 43.18 64.77 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "0655b03c-3241-57a1-8c3c-4d24ad70d199"))
+(wire(pts(xy 55.88 64.77)(xy 60.96 64.77))(stroke(width 0)(type default))(uuid "ce366e34-5b81-5a99-b92c-5d3b225492d8"))
+(label "KEY2" (at 60.96 64.77 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "06dfd222-405a-55c9-a870-edcb86a7bd61"))
+(symbol(lib_id "Device:D")(at 52.07 64.77 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "ea82d5f6-60f7-5bc6-9310-df98afbf3c09")(property "Reference" "D2"(at 52.07 58.4200 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 60.9600 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 63.5000 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "aef695d4-b5da-5864-8d0b-ae7e964190ab"))(pin "2"(uuid "b550a06c-fa0e-5ec6-a549-0b3b8b1bdf1d"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D2")(unit 1)))))
+(wire(pts(xy 99.06 64.77)(xy 93.98 64.77))(stroke(width 0)(type default))(uuid "c6a722b0-45c3-569e-afad-ad726ad5206d"))
+(label "KEY2" (at 93.98 64.77 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "1eede0b9-758b-5017-9d82-6112b9171975"))
+(wire(pts(xy 109.22 64.77)(xy 114.3 64.77))(stroke(width 0)(type default))(uuid "cd1237cd-c3b7-59d4-8468-54b2a088b4b6"))
+(label "COL2" (at 114.3 64.77 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "343697cd-d27d-59b3-a8f9-7858b228e243"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 64.77 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "47bdbb47-db59-5568-88c6-2f48928333c7")(property "Reference" "SW2"(at 104.14 58.4200 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 60.9600 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 63.5000 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "5731a436-7310-5ee5-a5af-b1bb9f5599a1"))(pin "2"(uuid "b494e802-9375-5e40-beef-e2e5d21d3f27"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW2")(unit 1)))))
+(no_connect (at 190.5 64.77)(uuid "baf326d0-142b-56ea-a4a7-c25001426ea8"))
+(no_connect (at 200.66 64.77)(uuid "a3016066-1362-55b8-8e13-8a8e7efa7994"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 64.77 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "5594647b-f5a6-51fd-a910-67b9ca89a567")(property "Reference" "SW10"(at 195.58 58.4200 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 60.9600 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 63.5000 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "c331f415-65fd-5107-8052-5bbd9ccd3105"))(pin "2"(uuid "6d7f792c-b9d1-558a-8ff8-041ee02fa4c9"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW10")(unit 1)))))
+(no_connect (at 214.63 64.77)(uuid "fa8cfdd1-a7cf-5d18-909a-ff65cbd01e19"))
+(no_connect (at 224.79 64.77)(uuid "86a36b97-1755-5b52-b9e8-d333ddadc646"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 64.77 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "29e13a08-02b5-5cd8-8360-8de77286c39c")(property "Reference" "SW11"(at 219.71 58.4200 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 60.9600 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 63.5000 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "a25339d6-7a2d-59ec-84e3-1b1bbc788f98"))(pin "2"(uuid "9d336a8b-cc13-5f44-965e-335d899a9987"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW11")(unit 1)))))
+(no_connect (at 238.76 64.77)(uuid "3701b5a1-afee-5289-8a62-cbc499da8c33"))
+(no_connect (at 248.92 64.77)(uuid "08d3d508-4783-5fbb-b294-f0548d337914"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 64.77 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "f957c668-16a6-5f39-84cb-94934b3d0fd2")(property "Reference" "SW12"(at 243.84 58.4200 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 60.9600 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 63.5000 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "69c4088f-4edd-5dfb-970e-98fd8e41b3c1"))(pin "2"(uuid "be4251b8-a862-586b-b1cd-2e973751ad40"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW12")(unit 1)))))
+	(text "K3" (exclude_from_sim no) (at 20 81.28 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7a6ee69e-10ba-548a-9571-0374df5e60de"))
+
+(wire(pts(xy 48.26 81.28)(xy 43.18 81.28))(stroke(width 0)(type default))(uuid "9eb6c629-1846-53b8-8d89-86ed2ff32c06"))
+(label "ROW1" (at 43.18 81.28 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "f475aeab-53c3-50c5-85a8-f36b84eaf077"))
+(wire(pts(xy 55.88 81.28)(xy 60.96 81.28))(stroke(width 0)(type default))(uuid "dedc0263-f17b-5fd3-bda4-501c676297f5"))
+(label "KEY3" (at 60.96 81.28 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "7d74a900-081a-56c8-98ea-9856d4f10b9e"))
+(symbol(lib_id "Device:D")(at 52.07 81.28 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "7f231016-a04e-5d63-bf1f-cd311db9c807")(property "Reference" "D3"(at 52.07 74.9300 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 77.4700 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 80.0100 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "f35bad9d-b60b-5bb4-91a3-591b859ff0ab"))(pin "2"(uuid "1692f54a-1612-524d-b50d-aae741372e41"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D3")(unit 1)))))
+(wire(pts(xy 99.06 81.28)(xy 93.98 81.28))(stroke(width 0)(type default))(uuid "565aa087-00f5-5463-b91f-e0d59f19de5b"))
+(label "KEY3" (at 93.98 81.28 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "2a11b0bf-db9c-5d80-810e-36c6a77a9074"))
+(wire(pts(xy 109.22 81.28)(xy 114.3 81.28))(stroke(width 0)(type default))(uuid "09d4eca2-af0d-5ee5-a5ef-aa7e1bacf5bc"))
+(label "COL3" (at 114.3 81.28 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "650953cb-45a9-5855-94fc-223e2d6a4530"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 81.28 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "fe40dbe9-dd1f-5527-a764-955ea8589801")(property "Reference" "SW3"(at 104.14 74.9300 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 77.4700 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 80.0100 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "8132dfe2-3b97-594a-a9c0-dab194ba524e"))(pin "2"(uuid "b62d39cb-284e-5bb6-a6af-f097859d4e70"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW3")(unit 1)))))
+(no_connect (at 190.5 81.28)(uuid "6a60bbd3-3d76-5c2a-99c9-1e96236c1a22"))
+(no_connect (at 200.66 81.28)(uuid "ba5c5e43-b0ed-59a4-89eb-7812ab85465b"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 81.28 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "ea0e4493-8304-5dd5-bc96-d589db04eb0e")(property "Reference" "SW13"(at 195.58 74.9300 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 77.4700 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 80.0100 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "6f2705ac-cfd0-5ef6-b2b6-f15374e2c41b"))(pin "2"(uuid "1d5d103c-4889-5e7e-9e2d-11534a7d0f4d"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW13")(unit 1)))))
+(no_connect (at 214.63 81.28)(uuid "c5e6ab2a-20a6-5f45-a4ca-f6516d9f2850"))
+(no_connect (at 224.79 81.28)(uuid "8a754898-62cf-5598-b338-0d5c65774513"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 81.28 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "23c5fb00-7878-5185-8bc9-d5cf50b515f9")(property "Reference" "SW14"(at 219.71 74.9300 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 77.4700 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 80.0100 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "58986c36-8f6b-5a43-a146-a4f3afec5971"))(pin "2"(uuid "685b6a2b-276b-5338-b531-62798ef2b0ce"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW14")(unit 1)))))
+(no_connect (at 238.76 81.28)(uuid "78624a48-8e97-5d77-8d82-302916d6699e"))
+(no_connect (at 248.92 81.28)(uuid "1626f696-1260-5612-bc7d-c63afb18e995"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 81.28 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "cf271223-9ffe-52d3-be23-12b393380702")(property "Reference" "SW15"(at 243.84 74.9300 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 77.4700 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 80.0100 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "7e903476-698b-5739-b606-b71a13220356"))(pin "2"(uuid "c0338b46-909e-5050-aebc-ace353c1e98f"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW15")(unit 1)))))
+	(text "K4" (exclude_from_sim no) (at 20 97.79 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3904ac80-b542-50cc-b399-b825b40411fd"))
+
+(wire(pts(xy 48.26 97.79)(xy 43.18 97.79))(stroke(width 0)(type default))(uuid "ca103508-19c3-5229-b2d0-318f8fb6b061"))
+(label "ROW2" (at 43.18 97.79 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "a527adba-c041-58d9-835e-577d171d4f8e"))
+(wire(pts(xy 55.88 97.79)(xy 60.96 97.79))(stroke(width 0)(type default))(uuid "d31912b4-ef40-5148-8c9c-86dc8fb38bcf"))
+(label "KEY4" (at 60.96 97.79 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "820f2b92-268a-505d-9844-5262a08973cb"))
+(symbol(lib_id "Device:D")(at 52.07 97.79 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "6dd688bd-e88b-504f-9bdc-5ef51930c18e")(property "Reference" "D4"(at 52.07 91.4400 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 93.9800 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 96.5200 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "77d62d7c-37e0-5000-af1b-b57d74cabb1c"))(pin "2"(uuid "d2234463-7962-5ba5-8cf1-72c716301ea7"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D4")(unit 1)))))
+(wire(pts(xy 99.06 97.79)(xy 93.98 97.79))(stroke(width 0)(type default))(uuid "84147a22-4f36-5f74-97cd-04aaac582035"))
+(label "KEY4" (at 93.98 97.79 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "f5885519-b523-5be8-b88b-1f1d621ad74c"))
+(wire(pts(xy 109.22 97.79)(xy 114.3 97.79))(stroke(width 0)(type default))(uuid "95eabbcf-c2dc-5a05-b48e-14c0d6ec7fd3"))
+(label "COL1" (at 114.3 97.79 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "c62d8409-3d18-56ce-80e0-cb4e97cfcc96"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 97.79 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "6b5bdebe-e232-51c5-8a57-adec4cd1159e")(property "Reference" "SW4"(at 104.14 91.4400 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 93.9800 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 96.5200 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "a1d7c891-e200-5c8d-ac93-a16df695067f"))(pin "2"(uuid "4708d960-ca2e-5a36-8862-31231de1bc94"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW4")(unit 1)))))
+(no_connect (at 190.5 97.79)(uuid "2f77ddeb-66ec-5237-91eb-11b4e968021a"))
+(no_connect (at 200.66 97.79)(uuid "4ad920b1-bb17-5c8a-a0ea-4c90200ee828"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 97.79 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "67ddad8c-7f12-5db3-9339-cd6dda7e279d")(property "Reference" "SW16"(at 195.58 91.4400 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 93.9800 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 96.5200 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "b9b0d0d4-290a-5c6c-894c-5ce68fd3edcf"))(pin "2"(uuid "35790761-1e18-59e1-b40a-2f625d78e066"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW16")(unit 1)))))
+(no_connect (at 214.63 97.79)(uuid "e02ced5d-7e86-53ad-89d7-12bd63c2b9c8"))
+(no_connect (at 224.79 97.79)(uuid "81e00e82-6dd5-574a-85b9-5f26a4ba421c"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 97.79 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "ce12ebc2-c822-5cbd-a87b-bc17b30d26e7")(property "Reference" "SW17"(at 219.71 91.4400 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 93.9800 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 96.5200 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "327be1d0-4b79-593c-9e94-38fb40f943c7"))(pin "2"(uuid "b6f4a95f-e987-5893-9578-64ac761e7d4f"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW17")(unit 1)))))
+(no_connect (at 238.76 97.79)(uuid "cef3777a-a166-53ce-b535-bbbe8f345217"))
+(no_connect (at 248.92 97.79)(uuid "5ce7160c-0500-573c-a60b-10571c50f247"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 97.79 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "096f7f02-397d-58bd-8046-ac24245caaff")(property "Reference" "SW18"(at 243.84 91.4400 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 93.9800 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 96.5200 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "260cd26d-c04a-547e-9811-6f99adb1d910"))(pin "2"(uuid "a2fc4851-90b8-5854-b86a-59b34ccfdb5e"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW18")(unit 1)))))
+	(text "K5" (exclude_from_sim no) (at 20 114.3 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "83b80da4-609d-5d47-a230-ae2354eee9dc"))
+
+(wire(pts(xy 48.26 114.3)(xy 43.18 114.3))(stroke(width 0)(type default))(uuid "757a731e-b56f-5d15-9215-9ad3bd682382"))
+(label "ROW2" (at 43.18 114.3 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "aa3ad553-7bb3-56c8-b0bc-0c5b2125874c"))
+(wire(pts(xy 55.88 114.3)(xy 60.96 114.3))(stroke(width 0)(type default))(uuid "8b6acd50-f6a1-5562-8af6-ff4f72238b90"))
+(label "KEY5" (at 60.96 114.3 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "61f28b59-d20b-56ec-a32d-dfab6fac5fc5"))
+(symbol(lib_id "Device:D")(at 52.07 114.3 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "fb6bde0f-320b-5274-8672-2ef8427ded8a")(property "Reference" "D5"(at 52.07 107.9500 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 110.4900 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 113.0300 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "781a0d2f-beaf-5474-b28c-574faee63b1d"))(pin "2"(uuid "999dede0-f494-5f4f-9ede-7296d6202fe3"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D5")(unit 1)))))
+(wire(pts(xy 99.06 114.3)(xy 93.98 114.3))(stroke(width 0)(type default))(uuid "3b27d558-13ee-538a-815d-acbe6b94c19d"))
+(label "KEY5" (at 93.98 114.3 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "4162161a-b632-5d7c-b5aa-37f13ddbe828"))
+(wire(pts(xy 109.22 114.3)(xy 114.3 114.3))(stroke(width 0)(type default))(uuid "af349383-9cbe-52ee-9249-2928105efd96"))
+(label "COL2" (at 114.3 114.3 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "f7eb880c-a309-5c46-ac7e-84860ce739d1"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 114.3 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "6454f107-1bfb-53ee-b657-cfcd41657c18")(property "Reference" "SW5"(at 104.14 107.9500 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 110.4900 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 113.0300 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "805e9af2-957b-58fb-83a6-ee3b347166ac"))(pin "2"(uuid "0ea2c3b8-0e80-5fc2-b73b-8f2ef3d7f6f7"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW5")(unit 1)))))
+(no_connect (at 190.5 114.3)(uuid "c4d4ea08-1a02-5fa5-a6cc-7edbaaa8a4d3"))
+(no_connect (at 200.66 114.3)(uuid "e632a038-0e09-5e47-a62e-286a022a9ef2"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 114.3 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "432254a4-3ae3-544b-9341-67b7d1da91ca")(property "Reference" "SW19"(at 195.58 107.9500 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 110.4900 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 113.0300 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "5b9be0fa-813c-51d8-89ba-6d863a70b95d"))(pin "2"(uuid "afb6cd4d-a0af-595a-ab1c-62bc523cc3fc"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW19")(unit 1)))))
+(no_connect (at 214.63 114.3)(uuid "3b27e8f0-db49-54ec-ae03-fafb8ce4315d"))
+(no_connect (at 224.79 114.3)(uuid "878618ea-6478-5c15-88aa-a7e926502c40"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 114.3 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "01ea0c27-0882-5e43-ac1e-491eacacaa4f")(property "Reference" "SW20"(at 219.71 107.9500 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 110.4900 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 113.0300 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "b27211fc-d805-538a-9711-5ec2af00dffd"))(pin "2"(uuid "bb8cdf8d-7ac9-5c8e-906c-570055c90e73"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW20")(unit 1)))))
+(no_connect (at 238.76 114.3)(uuid "94df925f-1ca5-52a9-a502-13b01e66e14e"))
+(no_connect (at 248.92 114.3)(uuid "f8a2d9d9-dd5a-5533-bf40-95d24339d4ae"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 114.3 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "e025cd14-13b0-5771-8c4e-f5a25bc3ce69")(property "Reference" "SW21"(at 243.84 107.9500 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 110.4900 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 113.0300 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "9d112a77-eb22-510b-a809-c859ea8df29f"))(pin "2"(uuid "2a755f93-98fc-5d5b-9601-07e1692781e0"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW21")(unit 1)))))
+	(text "K6" (exclude_from_sim no) (at 20 130.81 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4cfe125e-96ac-5016-93b5-ee8d6e1ac726"))
+
+(wire(pts(xy 48.26 130.81)(xy 43.18 130.81))(stroke(width 0)(type default))(uuid "d77de672-438a-514c-b830-d59e0dc6cc3f"))
+(label "ROW2" (at 43.18 130.81 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "38dfc8a6-f599-56d8-9fc1-53f7606f1cdc"))
+(wire(pts(xy 55.88 130.81)(xy 60.96 130.81))(stroke(width 0)(type default))(uuid "121078cb-4f03-5b12-bce7-7d42adfd95d0"))
+(label "KEY6" (at 60.96 130.81 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "d725d888-e8e5-5c34-8efe-687161cfe62f"))
+(symbol(lib_id "Device:D")(at 52.07 130.81 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "1638af39-3a6c-5cda-9719-8f6182fc7a10")(property "Reference" "D6"(at 52.07 124.4600 0)(effects(font(size 1.12 1.12))))(property "Value" "1N4148WS"(at 52.07 127.0000 0)(effects(font(size 1.12 1.12))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 52.07 129.5400 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "76b6d275-3b26-541f-a4d2-c29921ebfec1"))(pin "2"(uuid "222edf31-553f-5ba3-baa7-5f4f89f29ecf"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "D6")(unit 1)))))
+(wire(pts(xy 99.06 130.81)(xy 93.98 130.81))(stroke(width 0)(type default))(uuid "b51cf5ae-0a36-58bf-97b6-69da1bca2a9c"))
+(label "KEY6" (at 93.98 130.81 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "c3ceaa25-a5c1-5c12-9113-4a34aaee508f"))
+(wire(pts(xy 109.22 130.81)(xy 114.3 130.81))(stroke(width 0)(type default))(uuid "dbfb07c4-eb70-5d7a-82f7-5b6c8532277a"))
+(label "COL3" (at 114.3 130.81 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "cd831b32-2584-5524-b6bc-853fdbb282cf"))
+(symbol(lib_id "Switch:SW_Push")(at 104.14 130.81 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "89b4e735-6190-59c6-9069-8ea5efd4f5fb")(property "Reference" "SW6"(at 104.14 124.4600 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 104.14 127.0000 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 104.14 129.5400 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "648ac44c-975a-5fc0-ba29-7ff85356109a"))(pin "2"(uuid "7b9deb34-a078-51d0-9da4-5e64b58a0712"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW6")(unit 1)))))
+(no_connect (at 190.5 130.81)(uuid "5c8d4a06-1b39-5352-bf1d-15033521a2cf"))
+(no_connect (at 200.66 130.81)(uuid "23b2570b-8259-502b-bdd0-efd2c872072f"))
+(symbol(lib_id "Switch:SW_Push")(at 195.58 130.81 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "2f66eeea-4c65-5c58-b753-3ff2eb10edbc")(property "Reference" "SW22"(at 195.58 124.4600 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 195.58 127.0000 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 195.58 129.5400 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "dc66f6ed-7676-5c77-8edb-7fd3fd93402a"))(pin "2"(uuid "829ca459-c312-5b0c-8e77-e1dd5d90821a"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW22")(unit 1)))))
+(no_connect (at 214.63 130.81)(uuid "7da4721a-87fd-591d-8aef-c631449caeda"))
+(no_connect (at 224.79 130.81)(uuid "8e2001b2-13fe-55df-9ae7-5e549c18f486"))
+(symbol(lib_id "Switch:SW_Push")(at 219.71 130.81 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "e9e860e8-7ded-5051-bd29-219c58d58bc9")(property "Reference" "SW23"(at 219.71 124.4600 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 219.71 127.0000 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 219.71 129.5400 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "f4a45c83-5e28-58d8-8c13-7d43c9b23989"))(pin "2"(uuid "37034c86-069d-5af9-96a1-5833dadf1565"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW23")(unit 1)))))
+(no_connect (at 238.76 130.81)(uuid "fae2806c-d211-52af-a17d-ea8a65ef238a"))
+(no_connect (at 248.92 130.81)(uuid "7bb0dea2-84be-50e3-84e3-e13ef907277d"))
+(symbol(lib_id "Switch:SW_Push")(at 243.84 130.81 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "47eeb6e2-9814-5375-b86e-2d4ebfe2c743")(property "Reference" "SW24"(at 243.84 124.4600 0)(effects(font(size 1.12 1.12))))(property "Value" "SKRKAHE020"(at 243.84 127.0000 0)(hide yes)(effects(font(size 1.12 1.12))))(property "Footprint" "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK"(at 243.84 129.5400 0)(hide yes)(effects(font(size 1.12 1.12))))(pin "1"(uuid "e8152544-9a26-59e0-8fb7-287f6bfd83cc"))(pin "2"(uuid "f4b682aa-0ebd-5468-89f4-cfa5c4f3a55c"))(instances(project "Matrix" (path "/a72f98c2-d4b1-5ef8-943a-b942f5effc68"(reference "SW24")(unit 1)))))
+(sheet_instances (path "/"(page "1")))(embedded_fonts no))
