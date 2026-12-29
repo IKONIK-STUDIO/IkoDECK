@@ -1,4 +1,4 @@
-import time
+import subprocess
 import sys
 from pathlib import Path
 import serial
@@ -11,9 +11,9 @@ from PySide6.QtWidgets import (
 from core.picture_upload import upload_picture, ALLOWED_EXTENSION
 from core.serial_io import update_picture
 from core.terminal_dump import dump_to_file
-from tools.config import BAUD, KEY_PRESS_PREFIX, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT
+from tools.config import BAUD, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT
 from core.auto_find_deck import find_deck
-
+from core.key_press import parse_key_press
 
 class UpdateWorker(QThread):
     succeeded = Signal()
@@ -32,6 +32,54 @@ class UpdateWorker(QThread):
         except Exception as e:
             self.failed.emit(f"{type(e).__name__}: {e}")
 
+def action_1():
+    subprocess.Popen(["notepad.exe"])
+
+def action_2():
+    print("Button works")
+
+def action_3():
+    print("Button works")
+
+def action_4():
+    print("Button works")
+
+def action_5():
+    print("Button works")
+
+def action_6():
+    print("Button works")
+
+ACTIONS = {
+    1: action_1,
+    2: action_2,
+    3: action_3,
+    4: action_4,
+    5: action_5,
+    6: action_6,
+}
+
+class FindWorker(QThread):
+    found = Signal(object)
+    def run(self):
+        self.found.emit(find_deck())
+
+class UpdateWorker(QThread):
+    succeeded = Signal()
+    failed = Signal(str)
+    line = Signal(str)
+
+    def __init__(self, ser: serial.Serial, paths: list[Path]):
+        super().__init__()
+        self.ser = ser
+        self.paths = paths
+
+    def run(self):
+        try:
+            update_picture(self.ser, self.paths, log=self.line.emit)
+            self.succeeded.emit()
+        except Exception as e:
+            self.failed.emit(f"{type(e).__name__}: {e}")
 
 class DebugWindow(QMainWindow):
     def __init__(self):
@@ -135,20 +183,28 @@ class DebugWindow(QMainWindow):
 
         if choice == "Auto-find":
             self.log_line("Scannig for IkoDECK (this can take a few seconds)...")
-            time.sleep(1)
-            self.ser = find_deck()
-            if self.ser is None:
-                QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable (must support data transware)")
-                return
-            port = self.ser.port
-        else:
-            port = choice
-            try:
-                self.ser = serial.Serial(port, BAUD, timeout=IDLE_TIMEOUT)
-            except serial.SerialException as e:
-                QMessageBox.critical(self, "Connection failed", str(e))
-                return
-            
+            self.connect_btn.setEnabled(False)
+            self.scanner = FindWorker()
+            self.scanner.found.connect(self.on_scan_done)
+            self.scanner.start()
+            return
+        try:
+            self.ser = serial.Serial(choice, BAUD, timeout=IDLE_TIMEOUT)
+        except serial.SerialException as e:
+            QMessageBox.cirtical(self, "Connection failed", str(e))
+            return
+        self.finish_connect(choice)
+
+    def on_scan_done(self, ser):
+        self.connect_btn.setEnabled(True)
+        if ser is None:
+            self.log_line("No IkoDECK found")
+            QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable and drivers")
+            return
+        self.ser = ser
+        self.finish_connect(ser.port)
+
+    def finish_connect(self, port):
         self.ser.timeout = IDLE_TIMEOUT
         self.log_line(f"Connected to {port} at {BAUD} baud")
         self.connect_btn.setText("Disconnect")
@@ -218,8 +274,14 @@ class DebugWindow(QMainWindow):
         if not self.ser:
             self.log_line("Not connected")
             return
-        text = self.raw_input.text()
-        if not text:
+        key = parse_key_press(text)
+        if key is not None:
+            self.log_line(f"CMD: {text}")
+            self.handle_key_press(key, "command")
+            self.raw_input.clear()
+            return
+        if not self.ser:
+            self.log_line("Not connected")
             return
         self.ser.write((text + "\n").encode("ascii", errors="replace"))
         self.log_line(f"TX: {text}")
@@ -233,13 +295,25 @@ class DebugWindow(QMainWindow):
                 line = self.ser.readline().decode("ascii", errors="replace").strip()
                 if not line:
                     continue
-                if line.startswith(KEY_PRESS_PREFIX):
-                    self.key_label.setText(f"Last key: {line[len(KEY_PRESS_PREFIX):]}")
-                self.log_line(f"RX: {line}")
+                key = parse_key_press(line)
+                if key is not None:
+                    self.handle_key_press(key, "real")
         except serial.SerialException as e:
             self.log_line(f"Serial error: {e}")
             self.disconnect_port()
 
+    def handle_key_press(self, key: int, source: str):
+        self.key_label.setText(f"Last key: {key}")
+        self.log_line(f"KEY {key} pressed ({source})")
+        action = ACTIONS.get(key)
+        if action is None:
+            self.log_line(f"No action set for key {key}")
+            return
+        try:
+            action()
+        except Exception as e:
+            self.log_line(f"Action {key} failed: {type(e).__name__}: {e}")
+        
     def save_log(self):
         path = dump_to_file("GUI log", self.log.toPlainText())
         self.log_line(f"Log saved to {path}")
@@ -253,6 +327,7 @@ class DebugWindow(QMainWindow):
 
 
 def main():
+
     app = QApplication(sys.argv)
     window = DebugWindow()
     window.show()
