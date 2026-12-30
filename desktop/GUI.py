@@ -1,13 +1,15 @@
+import os
 import subprocess
 import sys
 from pathlib import Path
+
 import serial
-import os
 from serial.tools import list_ports
 from PySide6.QtCore import QThread, QTimer, Signal
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit,
-    QMainWindow, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+    QMainWindow, QMessageBox, QPlainTextEdit, QPushButton, QTabWidget,
+    QVBoxLayout, QWidget,
 )
 from core.picture_upload import upload_picture, ALLOWED_EXTENSION
 from core.serial_io import update_picture
@@ -16,55 +18,34 @@ from config import BAUD, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT, KEYS
 from core.auto_find_deck import find_deck
 from core.key_press import parse_key_press
 from core.key_bindings import parse_connect, load_bindings, save_bindings
+from core.encoder import parse_encoder
+from core.volume import change_volume, toggle_mute
 
-class UpdateWorker(QThread):
-    succeeded = Signal()
-    failed = Signal(str)
-    line = Signal(str)
 
-    def __init__(self, ser: serial.Serial, paths: list[Path]):
-        super().__init__()
-        self.ser = ser
-        self.paths = paths
-
-    def run(self):
-        try:
-            update_picture(self.ser, self.paths, log=self.line.emit)
-            self.succeeded.emit()
-        except Exception as e:
-            self.failed.emit(f"{type(e).__name__}: {e}")
+# ---------- Default button actions (used when a key has no binding) ----------
 
 def action_1():
     subprocess.Popen(["notepad.exe"])
 
+
 def action_2():
-    print("Button works")
+    print("Button 2 works")
 
-def action_3():
-    print("Button works")
-
-def action_4():
-    print("Button works")
-
-def action_5():
-    print("Button works")
-
-def action_6():
-    print("Button works")
 
 ACTIONS = {
     1: action_1,
     2: action_2,
-    3: action_3,
-    4: action_4,
-    5: action_5,
-    6: action_6,
 }
+
+
+# ---------- Background workers ----------
 
 class FindWorker(QThread):
     found = Signal(object)
+
     def run(self):
         self.found.emit(find_deck())
+
 
 class UpdateWorker(QThread):
     succeeded = Signal()
@@ -82,6 +63,9 @@ class UpdateWorker(QThread):
             self.succeeded.emit()
         except Exception as e:
             self.failed.emit(f"{type(e).__name__}: {e}")
+
+
+# ---------- Main window ----------
 
 class DebugWindow(QMainWindow):
     def __init__(self):
@@ -93,58 +77,73 @@ class DebugWindow(QMainWindow):
         self.worker: UpdateWorker | None = None
         self.scanner: FindWorker | None = None
         self.pictures: list[Path] = []
-        self.bindings: dict[int, str] = load_bindings()
+        self.bindings: dict[int, str] = load_bindings() or {}
+        self.encoder_last: dict[int, int] = {}
 
-        # Port row
+        # Widgets
         self.port_box = QComboBox()
-        refresh_btn = QPushButton("Refresh")
         self.connect_btn = QPushButton("Connect")
+        refresh_btn = QPushButton("Refresh")
+        self.select_btn = QPushButton("Select 6 pictures")
+        self.send_btn = QPushButton("Send pictures")
+        self.send_btn.setEnabled(False)
+        self.picture_label = QLabel("No pictures selected")
+
+        self.key_label = QLabel("Last key: -")
+        self.bindings_view = QPlainTextEdit()
+        self.bindings_view.setReadOnly(True)
+
+        self.raw_input = QLineEdit()
+        self.raw_input.setPlaceholderText("Raw line, KEY_PRESS_n, or connect_KEY_PRESS_n->path")
+        raw_btn = QPushButton("Send raw")
+        self.log = QPlainTextEdit()
+        self.log.setReadOnly(True)
+        self.log.setMaximumBlockCount(5000)
+        save_btn = QPushButton("Save log")
+        clear_btn = QPushButton("Clear terminal")
+
+        # Tab 1: Setup
+        setup_tab = QWidget()
+        setup_layout = QVBoxLayout(setup_tab)
         port_row = QHBoxLayout()
         port_row.addWidget(QLabel("Port:"))
         port_row.addWidget(self.port_box, 1)
         port_row.addWidget(refresh_btn)
         port_row.addWidget(self.connect_btn)
-
-        # Picture row
-        self.select_btn = QPushButton("Select 6 pictures")
-        self.send_btn = QPushButton("Send pictures")
-        self.send_btn.setEnabled(False)
-        self.picture_label = QLabel("No pictures selected")
         pic_row = QHBoxLayout()
         pic_row.addWidget(self.select_btn)
         pic_row.addWidget(self.send_btn)
         pic_row.addWidget(self.picture_label, 1)
+        setup_layout.addLayout(port_row)
+        setup_layout.addLayout(pic_row)
+        setup_layout.addStretch(1)
 
-        # Raw line row
-        self.raw_input = QLineEdit()
-        self.raw_input.setPlaceholderText("Raw line to send, e.g. STREAM_DECK_UPDATE")
-        raw_btn = QPushButton("Send raw")
+        # Tab 2: Keys
+        keys_tab = QWidget()
+        keys_layout = QVBoxLayout(keys_tab)
+        keys_layout.addWidget(QLabel("Custom bindings (add with connect_KEY_PRESS_n->path in the Debug tab):"))
+        keys_layout.addWidget(self.bindings_view, 1)
+        keys_layout.addWidget(self.key_label)
+
+        # Tab 3: Debug
+        debug_tab = QWidget()
+        debug_layout = QVBoxLayout(debug_tab)
         raw_row = QHBoxLayout()
         raw_row.addWidget(self.raw_input, 1)
         raw_row.addWidget(raw_btn)
-
-        # Log and status row
-        self.log = QPlainTextEdit()
-        self.log.setReadOnly(True)
-        self.log.setMaximumBlockCount(5000)
-        self.key_label = QLabel("Last key: -")
-        save_btn = QPushButton("Save log")
-        clear_btn = QPushButton("Clear terminal")
+        debug_layout.addLayout(raw_row)
+        debug_layout.addWidget(self.log, 1)
         status_row = QHBoxLayout()
-        status_row.addWidget(self.key_label, 1)
+        status_row.addStretch(1)
         status_row.addWidget(save_btn)
         status_row.addWidget(clear_btn)
+        debug_layout.addLayout(status_row)
 
-        layout = QVBoxLayout()
-        layout.addLayout(port_row)
-        layout.addLayout(pic_row)
-        layout.addLayout(raw_row)
-        layout.addWidget(self.log, 1)
-        layout.addLayout(status_row)
-
-        central = QWidget()
-        central.setLayout(layout)
-        self.setCentralWidget(central)
+        tabs = QTabWidget()
+        tabs.addTab(setup_tab, "Setup")
+        tabs.addTab(keys_tab, "Keys")
+        tabs.addTab(debug_tab, "Debug")
+        self.setCentralWidget(tabs)
 
         # Polls the serial port for incoming lines
         self.timer = QTimer(self)
@@ -162,12 +161,20 @@ class DebugWindow(QMainWindow):
         clear_btn.clicked.connect(self.log.clear)
 
         self.refresh_ports()
-
-        for key, path in sorted(self.bindings).items():
+        self.update_bindings_view()
+        for key, path in sorted(self.bindings.items()):
             self.log_line(f"Loaded binding: key {key} -> {path}")
+
+    # ----- Logging, ports and bindings view -----
 
     def log_line(self, text: str):
         self.log.appendPlainText(text)
+
+    def update_bindings_view(self):
+        if not self.bindings:
+            return
+        lines = [f"Key {k} -> {p}" for k, p in sorted(self.bindings.items())]
+        self.bindings_view.setPlainText("\n".join(lines))
 
     def refresh_ports(self):
         current = self.port_box.currentText()
@@ -179,6 +186,8 @@ class DebugWindow(QMainWindow):
         if idx >= 0:
             self.port_box.setCurrentIndex(idx)
 
+    # ----- Connection -----
+
     def toggle_connection(self):
         if self.ser:
             self.disconnect_port()
@@ -189,16 +198,17 @@ class DebugWindow(QMainWindow):
         choice = self.port_box.currentText()
 
         if choice == "Auto-find":
-            self.log_line("Scannig for IkoDECK (this can take a few seconds)...")
+            self.log_line("Scanning for IkoDECK (this can take a few seconds)...")
             self.connect_btn.setEnabled(False)
             self.scanner = FindWorker()
             self.scanner.found.connect(self.on_scan_done)
             self.scanner.start()
             return
+
         try:
             self.ser = serial.Serial(choice, BAUD, timeout=IDLE_TIMEOUT)
         except serial.SerialException as e:
-            QMessageBox.cirtical(self, "Connection failed", str(e))
+            QMessageBox.critical(self, "Connection failed", str(e))
             return
         self.finish_connect(choice)
 
@@ -206,12 +216,13 @@ class DebugWindow(QMainWindow):
         self.connect_btn.setEnabled(True)
         if ser is None:
             self.log_line("No IkoDECK found")
-            QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable and drivers")
+            QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable and drivers.")
             return
         self.ser = ser
         self.finish_connect(ser.port)
 
     def finish_connect(self, port):
+        self.encoder_last.clear()
         self.ser.timeout = IDLE_TIMEOUT
         self.log_line(f"Connected to {port} at {BAUD} baud")
         self.connect_btn.setText("Disconnect")
@@ -229,6 +240,8 @@ class DebugWindow(QMainWindow):
         self.log_line("Disconnected")
         self.connect_btn.setText("Connect")
         self.update_send_button()
+
+    # ----- Pictures -----
 
     def select_pictures(self):
         patterns = " ".join(f"*{ext}" for ext in sorted(ALLOWED_EXTENSION))
@@ -277,23 +290,51 @@ class DebugWindow(QMainWindow):
             self.timer.start()
         self.update_send_button()
 
+    # ----- Commands and key presses -----
+
     def send_raw(self):
-        if text.lower().startswith("connect_key_press"):
-            self.conncet_key(text)
+        text = self.raw_input.text().strip()
+        if not text:
+            return
+
+        # connect_KEY_PRESS_n->path binds a program to a key
+        if text.lower().startswith("connect_key_press_"):
+            self.connect_key(text)
             self.raw_input.clear()
             return
+
+        # KEY_PRESS_n runs the key locally, like a real press
         key = parse_key_press(text)
         if key is not None:
             self.log_line(f"CMD: {text}")
             self.handle_key_press(key, "command")
             self.raw_input.clear()
             return
+
+        # Anything else goes to the deck as a raw line
         if not self.ser:
             self.log_line("Not connected")
             return
         self.ser.write((text + "\n").encode("ascii", errors="replace"))
         self.log_line(f"TX: {text}")
         self.raw_input.clear()
+
+    def connect_key(self, text: str):
+        parsed = parse_connect(text)
+        if parsed is None:
+            self.log_line("Bad format. Use: connect_KEY_PRESS_4->C:\\path\\program.exe")
+            return
+        key, path = parsed
+        if not 1 <= key <= KEYS:
+            self.log_line(f"Key must be between 1 and {KEYS}")
+            return
+        if not os.path.exists(path):
+            self.log_line(f"File not found: {path}")
+            return
+        self.bindings[key] = path
+        save_bindings(self.bindings)
+        self.update_bindings_view()
+        self.log_line(f"Bound key {key} -> {path}")
 
     def poll_serial(self):
         if not self.ser:
@@ -302,6 +343,9 @@ class DebugWindow(QMainWindow):
             while self.ser.in_waiting:
                 line = self.ser.readline().decode("ascii", errors="replace").strip()
                 if not line:
+                    continue
+                self.log_line(f"RX: {line}")
+                if self.handle_encoder(line):
                     continue
                 key = parse_key_press(line)
                 if key is not None:
@@ -313,15 +357,51 @@ class DebugWindow(QMainWindow):
     def handle_key_press(self, key: int, source: str):
         self.key_label.setText(f"Last key: {key}")
         self.log_line(f"KEY {key} pressed ({source})")
-        action = ACTIONS.get(key)
-        if action is None:
-            self.log_line(f"No action set for key {key}")
-            return
+
         try:
-            action()
+            if key in self.bindings:          # user binding first
+                os.startfile(self.bindings[key])
+            elif key in ACTIONS:              # default action
+                ACTIONS[key]()
+            else:
+                self.log_line(f"No action set for key {key}")
         except Exception as e:
             self.log_line(f"Action {key} failed: {type(e).__name__}: {e}")
-        
+
+    def handle_encoder(self, line: str) -> bool:
+        parsed = parse_encoder(line)
+        if parsed is None:
+            return False
+
+        kind, n, position = parsed
+        try:
+            if kind == "press":
+                self.log_line(f"ENCODER {n} button pressed")
+                if n == 1:                       # encoder 1 mutes/unmutes
+                    muted = toggle_mute()
+                    self.log_line(f"Output {'muted' if muted else 'unmuted'}")
+                return True
+
+            # kind == "value": the DECK sends the absolute position, so compare with the last one
+            last = self.encoder_last.get(n)
+            self.encoder_last[n] = position
+            if last is None:
+                self.log_line(f"ENCODER {n} position: {position}")
+                return True
+
+            delta = position - last
+            if delta == 0:
+                return True
+            self.log_line(f"ENCODER {n} turned {delta:+d}")
+            if n == 1:                           # encoder 1 controls volume
+                level = change_volume(delta)
+                self.log_line(f"Volume {round(level * 100)}%")
+        except Exception as e:
+            self.log_line(f"Encoder {n} failed: {type(e).__name__}: {e}")
+        return True
+
+    # ----- Saving and closing -----
+
     def save_log(self):
         path = dump_to_file("GUI log", self.log.toPlainText())
         self.log_line(f"Log saved to {path}")
@@ -335,7 +415,6 @@ class DebugWindow(QMainWindow):
 
 
 def main():
-
     app = QApplication(sys.argv)
     window = DebugWindow()
     window.show()
