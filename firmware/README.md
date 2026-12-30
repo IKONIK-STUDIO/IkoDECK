@@ -124,16 +124,10 @@ Images are stored on the MicroSD card in `/images/` as `img1.rgb565` through `im
 
 The display uses the ILI9488 driver through TFT_eSPI and is initialized with rotation 1. Image placement is fixed in firmware; there is no per-button position configuration.
 
-## Interactive Firmware Test Harness
-
-The Python serial test harness is in `firmware/tests/`. Its dependencies are listed in `firmware/tests/requirements.txt`; the current file lists `pyserial` without a pinned version. The runner is interactive and expects a test ID. It defaults to `COM3` and 115200 baud; port and image parameters are set in `firmware/tests/config.py`.
-
-See the [firmware test harness README](tests/README.md) for requirements, configuration, and test IDs. These serial tests require a connected device and are separate from compiling the firmware with `pio run`.
-
 ## Related Documentation
 
 - [Communication protocol](../docs/architecture/communication-protocol.md)
 - [Wiring guide](../docs/assembly/wiring-guide.md)
 - [Installation guide](../docs/usage/installation.md)
-- [Development setup and test harness](../docs/development/setup.md)
+- [Development setup](../docs/development/setup.md)
 - [Libraries and dependencies](../docs/references/libraries.md)

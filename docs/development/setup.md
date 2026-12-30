@@ -61,32 +61,4 @@ Open the serial monitor at the configured baud rate with:
 pio device monitor -b 115200
 ```
 
-### Run the Interactive Serial Test Harness
-
-The repository includes an interactive Python test harness in `firmware/tests/`. It requires Python and the `pyserial` dependency listed in `requirements.txt`. From the repository root:
-
-```sh
-cd firmware/tests
-python -m venv .venv
-```
-
-Activate the virtual environment:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-On macOS or Linux, use:
-
-```sh
-source .venv/bin/activate
-```
-
-Install the test dependency and start the interactive runner:
-
-```sh
-python -m pip install -r requirements.txt
-python test_runner.py
-```
-
-The test configuration defaults to `COM3` at 115200 baud. Update `SERIAL_PORT` in `firmware/tests/config.py` if the board uses another port. The harness communicates with the connected device; it is not a desktop application test suite.
+The repository does not currently include an automated or interactive firmware test harness. Firmware validation is performed by building with PlatformIO and testing on the connected ESP32 hardware.

@@ -15,7 +15,6 @@ The desktop application has not been implemented yet, so it has no dependency de
 | Library | Version / status | Component | Purpose | License | Official link |
 |---|---|---|---|---|---|
 | TFT_eSPI | 2.5.43; configured as `^2.5.43` | `firmware/` | TFT graphics and display control | FreeBSD license; the distribution also contains MIT- and BSD-licensed components and notices | [Bodmer/TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) |
-| pyserial | Unpinned in `firmware/tests/requirements.txt` | `firmware/tests/` | Serial communication for the manual test tools | BSD-3-Clause | [pyserial project](https://github.com/pyserial/pyserial) |
 
 The firmware uses the Arduino framework's `SD` and `SPI` libraries. They are provided by the configured ESP32 platform and are not listed as separately versioned dependencies in `platformio.ini`.
 
