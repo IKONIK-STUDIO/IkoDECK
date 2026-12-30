@@ -59,27 +59,27 @@ void Display::drawPicture(uint8_t pictureNum, const uint16_t* imageData) {
 
     switch (pictureNum) {
         case 1:
-            x = 21; y = 20;
+            x = 7; y = 11;
             break;
         
         case 2:
-            x = 174; y = 20;
+            x = 173; y = 11;
             break;
         
         case 3:
-            x = 327; y = 20;
+            x = 340; y = 11;
             break;
         
         case 4:
-            x = 21; y = 169;
+            x = 7; y = 178;
             break;
         
         case 5:
-            x = 174; y = 169;
+            x = 173; y = 178;
             break;
         
         case 6:
-            x = 327; y = 169;
+            x = 340; y = 178;
             break;
         
         default:
