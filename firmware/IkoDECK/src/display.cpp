@@ -12,6 +12,7 @@ void Display::initializeDisplay() {
     digitalWrite(TFT_CS, HIGH);
     tft.init();
     tft.setRotation(1);
+    tft.setSwapBytes(true);
 }
 
 void Display::clearScreen(uint8_t color) {
