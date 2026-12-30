@@ -1,4 +1,4 @@
-from tools.config import MAX_RETRIES, KEYS, UPDATE_TOKEN, PICTURE_START, PICTURE_END, PICTURE_LOSS, PICTURE_LOSSLESS
+from config import MAX_RETRIES, KEYS, UPDATE_TOKEN, PICTURE_START, PICTURE_END, PICTURE_LOSS, PICTURE_LOSSLESS
 from core.picture_upload import load_key_size
 from pathlib import Path
 from PIL import Image

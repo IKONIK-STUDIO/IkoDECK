@@ -2,6 +2,7 @@ import subprocess
 import sys
 from pathlib import Path
 import serial
+import os
 from serial.tools import list_ports
 from PySide6.QtCore import QThread, QTimer, Signal
 from PySide6.QtWidgets import (
@@ -11,9 +12,10 @@ from PySide6.QtWidgets import (
 from core.picture_upload import upload_picture, ALLOWED_EXTENSION
 from core.serial_io import update_picture
 from core.terminal_dump import dump_to_file
-from tools.config import BAUD, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT
+from config import BAUD, POLL_MS, IDLE_TIMEOUT, UPDATE_TIMEOUT, KEYS
 from core.auto_find_deck import find_deck
 from core.key_press import parse_key_press
+from core.key_bindings import parse_connect, load_bindings, save_bindings
 
 class UpdateWorker(QThread):
     succeeded = Signal()
@@ -89,7 +91,9 @@ class DebugWindow(QMainWindow):
 
         self.ser: serial.Serial | None = None
         self.worker: UpdateWorker | None = None
+        self.scanner: FindWorker | None = None
         self.pictures: list[Path] = []
+        self.bindings: dict[int, str] = load_bindings()
 
         # Port row
         self.port_box = QComboBox()
@@ -158,6 +162,9 @@ class DebugWindow(QMainWindow):
         clear_btn.clicked.connect(self.log.clear)
 
         self.refresh_ports()
+
+        for key, path in sorted(self.bindings).items():
+            self.log_line(f"Loaded binding: key {key} -> {path}")
 
     def log_line(self, text: str):
         self.log.appendPlainText(text)
@@ -271,8 +278,9 @@ class DebugWindow(QMainWindow):
         self.update_send_button()
 
     def send_raw(self):
-        if not self.ser:
-            self.log_line("Not connected")
+        if text.lower().startswith("connect_key_press"):
+            self.conncet_key(text)
+            self.raw_input.clear()
             return
         key = parse_key_press(text)
         if key is not None:

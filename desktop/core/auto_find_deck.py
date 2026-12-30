@@ -1,7 +1,7 @@
 import time
 import serial
 from serial.tools import list_ports
-from tools.config import HANDSHAKE, BAUD, SCAN_TIMEOUT
+from config import HANDSHAKE, BAUD, SCAN_TIMEOUT
 
 def find_deck(timeout=SCAN_TIMEOUT) -> serial.Serial | None:
     ports = sorted(list_ports.comports(), key = lambda p: p.vid is None)

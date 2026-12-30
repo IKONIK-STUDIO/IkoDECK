@@ -3,7 +3,7 @@ import os
 import uuid
 from pathlib import Path
 from PIL import Image
-from tools.config import APP_DATA, ALLOWED_EXTENSION, IMAGES_DIR, LAYOUT_DIR, DEVICE_LAYOUT
+from config import APP_DATA, ALLOWED_EXTENSION, IMAGES_DIR, LAYOUT_DIR, DEVICE_LAYOUT
 
 
 key_size = (131, 131) #160 x 160 px

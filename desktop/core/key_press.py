@@ -1,4 +1,4 @@
-from tools.config import KEY_PRESS_PREFIX, KEYS
+from config import KEY_PRESS_PREFIX, KEYS
 import serial
 
 def parse_key_press(line: str) -> int | None:
