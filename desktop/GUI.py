@@ -20,6 +20,7 @@ from core.key_press import parse_key_press
 from core.key_bindings import parse_connect, load_bindings, save_bindings
 from core.encoder import parse_encoder
 from core.volume import change_volume, toggle_mute
+from core.volume_osd import VolumeOSD
 
 
 # ---------- Default button actions (used when a key has no binding) ----------
@@ -79,6 +80,7 @@ class DebugWindow(QMainWindow):
         self.pictures: list[Path] = []
         self.bindings: dict[int, str] = load_bindings() or {}
         self.encoder_last: dict[int, int] = {}
+        self.osd = VolumeOSD()
 
         # Widgets
         self.port_box = QComboBox()
@@ -336,23 +338,39 @@ class DebugWindow(QMainWindow):
         self.update_bindings_view()
         self.log_line(f"Bound key {key} -> {path}")
 
-    def poll_serial(self):
-        if not self.ser:
-            return
+    def handle_encoder(self, line: str) -> bool:
+        parsed = parse_encoder(line)
+        if parsed is None:
+            return False
+
+        kind, n, position = parsed
         try:
-            while self.ser.in_waiting:
-                line = self.ser.readline().decode("ascii", errors="replace").strip()
-                if not line:
-                    continue
-                self.log_line(f"RX: {line}")
-                if self.handle_encoder(line):
-                    continue
-                key = parse_key_press(line)
-                if key is not None:
-                    self.handle_key_press(key, "real")
-        except serial.SerialException as e:
-            self.log_line(f"Serial error: {e}")
-            self.disconnect_port()
+            if kind == "press":
+                self.log_line(f"ENCODER {n} button pressed")
+                if n == 1:                       # encoder 1 mutes/unmutes
+                    muted = toggle_mute()
+                    self.log_line(f"Output {'muted' if muted else 'unmuted'}")
+                    self.osd.show_level(get_volume(), muted)
+                return True
+
+            # kind == "value": the DECK sends the absolute position, so compare with the last one
+            last = self.encoder_last.get(n)
+            self.encoder_last[n] = position
+            if last is None:
+                self.log_line(f"ENCODER {n} position: {position}")
+                return True
+
+            delta = position - last
+            if delta == 0:
+                return True
+            self.log_line(f"ENCODER {n} turned {delta:+d}")
+            if n == 1:                           # encoder 1 controls volume
+                level = change_volume(delta)
+                self.log_line(f"Volume {round(level * 100)}%")
+                self.osd.show_level(level)
+        except Exception as e:
+            self.log_line(f"Encoder {n} failed: {type(e).__name__}: {e}")
+        return True
 
     def handle_key_press(self, key: int, source: str):
         self.key_label.setText(f"Last key: {key}")
