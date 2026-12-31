@@ -352,6 +352,18 @@ void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
         case 25:
             Serial.println("Nested directory found");
             break;
+        
+        case 26:
+            Serial.println("File removal failed");
+            break;
+        
+        case 27:
+            Serial.println("Fatal error sd initialization");
+            break;
+        
+        case 28:
+            Serial.println("Fatal error images directory");
+            break;
 
         default:
             Serial.println("Unknown error code");

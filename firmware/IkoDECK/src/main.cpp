@@ -35,13 +35,13 @@ void setup() {
 
     // Initialize the storage and create the images directory
     if (!storage.initializeStorage(display.getDisplaySPI())) {
-       Serial.println("ERROR: FATAL_ERROR_SD_INITIALIZATION");
+       serialProtocol.sendErrorMessage(27);
        return;
     }
 
     // Create the images directory on the storage
     if (!storage.createImagesDirectory()) {
-        Serial.println("ERROR: FATAL_ERROR_IMAGES_DIRECTORY");
+        serialProtocol.sendErrorMessage(28);
         return;
     }
 
