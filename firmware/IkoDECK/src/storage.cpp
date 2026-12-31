@@ -206,7 +206,7 @@ bool Storage::checkSDCardFileStructure() {
     File directory = SD.open("/images");
 
     if (!directory || !directory.isDirectory()) {
-        serialProtocol.sendErrorMessage(27);
+        serialProtocol.sendErrorMessage(6);
         return false;
     }
 
@@ -251,7 +251,7 @@ bool Storage::readFile(const char* path, uint8_t*& buffer, size_t& fileSize) {
     File file = SD.open(path, FILE_READ);
 
     if (!file) {
-        serialProtocol.sendErrorMessage(28);
+        serialProtocol.sendErrorMessage(7);
         return false;
     }
 
@@ -259,7 +259,7 @@ bool Storage::readFile(const char* path, uint8_t*& buffer, size_t& fileSize) {
 
     if (fileSize == 0) {
         file.close();
-        serialProtocol.sendErrorMessage(29);
+        serialProtocol.sendErrorMessage(8);
         return false;
     }
 
@@ -270,7 +270,7 @@ bool Storage::readFile(const char* path, uint8_t*& buffer, size_t& fileSize) {
         file.close();
         fileSize = 0;
 
-        serialProtocol.sendErrorMessage(30);
+        serialProtocol.sendErrorMessage(9);
         return false;
     }
 
@@ -283,7 +283,7 @@ bool Storage::readFile(const char* path, uint8_t*& buffer, size_t& fileSize) {
         buffer = nullptr;
         fileSize = 0;
 
-        serialProtocol.sendErrorMessage(32);
+        serialProtocol.sendErrorMessage(10);
         return false;
     }
 

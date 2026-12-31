@@ -272,6 +272,26 @@ void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
         case 5:
             Serial.println("Image transfer timeout");
             break;
+        
+        case 6:
+            Serial.println("Images directory missing or inaccessible");
+            break;
+        
+        case 7:
+            Serial.println("Failed to open file");
+            break;
+        
+        case 8:
+            Serial.println("Empty file");
+            break;
+        
+        case 9:
+            Serial.println("Memory allocation failed");
+            break;
+
+        case 10:
+            Serial.println("File read failed");
+            break;
 
         case 11:
             Serial.println("Memory allocation failed");
@@ -331,30 +351,6 @@ void SerialProtocol::sendErrorMessage(uint8_t errorCode) {
 
         case 25:
             Serial.println("Nested directory found");
-            break;
-
-        case 26:
-            Serial.println("File removal failed");
-            break;
-
-        case 27:
-            Serial.println("Images directory missing or inaccessible");
-            break;
-
-        case 28:
-            Serial.println("Failed to open file");
-            break;
-
-        case 29:
-            Serial.println("Empty file");
-            break;
-
-        case 30:
-            Serial.println("Memory allocation failed");
-            break;
-
-        case 32:
-            Serial.println("File read failed");
             break;
 
         default:
