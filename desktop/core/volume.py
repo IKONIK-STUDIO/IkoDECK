@@ -8,10 +8,8 @@ STEP = 0.02  # 2% per encoder click
 
 def _endpoint():
     speakers = AudioUtilities.GetSpeakers()
-    # Newer pycaw versions expose the volume control directly
     if hasattr(speakers, "EndpointVolume"):
         return speakers.EndpointVolume
-    # Older pycaw versions need the interface activated
     interface = speakers.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
     return cast(interface, POINTER(IAudioEndpointVolume))
 

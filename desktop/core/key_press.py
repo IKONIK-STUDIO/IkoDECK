@@ -16,7 +16,7 @@ def read_key_press(ser: serial.Serial) -> int | None:
     if not raw:
         return None
     line = raw.decode("ascii", errors="replace")
-    return prase_key_press(line)
+    return parse_key_press(line)
 
 def listen_keys(ser: serial.Serial, on_press) -> None:
     while True:

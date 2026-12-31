@@ -7,7 +7,9 @@ class VolumeOSD(QWidget):
     def __init__(self):
         super().__init__(
             None,
-            Qt.FramelessWindowHint | Qt.WindowsStayOnTopHint | Qt.Tool,
+            Qt.WindowType.FramelessWindowHint
+            | Qt.WindowType.WindowStaysOnTopHint
+            | Qt.WindowType.Tool,
         )
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
@@ -30,7 +32,7 @@ class VolumeOSD(QWidget):
 
     def paintEvent(self, event):
         p = QPainter(self)
-        p.setRenderHint(QPainter.Antiliasing)
+        p.setRenderHint(QPainter.Antialiasing)
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(20, 20, 20, 210))
         p.drawRoundedRect(self.rect(), 14, 14)
@@ -49,5 +51,5 @@ class VolumeOSD(QWidget):
         text = "Muted" if self.muted else str(round(self.level *100))
         p.drawText(QRect(0, 0, WIDTH, 40), Qt.AlignCenter, text)
 
-        p.end
+        p.end()
 
