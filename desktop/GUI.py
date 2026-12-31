@@ -335,6 +335,8 @@ class DebugWindow(QMainWindow):
 
         grid = QGridLayout()
         self.key_buttons: list[QToolButton] = []
+        self.key_app_labels: list[QLabel] = []
+        self.key_app_buttons: list[QPushButton] = []
         for n in range(1, KEYS + 1):
             btn = QToolButton()
             btn.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
@@ -342,8 +344,23 @@ class DebugWindow(QMainWindow):
             btn.setMinimumSize(190, 170)
             btn.clicked.connect(lambda checked=False, k=n: self.open_picture_dialog(k))
             self.key_buttons.append(btn)
+
+            app_btn = QPushButton("Choose app")
+            app_btn.clicked.connect(lambda checked=False, k=n: self.choose_key_app(k))
+            app_label = QLabel()
+            app_label.setWordWrap(True)
+            app_label.setAlignment(Qt.AlignCenter)
+            self.key_app_labels.append(app_label)
+            self.key_app_buttons.append(app_btn)
+            tile = QWidget()
+            tile_layout = QVBoxLayout(tile)
+            tile_layout.setContentsMargins(0, 0, 0, 0)
+            tile_layout.addWidget(btn)
+            tile_layout.addWidget(app_label)
+            tile_layout.addWidget(app_btn)
+
             row, col = divmod(n - 1, 3)
-            grid.addWidget(btn, row, col)
+            grid.addWidget(tile, row, col)
 
         self.dial1 = EncoderDial("--%")
         self.dial2 = EncoderDial("--%")
@@ -485,6 +502,21 @@ class DebugWindow(QMainWindow):
 
     # ----- Keys and pictures -----
 
+    def choose_key_app(self, n: int):
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            f"Application for key {n}",
+            "",
+            "Applications (*.exe);;All files (*)",
+        )
+        if not path:
+            return
+
+        self.bindings[n] = path
+        save_bindings(self.bindings)
+        self.refresh_key_title(n)
+        self.log_line(f"Bound key {n} -> {path}")
+
     def refresh_key_title(self, n: int):
         btn = self.key_buttons[n - 1]
         path = self.pictures[n - 1]
@@ -501,7 +533,9 @@ class DebugWindow(QMainWindow):
         else:
             name = "No action"
 
-        btn.setText(f"Key {n}\n{name}")
+        btn.setText(f"Key {n}")
+        self.key_app_labels[n - 1].setText(f"App: {name}")
+        self.key_app_buttons[n - 1].setText("Change app" if n in self.bindings else "Choose app")
 
     def open_picture_dialog(self, n: int):
         dlg = QDialog(self)
