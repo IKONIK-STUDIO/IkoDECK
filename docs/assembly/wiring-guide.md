@@ -1,109 +1,96 @@
-# Temporary Wiring Guide
+# IkoDECK wiring guide
 
-> **Important:** This document describes the current temporary test wiring of IkoDECK. It is not the final hardware design. Pin assignments, module connections, and power requirements may change during development.
+Use this with the [assembly guide](assembly-guide.md). The tables follow the [Main PCB](../../hardware/pcb/Main/Main.kicad_pcb), [Matrix PCB](../../hardware/pcb/Matrix/Matrix.kicad_pcb) and [firmware pin definitions](../../firmware/IkoDECK/include/config.h) at `f7beb6f`. Pin numbers refer to **PCB pads**. Find pad 1 before turning a board over. Main J1 and Matrix J1 are different connectors.
 
-## 1. Components
+## Power and signal paths
 
-The current test setup consists of:
+```mermaid
+flowchart LR
+  USB["Rear USB-C socket"] -->|Data and power| ESP["DOIT ESP32 · Main J1/J2"]
+  ESP -->|"VIN, 3V3 LED, GND"| TFT["TFT · J3"]
+  ESP -->|"3V3, GND"| SD["microSD · J4"]
+  ESP -->|"18 SCK, 23 MOSI"| Bus["Shared SPI lines"]
+  Bus --> TFT
+  Bus --> SD
+  ESP -->|"17 CS, 4 DC, 22 RST"| TFT
+  ESP -->|"16 CS"| SD
+  SD -->|"19 MISO"| ESP
+  ESP <-->|"J5 to J1 · five wires"| Keys["Matrix · six keys"]
+  Knobs["EC11 pair · SW1/SW2"] -->|"A, B, push"| ESP
+```
 
-| Component | Description |
-| :--- | :--- |
-| Microcontroller | ESP32 DevKit V1 (ESP-WROOM-32) |
-| Display | 3.5-inch ILI9488 SPI TFT |
-| Storage module | 6-pin SPI MicroSD module |
-| Buttons | 6 physical buttons arranged as a 2×3 matrix |
-| Rotary controls | 2 rotary encoders with push buttons |
+Power the deck through the ESP32 USB data port via the extension. Leave other power sources disconnected. The Main routes VIN to the TFT supply. Use a TFT breakout rated for the USB-derived VIN rail with 3.3 V logic and a 3.3 V-compatible LED input. Check the actual module before applying power. Keep VIN off the microSD supply and all GPIOs.
 
-## 2. Current Pin Assignments
+### Main J1 and J2 · ESP32
 
-The following assignments match the current firmware configuration.
+Fit the **30-pin DOIT ESP32 DevKit V1** on the rear. Viewed through the front, USB points left. Check both row ends before soldering.
 
-| ESP32 Pin | Connected Component | Signal |
-| :--- | :--- | :--- |
-| `GPIO18` | TFT / MicroSD | Shared SPI SCK |
-| `GPIO23` | TFT / MicroSD | Shared SPI MOSI |
-| `GPIO19` | MicroSD module | SPI MISO (SD DO) |
-| `GPIO17` | TFT display | CS |
-| `GPIO4` | TFT display | DC |
-| `GPIO22` | TFT display | RST |
-| `GPIO16` | MicroSD module | CS |
-| `GPIO32` | Button matrix | ROW1 |
-| `GPIO33` | Button matrix | ROW2 |
-| `GPIO25` | Button matrix | COL1 |
-| `GPIO26` | Button matrix | COL2 |
-| `GPIO27` | Button matrix | COL3 |
-| `GPIO34` | Rotary encoder 1 | Phase A |
-| `GPIO35` | Rotary encoder 1 | Phase B |
-| `GPIO13` | Rotary encoder 1 | Push button |
-| `GPIO36` | Rotary encoder 2 | Phase A |
-| `GPIO39` | Rotary encoder 2 | Phase B |
-| `GPIO21` | Rotary encoder 2 | Push button |
+| Main row | Pad 1 | Pad 14 | Pad 15 |
+|---|---|---|---|
+| J1 | GPIO23 | GND | 3V3 |
+| J2 | EN, unused on Main | GND | VIN |
 
-## 3. Display and MicroSD Connections
+Solder both ground pins. J1.14 and J2.14 share one GND net. With USB disconnected, verify continuity to J3.13 and J4.1.
 
-The TFT display and MicroSD module use the SPI interface.
+### Main J3 · ILI9488 TFT
 
-The display and MicroSD module share the SPI clock and controller-to-device data line:
+The header is on the right of the display when viewed from the front. Pad 1 is at the top, pad 14 at the bottom. For a shorter header, match the VCC and GND end first and check every signal.
 
-- `GPIO18` - SCK
-- `GPIO23` - MOSI
+| J3 | Module marking | Main connection |
+|---|---|---|
+| 1–5 | Touch pins, if present | Unconnected |
+| 6 | SDO / MISO | Unconnected |
+| 7 | LED / BL | 3V3 |
+| 8 | SCK / CLK | GPIO18 |
+| 9 | SDI / MOSI | GPIO23 |
+| 10 | DC / RS | GPIO4 |
+| 11 | RESET / RST | GPIO22 |
+| 12 | CS | GPIO17 |
+| 13 | GND | GND |
+| 14 | VCC | VIN |
 
-The MicroSD module's `DO/MISO` connects to `GPIO19`. The TFT display's `SDO/MISO` pin is not connected; the display only needs the clock, MOSI, and its control pins for the current write-only use.
+The firmware names GPIO19 as SPI MISO. Only the separate card reader drives that line. Leave TFT SDO and the display's onboard card slot disconnected.
 
-Separate chip-select pins are assigned:
+### Main J4 · separate 3.3 V microSD reader
 
-- TFT display: `GPIO17`
-- MicroSD module: `GPIO16`
+Fit the reader on the rear. Match its printed labels even if the row appears reversed.
 
-Additional TFT control pins:
+| J4 | Module marking | Main connection |
+|---|---|---|
+| 1 | GND | GND |
+| 2 | MISO / DO | GPIO19 |
+| 3 | CLK / SCK | GPIO18 |
+| 4 | MOSI / DI | GPIO23 |
+| 5 | CS | GPIO16 |
+| 6 | 3V3 | 3V3 |
 
-- `GPIO4` - DC
-- `GPIO22` - RST
+## Main J5 to Matrix J1
 
+Solder five insulated wires straight through by **pad number**. These are all scan signals. No supply or ground wire goes on this connector.
 
-## 4. Six-Button Matrix
+| Main J5 | Matrix J1 | Signal | ESP32 | Keys |
+|---|---|---|---|---|
+| 1 | 1 | COL3 | GPIO27 | 3, 6 |
+| 2 | 2 | COL2 | GPIO26 | 2, 5 |
+| 3 | 3 | COL1 | GPIO25 | 1, 4 |
+| 4 | 4 | ROW1 | GPIO32 | 1, 2, 3 |
+| 5 | 5 | ROW2 | GPIO33 | 4, 5, 6 |
 
-The six physical buttons are arranged in a 2×3 matrix.
+Viewed from the front, keys 1–3 run left to right across the top and 4–6 across the bottom. The firmware pulls the columns high and drives one row low at a time.
 
-| Matrix Signal | ESP32 GPIO |
-| :--- | :--- |
-| ROW1 | `GPIO32` |
-| ROW2 | `GPIO33` |
-| COL1 | `GPIO25` |
-| COL2 | `GPIO26` |
-| COL3 | `GPIO27` |
+For key *n*, the path is column → SW*n* pad 2 → SW*n* pad 1 → D*n* pad 2 (anode) → D*n* pad 1 (banded cathode) → row. Matrix SW1–SW6 are active. SW7–SW24 provide mechanical support and have no signal connection.
 
-The row pins are outputs; the firmware drives the active row LOW. The column pins use `INPUT_PULLUP`. The individual physical button-to-matrix-position mapping is not specified in this document.
+## Main SW1 and SW2 · raised rotary encoders
 
+Wire each encoder to its own footprint with five short leads. The two footprints face opposite ways. Use pad names and check the common terminal with a meter. The two MP slots are mechanical.
 
-## 5. Rotary Encoders
+| Main footprint | A | B | C | S1 push | S2 |
+|---|---|---|---|---|---|
+| SW1, upper | GPIO34 via R4 pull-up | GPIO35 via R3 pull-up | GND | GPIO13 | GND |
+| SW2, lower | GPIO36 via R1 pull-up | GPIO39 via R2 pull-up | GND | GPIO21 | GND |
 
-| Encoder Signal | ESP32 GPIO |
-| :--- | :--- |
-| Encoder 1 phase A | `GPIO34` |
-| Encoder 1 phase B | `GPIO35` |
-| Encoder 1 push button | `GPIO13` |
-| Encoder 2 phase A | `GPIO36` |
-| Encoder 2 phase B | `GPIO39` |
-| Encoder 2 push button | `GPIO21` |
+R1–R4 each connect a phase to 3V3 through 10 kΩ. The push inputs use internal pull-ups and read low when pressed. Do not feed a supply into C or S2.
 
-The phase pins are configured as inputs without internal pull-ups. GPIO34, GPIO35, GPIO36, and GPIO39 are input-only pins on the ESP32. The push-button pins use `INPUT_PULLUP` and are active LOW.
+Before tightening H1–H4, route the five Matrix leads clear of the screw heads and spacers. Keep the encoder leads clear of H5 and H6. With USB disconnected, confirm continuity from each end of every lead to its matching pad.
 
-## 6. Power and Voltage Notes
-
-- ESP32 GPIO pins operate at 3.3 V logic levels.
-- ESP32 GPIO pins are **not 5 V tolerant**.
-- Never apply a 5 V logic signal directly to an ESP32 GPIO pin.
-- The required supply voltage for the TFT and MicroSD modules has not yet been finalized.
-- Check the exact module specifications before connecting their power pins.
-- Do not assume that a module's power input and its logic signal voltage have the same requirements.
-
-## 7. Temporary Configuration Notice
-
-This wiring configuration is intended only for the current test setup.
-
-It must not be treated as the final electrical design or manufacturing reference.
-
-If a GPIO assignment or physical connection changes during testing, update this document and `firmware/README.md` immediately so that both remain consistent with the actual hardware.
-
-The final wiring guide will be prepared after the hardware connections have been tested and finalized.
+For first power-up and signal checks, see [troubleshooting](troubleshooting.md).
