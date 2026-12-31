@@ -1,111 +1,327 @@
 # Development Roadmap
 
-This document tracks the development phases, milestones, and current status of the IkoDECK project.
+This document tracks the development milestones, implementation
+progress and remaining validation tasks of IkoDECK.
+
+## Project Status
+
+**Current milestone:** v1.0.0 — Initial Release
+
+IkoDECK has reached its first public release milestone. The hardware
+designs, ESP32 firmware, Windows desktop application, enclosure models
+and project documentation are available in the repository.
+
+Core hardware functionality has been tested using a breadboard
+prototype. Manufacturing and validation of the final custom PCBs
+and complete enclosure remain pending.
 
 ## Status Definitions
 
 | Status | Description |
 | :--- | :--- |
-| Planned | The task has been identified but work has not started. |
-| In Progress | The task is currently being worked on. |
-| Testing | The task has been implemented and is being tested. |
-| Done | The task has been completed. |
+| ✅ Done | Implementation or design work has been completed. |
+| 🧪 Testing | Implementation is complete and validation is underway. |
+| 🚧 In Progress | Work has started and is still ongoing. |
+| 📋 Planned | Work has been identified but has not started yet. |
 
-Firmware implementation statuses refer to functionality present in the source. Hardware and end-to-end testing are tracked separately.
+Implementation and physical validation are tracked separately.
 
-## Phase 1: Hardware Design, CAD and PCB
+---
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Define the hardware requirements and layout | Hardware | In Progress |
-| Design the enclosure and physical button layout | Hardware / CAD | In Progress |
-| Create the 3D CAD model | Hardware / CAD | Planned |
-| Design the Main and Matrix PCBs | Hardware / PCB | In Progress |
-| Verify component placement and physical compatibility | Hardware / CAD / PCB | Planned |
-| Prepare the manufacturing files and source files | Hardware / CAD / PCB | In Progress |
+## Phase 1 — Hardware Design and Engineering
 
-## Phase 2: ESP32 Firmware
+| Task | Status |
+| :--- | :--- |
+| Define hardware requirements and system architecture | ✅ Done |
+| Select the ESP32 development board | ✅ Done |
+| Select the TFT display and microSD module | ✅ Done |
+| Design the six-button matrix | ✅ Done |
+| Design the dual rotary encoder layout | ✅ Done |
+| Design the Main PCB | ✅ Done |
+| Design the Matrix PCB | ✅ Done |
+| Create KiCad schematics and source files | ✅ Done |
+| Prepare Gerber manufacturing archives | ✅ Done |
+| Design PCB mounting points and spacer layout | ✅ Done |
+| Verify physical compatibility with manufactured components | 📋 Planned |
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Set up the ESP32 firmware project | `firmware/` | Done |
-| Implement detection of the six physical buttons | `firmware/` | Done |
-| Identify individual button presses | `firmware/` | Done |
-| Implement two rotary encoders and their push buttons | `firmware/` | Done |
-| Implement serial communication | `firmware/` | Done |
-| Implement image reception | `firmware/` | Done |
-| Implement image transfer verification responses | `firmware/` | Done |
-| Display the received images in their assigned areas | `firmware/` | Done |
-| Test firmware functionality with the hardware | `firmware/` | Planned |
+**Resources**
 
-## Phase 3: Serial Communication Protocol
+- [Hardware](../../hardware/)
+- [PCB Designs](../../hardware/pcb/)
+- [Gerber Files](../../hardware/pcb/Gerber/)
+- [Bill of Materials](../../BOM/BOM.csv)
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Define the device initialization handshake (`STREAM_DECK_INITIAL`) | Protocol | Done |
-| Define the picture update handshake (`STREAM_DECK_UPDATE`) | Protocol | Done |
-| Define the picture transfer sequence (`PICTURE_START` / `PICTURE_END`) | Protocol | Done |
-| Define image transfer verification (`PICTURE_LOSSLESS` / `PICTURE_LOSS`) | Protocol | Done |
-| Define button press messages (`KEY_PRESS_(1-6)`) | Protocol | Done |
-| Define rotary encoder messages | Protocol | Done |
-| Finalize byte-level framing and image length handling | Protocol | Done |
-| Define timeout and retry limits | Protocol | In Progress |
-| Agree on serial communication settings | Protocol | Done |
-| Implement and test the protocol on both sides | `desktop/` / `firmware/` | Planned |
+---
 
-## Phase 4: Python Desktop Application
+## Phase 2 — Mechanical Design and CAD
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Set up the Python desktop application project and dependency list | `desktop/` | Done |
-| Implement serial port scanning and manual connection | `desktop/` | Done |
-| Implement the PySide6 Setup, Keys, and Debug pages | `desktop/` | Done |
-| Import PNG/JPG images and resize them to 131 × 131 pixels | `desktop/` | Done |
-| Upload six RGB565 images with transfer responses and retries | `desktop/` | Done |
-| Configure executable paths for key events | `desktop/` | Done |
-| Handle rotary encoder events and Windows volume/mute controls | `desktop/` | Done |
-| Add debug logging and log export | `desktop/` | Done |
-| Package the application for end-user installation | `desktop/` | Planned |
-| Test the application and complete deck workflow on supported systems | `desktop/` | In Progress |
+| Task | Status |
+| :--- | :--- |
+| Design the enclosure and internal layout | ✅ Done |
+| Design the front panel | ✅ Done |
+| Design the transparent button cap mechanism | ✅ Done |
+| Design the side panels and enclosure components | ✅ Done |
+| Design the rotary encoder stands | ✅ Done |
+| Design the USB-C extension mounting solution | ✅ Done |
+| Create the complete assembly model | ✅ Done |
+| Export STEP and STL files | ✅ Done |
+| Create individual component renders | ✅ Done |
+| Create assembled device renders | ✅ Done |
+| Validate printed component tolerances | 📋 Planned |
+| Validate button travel and mechanical stability | 📋 Planned |
+| Verify final enclosure compatibility | 📋 Planned |
 
-## Phase 5: Physical Construction and Testing
+**Resources**
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Acquire the required components | BOM / Hardware | Planned |
-| Manufacture the PCB | Hardware / PCB | Planned |
-| Manufacture the enclosure and other physical parts | Hardware / CAD | Planned |
-| Assemble the physical device | Hardware | Planned |
-| Install and test the ESP32 firmware | `firmware/` | Planned |
-| Connect and test the desktop application | `desktop/` | Planned |
-| Test all six physical buttons | Hardware / Firmware | Planned |
-| Test image transfer and display functionality | `desktop/` / `firmware/` | Planned |
-| Test configured button actions | `desktop/` | Planned |
-| Perform final system testing | Hardware / `desktop/` / `firmware/` | Planned |
+- [3D Models](../../hardware/3d-models/)
+- [STEP Files](../../hardware/3d-models/step/)
+- [STL Files](../../hardware/3d-models/stl/)
+- [Component Renders](../../images/renders/)
+- [Finished Build Renders](../../images/finished-build/)
 
-## Phase 6: Documentation and Project Finalization
+---
 
-| Task | Component | Status |
-| :--- | :--- | :--- |
-| Document the project goals and requirements | `docs/` | Done |
-| Document the serial communication protocol | `docs/` | Done |
-| Document the bill of materials | `BOM/` | Done |
-| Create the security policy | `SECURITY.md` | Done |
-| Create the AI usage policy | `AI_USAGE.md` | Done |
-| Create GitHub issue templates | `.github/` | Done |
-| Create the pull request template | `.github/` | Done |
-| Document hardware assembly and wiring | `docs/` | In Progress |
-| Add PCB design sources and Gerber archives | `hardware/` | In Progress |
-| Add build documentation and project photographs | `docs/` | In Progress |
-| Prepare the final project README | Repository root | In Progress |
-| Review and verify the complete documentation | `docs/` | In Progress |
+## Phase 3 — ESP32 Firmware
+
+| Task | Status |
+| :--- | :--- |
+| Set up the PlatformIO development environment | ✅ Done |
+| Configure ESP32 GPIO assignments | ✅ Done |
+| Implement the 2 × 3 button matrix | ✅ Done |
+| Implement button debouncing | ✅ Done |
+| Implement individual button identification | ✅ Done |
+| Implement dual rotary encoder support | ✅ Done |
+| Implement rotary encoder push-button detection | ✅ Done |
+| Implement serial communication | ✅ Done |
+| Implement microSD storage management | ✅ Done |
+| Implement shared SPI bus initialization | ✅ Done |
+| Implement ILI9488 TFT display support | ✅ Done |
+| Implement RGB565 image reception | ✅ Done |
+| Implement image transfer verification | ✅ Done |
+| Implement automatic display updates | ✅ Done |
+| Implement firmware error reporting | ✅ Done |
+| Test core functionality on a breadboard prototype | ✅ Done |
+| Validate firmware on the manufactured PCBs | 📋 Planned |
+
+**Resources**
+
+- [Firmware](../../firmware/IkoDECK/)
+- [Firmware Source Code](../../firmware/IkoDECK/src/)
+- [Firmware Headers](../../firmware/IkoDECK/include/)
+
+---
+
+## Phase 4 — Communication Protocol
+
+| Task | Status |
+| :--- | :--- |
+| Define serial communication settings | ✅ Done |
+| Implement device initialization handshake | ✅ Done |
+| Implement picture update handshake | ✅ Done |
+| Define binary RGB565 image transfers | ✅ Done |
+| Implement image transfer acknowledgements | ✅ Done |
+| Implement failed image transfer retries | ✅ Done |
+| Define individual key press messages | ✅ Done |
+| Define rotary encoder messages | ✅ Done |
+| Implement image transfer timeout handling | ✅ Done |
+| Test six-image transfer and display indexing on the prototype | ✅ Done |
+| Validate connection recovery and interrupted transfers | 🧪 Testing |
+| Complete end-to-end testing with the Windows application | 🧪 Testing |
+
+**Resources**
+
+- [Communication Protocol](../architecture/communication-protocol.md)
+- [System Overview](../architecture/system-overview.md)
+- [Architecture Diagrams](../../images/diagrams/)
+
+---
+
+## Phase 5 — Windows Desktop Application
+
+| Task | Status |
+| :--- | :--- |
+| Set up the Python desktop application | ✅ Done |
+| Implement the PySide6 graphical interface | ✅ Done |
+| Create the Setup, Keys and Debug pages | ✅ Done |
+| Implement automatic serial device discovery | ✅ Done |
+| Implement manual serial port selection | ✅ Done |
+| Implement individual key configuration | ✅ Done |
+| Implement graphical application selection | ✅ Done |
+| Implement application launching | ✅ Done |
+| Implement PNG and JPG image importing | ✅ Done |
+| Implement image resizing to 131 × 131 pixels | ✅ Done |
+| Implement RGB565 image conversion | ✅ Done |
+| Implement six-image uploads | ✅ Done |
+| Implement image transfer retries | ✅ Done |
+| Implement persistent key bindings | ✅ Done |
+| Implement rotary encoder event handling | ✅ Done |
+| Implement Windows volume and mute controls | ✅ Done |
+| Implement the volume overlay | ✅ Done |
+| Implement debug logging and log export | ✅ Done |
+| Integrate application branding | ✅ Done |
+| Create the automated Windows build workflow | ✅ Done |
+| Validate the packaged Windows executable | 📋 Planned |
+| Complete application and device integration testing | 🧪 Testing |
+
+**Resources**
+
+- [Desktop Application](../../desktop/)
+- [Installation Guide](../usage/installation.md)
+- [User Guide](../usage/user-guide.md)
+- [Windows Build Workflow](../../.github/workflows/build-windows.yml)
+
+---
+
+## Phase 6 — Prototyping and Physical Construction
+
+| Task | Status |
+| :--- | :--- |
+| Acquire core electronic components | ✅ Done |
+| Assemble a breadboard prototype | ✅ Done |
+| Upload and run the ESP32 firmware | ✅ Done |
+| Test button matrix functionality | ✅ Done |
+| Test rotary encoder functionality | ✅ Done |
+| Test TFT display communication | ✅ Done |
+| Test microSD initialization and storage | ✅ Done |
+| Test individual image placement and indexing | ✅ Done |
+| Verify shared SPI operation | ✅ Done |
+| Acquire remaining production components | 📋 Planned |
+| Manufacture the Main and Matrix PCBs | 📋 Planned |
+| Manufacture the enclosure and button caps | 📋 Planned |
+| Solder and assemble the final PCBs | 📋 Planned |
+| Assemble the complete physical device | 📋 Planned |
+| Validate all six physical button mechanisms | 📋 Planned |
+| Perform extended reliability testing | 📋 Planned |
+| Document the finished physical build | 📋 Planned |
+
+### Prototype Validation
+
+The breadboard prototype demonstrated the core functionality of
+the IkoDECK hardware, including physical inputs, display rendering,
+microSD storage and serial image transfers.
+
+Testing also helped identify and resolve wiring and power distribution
+issues before final PCB manufacturing.
+
+The final custom PCB assembly and enclosure still require physical
+validation.
+
+---
+
+## Phase 7 — Documentation and Media
+
+| Task | Status |
+| :--- | :--- |
+| Document the project overview | ✅ Done |
+| Document project goals and requirements | ✅ Done |
+| Document the system architecture | ✅ Done |
+| Document the serial communication protocol | ✅ Done |
+| Prepare the bill of materials | ✅ Done |
+| Create the assembly guide | ✅ Done |
+| Create the wiring guide | ✅ Done |
+| Create the troubleshooting guide | ✅ Done |
+| Create installation and usage documentation | ✅ Done |
+| Document the development environment | ✅ Done |
+| Collect component specifications and references | ✅ Done |
+| Create hardware and communication diagrams | ✅ Done |
+| Create assembly illustrations | ✅ Done |
+| Create PCB and mechanical renders | ✅ Done |
+| Create promotional materials and branding | ✅ Done |
+| Create the English demonstration video | ✅ Done |
+| Create the Hungarian demonstration video | ✅ Done |
+| Create contribution guidelines | ✅ Done |
+| Create the security policy | ✅ Done |
+| Document AI usage | ✅ Done |
+| Create GitHub issue and pull request templates | ✅ Done |
+| Prepare the project changelog | ✅ Done |
+| Prepare the final project README | ✅ Done |
+| Add photographs of the manufactured device | 📋 Planned |
+
+**Resources**
+
+- [Documentation](../)
+- [Assembly Guide](../assembly/assembly-guide.md)
+- [Wiring Guide](../assembly/wiring-guide.md)
+- [Troubleshooting](../assembly/troubleshooting.md)
+- [Reference Materials](../../references/)
+- [Media](../../media/)
+
+---
+
+## Phase 8 — Initial Public Release
+
+| Task | Status |
+| :--- | :--- |
+| Integrate firmware into the main branch | ✅ Done |
+| Integrate the desktop application into the main branch | ✅ Done |
+| Publish hardware design sources | ✅ Done |
+| Publish manufacturing files | ✅ Done |
+| Publish mechanical design files | ✅ Done |
+| Prepare release documentation | ✅ Done |
+| Configure automated Windows builds | ✅ Done |
+| Create the v1.0.0 release tag | ✅ Done |
+| Publish the initial GitHub Release | ✅ Done |
+| Verify the downloadable Windows executable | ✅ Done |
+
+The initial release provides the source code, hardware designs,
+manufacturing files and documentation required to reproduce
+and further develop IkoDECK.
+
+Final physical construction and long-term reliability testing
+will continue after the initial release.
+
+---
+
+## Future Development
+
+The following improvements may be considered after the initial
+hardware has been manufactured and validated.
+
+### Hardware
+
+- Improve mechanical tolerances based on physical testing.
+- Refine button stability and tactile feedback.
+- Evaluate enclosure durability.
+- Optimize PCB layouts based on manufacturing feedback.
+
+### Firmware
+
+- Improve serial connection recovery.
+- Optimize image transfer performance.
+- Improve storage error recovery.
+- Reduce unnecessary image transfers.
+- Evaluate additional diagnostic capabilities.
+
+### Desktop Application
+
+- Add multiple configuration profiles.
+- Add automatic profile switching.
+- Support additional configurable button actions.
+- Expand rotary encoder customization.
+- Improve device connection recovery.
+- Improve application usability and accessibility.
+
+### Documentation
+
+- Add photographs of the physical assembly process.
+- Publish real-world hardware testing results.
+- Document manufacturing feedback and hardware revisions.
+- Expand troubleshooting documentation based on user feedback.
+
+These improvements are potential future development directions.
+Their implementation depends on testing results, available resources
+and project priorities.
 
 ---
 
 ## Roadmap Maintenance
 
-- Update task statuses when work actually starts, enters testing, or is completed.
-- Do not mark unfinished or untested functionality as Done.
-- Do not add estimated completion dates.
-- Add dates only when recording milestones that have actually happened.
-- Keep this roadmap consistent with the current state of the repository and the project.
+- Update milestones when their actual status changes.
+- Track implementation and physical validation separately.
+- Record completed releases in the [Changelog](../../CHANGELOG.md).
+- Avoid speculative completion dates.
+- Keep the roadmap consistent with the repository and physical hardware.
+
+---
+
+[Back to the project README](../../README.md)

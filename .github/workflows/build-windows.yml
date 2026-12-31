@@ -28,13 +28,19 @@ jobs:
           python -m pip install -r requirement.txt
           python -m pip install pyinstaller
 
-      - name: Build EXE
+      - name: Check Python syntax
         working-directory: desktop
         run: |
-          python -m PyInstaller --onefile --windowed --name IkoDECK GUI.py
+          python -m compileall -q GUI.py config.py core
+
+      - name: Build Windows executable
+        working-directory: desktop
+        run: |
+          python -m PyInstaller --clean --onefile --windowed --name IkoDECK --add-data "assets:assets" GUI.py
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "${{ github.ref_name }}" desktop/dist/IkoDECK.exe --generate-notes --verify-tag
+          gh release create "$env:RELEASE_TAG" desktop/dist/IkoDECK.exe --title "IkoDECK $env:RELEASE_TAG" --generate-notes --verify-tag

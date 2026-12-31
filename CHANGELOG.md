@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-31
+
+### Initial release
+
+The first public release of IkoDECK includes the ESP32 firmware,
+Windows desktop application, custom PCB designs, 3D-printable
+enclosure models and supporting documentation.
+
+This release represents the initial design and software milestone.
+Physical assembly and complete hardware validation remain pending.
+
+### Added
+
+- English and Hungarian product showcase animations.
+- Complete repository README.
+- Windows executable packaging with bundled graphical assets.
+- Updated project and development documentation.
+- Added English and Hungarian project demonstration videos.
+- Added per-key application selection through the graphical interface.
+- Added the final project README and updated development roadmap.
+
+### Development history
+
 ### 2026-12-31 — Desktop integration and project documentation
 
 #### Added
