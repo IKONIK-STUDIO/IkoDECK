@@ -1,23 +1,27 @@
 # External Resources and References
 
-This register lists external technical references explicitly linked from the project files. It does not imply that an external design or implementation was copied into IkoDECK.
+This register lists external documentation used by the current project. It does not imply that an external implementation or design was copied into IkoDECK.
 
-## Originality and Attribution
+## Desktop application
 
-IkoDECK's implementation is maintained as project work. External material should be recorded here with its purpose and attribution; listing a source does not imply that its circuit, program, or CAD design was copied. Any third-party material included in the project must retain its required attribution.
+| Resource | Purpose |
+|---|---|
+| [Qt for Python documentation](https://doc.qt.io/qtforpython-6/) | PySide6 GUI framework reference. |
+| [pySerial documentation](https://pyserial.readthedocs.io/) | Serial port discovery and communication reference. |
+| [Pillow documentation](https://pillow.readthedocs.io/) | Image loading and resizing reference. |
+| [pycaw project](https://github.com/AndreMiras/pycaw) | Windows audio volume and mute integration. |
+| [comtypes project](https://github.com/enthought/comtypes) | COM support used by the Windows audio integration. |
 
-## Hardware and Electronics References
+## Firmware and hardware
 
-No external hardware or electronics design references are currently recorded in the project documentation.
+| Resource | Purpose |
+|---|---|
+| [PlatformIO project configuration](https://docs.platformio.org/page/projectconf.html) | Reference linked by the firmware PlatformIO configuration. |
+| [TFT_eSPI project](https://github.com/Bodmer/TFT_eSPI) | TFT graphics library source and documentation. |
+| [Arduino-ESP32 project](https://github.com/espressif/arduino-esp32) | ESP32 Arduino framework, including SD and SPI libraries. |
 
-## Software and Protocol References
+The current IkoDECK serial protocol is project-defined and documented in the [communication protocol](../architecture/communication-protocol.md). No external protocol source is recorded.
 
-| Source | URL | Purpose in the project | Attribution |
-|---|---|---|---|
-| PlatformIO Project Configuration documentation | [docs.platformio.org](https://docs.platformio.org/page/projectconf.html) | Reference linked from `firmware/IkoDECK/platformio.ini` for PlatformIO project configuration options. | PlatformIO documentation |
+## Attribution and originality
 
-No external protocol design source is currently recorded. The IkoDECK serial message definitions are documented in the [communication protocol](../architecture/communication-protocol.md).
-
-## Mechanical and CAD References
-
-No external mechanical or CAD design references are currently recorded in the project documentation.
+When external material directly informs a design decision, record the source and its specific relevance here. Do not copy third-party source code, CAD, or circuit designs into the project without appropriate permission and attribution.

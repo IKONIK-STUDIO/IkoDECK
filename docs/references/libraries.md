@@ -1,23 +1,28 @@
 # Third-Party Software Libraries
 
-This document records libraries declared or planned for IkoDECK. Versions and statuses reflect the dependency files in the repository; an unpinned dependency may resolve to a different release in another build environment.
+This document records dependencies declared by the current desktop and firmware projects. Desktop versions are not pinned in `desktop/requirement.txt`; firmware platform versions are not pinned in `platformio.ini`.
 
-## Desktop Application (`desktop/`)
+## Desktop application
 
-| Library | Version / status | Component | Purpose | License | Official link |
-|---|---|---|---|---|---|
-| PySide6 | Planned; version not selected | `desktop/` | Planned graphical user interface | To be reviewed when selected | [Qt for Python documentation](https://doc.qt.io/qtforpython-6/) |
+| Library | Declaration | Purpose | Official project |
+|---|---|---|---|
+| PySide6 | `PySide6` | Desktop GUI | [Qt for Python](https://doc.qt.io/qtforpython-6/) |
+| pyserial | `pyserial` | USB serial port discovery and communication | [pySerial](https://pyserial.readthedocs.io/) |
+| Pillow | `Pillow` | Image loading, resizing, and RGB565 preparation | [Pillow](https://pillow.readthedocs.io/) |
+| pycaw | `pycaw` | Windows audio volume and mute control | [pycaw](https://github.com/AndreMiras/pycaw) |
+| comtypes | `comtypes` | Windows COM access used by pycaw | [comtypes](https://github.com/enthought/comtypes) |
 
-The desktop application has not been implemented yet, so it has no dependency declaration.
+Install these dependencies from `desktop/` with `python -m pip install -r requirement.txt`.
 
-## ESP32 Firmware (`firmware/`)
+## ESP32 firmware
 
-| Library | Version / status | Component | Purpose | License | Official link |
-|---|---|---|---|---|---|
-| TFT_eSPI | 2.5.43; configured as `^2.5.43` | `firmware/` | TFT graphics and display control | FreeBSD license; the distribution also contains MIT- and BSD-licensed components and notices | [Bodmer/TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) |
+| Library | Declaration | Purpose | Official project |
+|---|---|---|---|
+| TFT_eSPI | `bodmer/TFT_eSPI@^2.5.43` | ILI9488 TFT drawing | [Bodmer/TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) |
+| Arduino `SD` and `SPI` | Supplied by the ESP32 Arduino framework | SD storage and shared SPI bus | [Arduino-ESP32](https://github.com/espressif/arduino-esp32) |
 
-The firmware uses the Arduino framework's `SD` and `SPI` libraries. They are provided by the configured ESP32 platform and are not listed as separately versioned dependencies in `platformio.ini`.
+The PlatformIO `espressif32` platform is not pinned to a specific version.
 
-## License Notes
+## License notes
 
-The repository's project license is in [`../../LICENSE`](../../LICENSE). Third-party libraries retain their own licenses and notices; check the relevant upstream license files when distributing them. PySide6's licensing must be reviewed after the project selects and declares a version.
+Check upstream license files when distributing third-party libraries. The application currently targets Windows because its host actions use Windows APIs. PySide6's licensing should be reviewed for the intended distribution model.

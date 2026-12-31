@@ -57,21 +57,16 @@ Firmware implementation statuses refer to functionality present in the source. H
 
 | Task | Component | Status |
 | :--- | :--- | :--- |
-| Set up the Python desktop application project | `desktop/` | Planned |
-| Implement the initial command-line interface | `desktop/` | Planned |
-| Implement serial port detection and device initialization | `desktop/` | Planned |
-| Implement independent configuration for all six buttons | `desktop/` | Planned |
-| Implement image importing and PNG conversion | `desktop/` | Planned |
-| Implement image resizing to a predefined square resolution | `desktop/` | Planned |
-| Detect actual image content changes | `desktop/` | Planned |
-| Implement the picture update handshake and transfer cycle | `desktop/` | Planned |
-| Handle image transfer errors and retransmission | `desktop/` | Planned |
-| Implement configurable executable paths | `desktop/` | Planned |
-| Implement button actions, including application launching | `desktop/` | Planned |
-| Handle rotary encoder position and push-button messages | `desktop/` | Planned |
-| Implement the Discord microphone mute toggle | `desktop/` | Planned |
-| Design and implement the PySide6 graphical interface | `desktop/` | Planned |
-| Test the application on supported operating systems | `desktop/` | Planned |
+| Set up the Python desktop application project and dependency list | `desktop/` | Done |
+| Implement serial port scanning and manual connection | `desktop/` | Done |
+| Implement the PySide6 Setup, Keys, and Debug pages | `desktop/` | Done |
+| Import PNG/JPG images and resize them to 131 × 131 pixels | `desktop/` | Done |
+| Upload six RGB565 images with transfer responses and retries | `desktop/` | Done |
+| Configure executable paths for key events | `desktop/` | Done |
+| Handle rotary encoder events and Windows volume/mute controls | `desktop/` | Done |
+| Add debug logging and log export | `desktop/` | Done |
+| Package the application for end-user installation | `desktop/` | Planned |
+| Test the application and complete deck workflow on supported systems | `desktop/` | In Progress |
 
 ## Phase 5: Physical Construction and Testing
 

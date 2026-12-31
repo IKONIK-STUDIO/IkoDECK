@@ -1,61 +1,60 @@
 # Installation Guide
 
-IkoDECK is a DIY project with an ESP32 firmware and a planned desktop application. The desktop application is not ready for installation yet. Firmware build and upload instructions are provided below.
+IkoDECK is a DIY device. Install the desktop application from its Python source and build/upload the ESP32 firmware separately.
 
-## Desktop Application Installation
-
-**Work in progress:** the desktop application is still under development. The following sections identify the end-user installation topics that will be completed when the application is ready.
-
-### System Requirements and Supported Operating Systems
-
-Work in progress.
-
-### Download and Installation
-
-Work in progress. No desktop application release package is available yet.
-
-### USB Serial Drivers
-
-Work in progress. The USB-to-serial bridge and driver requirements will be documented for the supported device and operating systems.
-
-### First Launch and Device Connection
-
-Work in progress.
-
-### Application Updates
-
-Work in progress. The release and update process has not been defined yet.
-
-## ESP32 Firmware Installation
+## Desktop application installation
 
 ### Requirements
 
-- An ESP32 DevKit V1 connected with a USB data cable.
-- The IkoDECK repository.
-- [PlatformIO IDE for Visual Studio Code](https://docs.platformio.org/en/stable/integration/ide/pioide.html), which includes PlatformIO Core, or [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html) installed separately.
+- Windows 10 or later (the current key-launch and audio-control code uses Windows APIs)
+- Python 3.10 or later
+- USB data cable for the ESP32
+- USB-to-serial driver appropriate for the USB bridge on the ESP32 board
 
-### Build and Upload
+### Install dependencies and launch
 
-Open a terminal in the `firmware/IkoDECK/` directory. Build the project and upload the firmware:
+Open a terminal in `desktop/` and run:
+
+```powershell
+python -m pip install -r requirement.txt
+python GUI.py
+```
+
+There is no packaged installer or standalone executable yet. `GUI.py` is the graphical application entry point; `main.py` is not.
+
+### Connect the deck
+
+On the Setup page, use **Auto find**, or refresh and select the ESP32 serial port manually, then connect. Communication uses 115200 baud. If Windows does not show a serial port, verify the USB cable supports data and install the board's USB-serial driver.
+
+## ESP32 firmware installation
+
+### Requirements
+
+- DOIT ESP32 DevKit V1 / ESP-WROOM-32 board
+- USB data cable
+- Repository checkout
+- PlatformIO Core or PlatformIO IDE for Visual Studio Code
+
+### Build and upload
+
+Open a terminal in `firmware/IkoDECK/` and run:
 
 ```sh
 pio run
 pio run -t upload
 ```
 
-The project configuration selects the DOIT ESP32 DevKit V1 board and Arduino framework. PlatformIO may select the serial port automatically. If it does not, list the available ports and specify the board's port (replace `COM3` with the port shown on your computer):
+If PlatformIO does not select the port automatically, list ports and provide the ESP32 port:
 
 ```sh
 pio device list
 pio run -t upload --upload-port COM3
 ```
 
-### Serial Monitor
-
-To view firmware output after upload, run:
+View serial output with:
 
 ```sh
 pio device monitor -b 115200
 ```
 
-The [wiring guide](../assembly/wiring-guide.md) lists the current GPIO assignments. The [communication protocol](../architecture/communication-protocol.md) describes the serial messages exchanged with the desktop application.
+Use the [wiring guide](../assembly/wiring-guide.md) for the current prototype pin assignments. For first connection and image upload, see the [user guide](user-guide.md); protocol details are in the [communication protocol](../architecture/communication-protocol.md).
