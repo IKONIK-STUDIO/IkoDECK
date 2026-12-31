@@ -65,6 +65,7 @@ void Buttons::update() {
     }
 }
 
+// Return the current button state
 bool Buttons::isPressed(int buttonNumber) {
     if (buttonNumber < 1 || buttonNumber > 6) return false; // Valid button numbers: 1-6
 

@@ -1,5 +1,7 @@
-// Include Arduino and standard libraries
+// Include Arduino Library
 #include <Arduino.h>
+
+// Include libraries
 #include <cstring>
 
 // Include the project header files

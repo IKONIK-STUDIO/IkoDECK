@@ -1,5 +1,7 @@
-// Include Arduino and standard libraries
+// Include Arduino Library
 #include <Arduino.h>
+
+// Include libraries
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
@@ -112,14 +114,17 @@ void ImageManager::abortImageTransfer() {
 }
 
 void ImageManager::displayAllImages(Display& display) {
+    // Declare the variables
     char fileName[32];
     uint8_t* buffer = nullptr;
     uint16_t* pixelData = nullptr;
     size_t fileSize = 0;
 
-    display.clearScreen(1);
+    display.clearScreen(1); // Fill the screen with black
 
+    // Do it 6 times for the 6 pictures
     for (int j = 0; j < 6; j++) {
+        // Set the filename
         snprintf(
             fileName,
             sizeof(fileName),
@@ -127,30 +132,33 @@ void ImageManager::displayAllImages(Display& display) {
             static_cast<unsigned>(j + 1)
         );
 
-        if (!storage.readFile(fileName, buffer, fileSize)){
-            return;
-        }
+        // Read the file to buffer
+        if (!storage.readFile(fileName, buffer, fileSize)) return;
 
+        // Free the buffer if image is corrupted
         if (fileSize != IMAGE_DATA_SIZE) {
             free(buffer);
             return;
         }
 
-        pixelData = static_cast<uint16_t*>(malloc(IMAGE_DATA_SIZE));
+        pixelData = static_cast<uint16_t*>(malloc(IMAGE_DATA_SIZE)); // Memory allocation
 
+        // Free the memory if it didn't allocate
         if (pixelData == nullptr) {
             free(buffer);
             return;
         }
 
+        // Copy the file from buffer to pixelData
         for (size_t i = 0; i < IMAGE_DATA_SIZE / 2; i++) {
             uint16_t pixel = (static_cast<uint16_t>(buffer[i * 2]) << 8) | buffer[i * 2 + 1];
 
             pixelData[i] = pixel;
         }
 
-        display.drawPicture(j + 1, pixelData);
+        display.drawPicture(j + 1, pixelData); // Draw the picture on screen
         
+        // Free the memory
         free(pixelData);
         pixelData = nullptr;
 

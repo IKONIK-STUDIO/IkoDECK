@@ -1,5 +1,7 @@
-// Include Arduino and storage libraries
+// Include the Arduino Library
 #include <Arduino.h>
+
+// Include libraries
 #include <SD.h>
 #include <SPI.h>
 #include <sd_diskio.h>

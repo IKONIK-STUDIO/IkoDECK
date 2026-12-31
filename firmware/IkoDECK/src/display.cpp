@@ -1,9 +1,9 @@
-// Include the TFT display library
+// Include libraries
 #include <TFT_eSPI.h>
-#include "config.h"
 
 // Include the display class declaration
 #include "display.h"
+#include "config.h"
 
 // Initialize the TFT display and set its rotation
 void Display::initializeDisplay() {
@@ -16,6 +16,7 @@ void Display::initializeDisplay() {
 }
 
 void Display::clearScreen(uint8_t color) {
+    // Fill the screen with the selected color
     switch (color) {
         case 1:
             tft.fillScreen(TFT_BLACK);
@@ -55,9 +56,11 @@ void Display::clearScreen(uint8_t color) {
 }
 
 void Display::drawPicture(uint8_t pictureNum, const uint16_t* imageData) {
+    // Declare the position variables
     int32_t x;
     int32_t y;
 
+    // Set the position variables
     switch (pictureNum) {
         case 1:
             x = 7; y = 11;
@@ -87,6 +90,7 @@ void Display::drawPicture(uint8_t pictureNum, const uint16_t* imageData) {
             return;
     }
 
+    // Draw the image to the given positions
     tft.pushImage(x, y, 131, 131, imageData);
 }
 

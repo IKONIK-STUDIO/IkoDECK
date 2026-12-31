@@ -17,6 +17,7 @@ Buttons buttons;
 SerialProtocol serialProtocol;
 ImageManager imageManager(storage);
 
+// Declare the variables
 int lastRotaryEncoder1Position = 0;
 int lastRotaryEncoder2Position = 0;
 bool lastRotaryEncoder1ButtonPressed = false;
@@ -45,21 +46,23 @@ void setup() {
         return;
     }
 
-    display.clearScreen(1);
+    display.clearScreen(1); // Fill the screen with black
+
+    // Check the file structure
     if (storage.checkSDCardFileStructure()) {
         imageManager.displayAllImages(display);
     }
 }
 
 void loop() {
-    serialProtocol.checkSerial(imageManager, display);
+    serialProtocol.checkSerial(imageManager, display); // Check the serial for new messages
 
-    if (serialProtocol.isUpdateActive() || !serialProtocol.isInitialized()) {
-        return;
-    }
+    // Return to the start of the code if the IkoDECK is not initialized or an update is active
+    if (serialProtocol.isUpdateActive() || !serialProtocol.isInitialized()) return;
 
-    rotaryEncoders.update();
+    rotaryEncoders.update(); // Read the position of the encoders
 
+    // Send a serial message if the encoder position changed
     if (rotaryEncoders.getEncoder1Position() != lastRotaryEncoder1Position) {
         serialProtocol.sendPotentiometerValue(1, rotaryEncoders.getEncoder1Position());
         lastRotaryEncoder1Position = rotaryEncoders.getEncoder1Position();
@@ -69,6 +72,7 @@ void loop() {
         lastRotaryEncoder2Position = rotaryEncoders.getEncoder2Position();
     }
 
+    // Send a serial message if the encoder position changed
     if (rotaryEncoders.isEncoder1Pressed() != lastRotaryEncoder1ButtonPressed && !lastRotaryEncoder1ButtonPressed) {
         serialProtocol.sendPotentiometerButtonPress(1);
     }
@@ -76,11 +80,13 @@ void loop() {
         serialProtocol.sendPotentiometerButtonPress(2);
     }
     
+    // Send a serial message if the encoder button is pressed
     lastRotaryEncoder1ButtonPressed = rotaryEncoders.isEncoder1Pressed();
     lastRotaryEncoder2ButtonPressed = rotaryEncoders.isEncoder2Pressed();
 
-    buttons.update();
+    buttons.update(); // Update the button states
 
+    // Check if the button states are the same, and send a serial message if not
     for (int buttonNumber = 1; buttonNumber <= 6; buttonNumber++) {
         bool isPressed = buttons.isPressed(buttonNumber);
         int buttonIndex = buttonNumber - 1;
