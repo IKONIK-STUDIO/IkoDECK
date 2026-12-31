@@ -27,33 +27,37 @@ from core.volume import change_volume, toggle_mute, get_volume
 from core.volume_osd import VolumeOSD
 
 
+# ---------- Brand ----------
 
 BRAND_BLUE = "#00A3E8"
 WHITE = "#FFFFFF"
 BLACK = "#000000"
+
 ASSETS = Path(__file__).resolve().parent / "assets"
 LOGO_PATH = ASSETS / "iko the engineer logo.png"
+PFP_PATH = ASSETS / "iko the engineer pfp.png"
+DECK_ICON_PATH = ASSETS / "ikodeck-icon-small.png"
 
 STYLE = f"""
 QWidget {{
     background-color: {BRAND_BLUE};
     color: {WHITE};
-    font-family: 'Comic Sans MS';
-    font-size: 15;
+    font-family: Arial;
+    font-size: 15px;
 }}
-QLable#title {{
+QLabel#title {{
     font-family: 'Comic Sans MS';
     font-size: 30px;
-    font-wieght: bold;
+    font-weight: bold;
 }}
 QLabel#deckbox {{
     font-family: 'Comic Sans MS';
     font-size: 22px;
-    font-wieght: bold;
+    font-weight: bold;
     border: 2px solid {WHITE};
     padding: 10px 16px;
 }}
-QLabel#Box {{
+QLabel#box {{
     border: 1px solid {WHITE};
     padding: 8px;
 }}
@@ -85,7 +89,6 @@ QPushButton:disabled, QToolButton:disabled {{
 QPushButton#nav {{
     text-align: left;
     padding: 10px 14px;
-    min.width: 120px;
 }}
 QPushButton#nav:checked {{
     border: 3px solid {WHITE};
@@ -96,7 +99,7 @@ QComboBox, QLineEdit, QListWidget, QPlainTextEdit {{
     border: 1px solid {WHITE};
     padding: 4px;
 }}
-QComboBox, QAbstractItemView {{
+QComboBox QAbstractItemView {{
     background-color: {BRAND_BLUE};
     color: {WHITE};
     border: 1px solid {WHITE};
@@ -108,53 +111,44 @@ QListWidget::item:selected {{
     color: {BRAND_BLUE};
 }}
 QPlainTextEdit#terminal {{
-    font-family: 'Coimc Sans MS';
+    font-family: Consolas;
     font-size: 14px;
 }}
 QDialog, QMessageBox {{
-    backqround-color: {BRAND_BLUE};
+    background-color: {BRAND_BLUE};
 }}
 """
+
 
 def image_filter() -> str:
     patterns = " ".join(f"*{ext}" for ext in sorted(ALLOWED_EXTENSION))
     return f"Supported images ({patterns})"
 
-#Button actions
+
+# ---------- Button actions (used when a key has no binding) ----------
 
 def action_1():
     subprocess.Popen(["notepad.exe"])
-    print("Button 1 works")
+
 
 def action_2():
     print("Button 2 works")
 
-def action_3():
-    print("Button 3 works")
-
-def action_4():
-    print("Button 4 works")
-
-def action_5():
-    print("Button 5 works")
-
-def action_6():
-    print("Button 6 works")
 
 ACTIONS = {
     1: action_1,
     2: action_2,
-    3: action_3,
-    4: action_4,
-    5: action_5,
-    6: action_6,
 }
+
+
+# ---------- Background workers ----------
 
 class FindWorker(QThread):
     found = Signal(object)
 
     def run(self):
         self.found.emit(find_deck())
+
 
 class UpdateWorker(QThread):
     succeeded = Signal()
@@ -174,12 +168,16 @@ class UpdateWorker(QThread):
             self.failed.emit(f"{type(e).__name__}: {e}")
 
 
+# ---------- Widgets ----------
+
 class EncoderDial(QWidget):
+    """Circle that shows the value an encoder is sending, as in the design."""
+
     def __init__(self, text: str):
         super().__init__()
         self.setFixedSize(150, 150)
         self.text = text
-    
+
     def set_text(self, text: str):
         self.text = text
         self.update()
@@ -199,34 +197,65 @@ class EncoderDial(QWidget):
         p.drawText(self.rect(), Qt.AlignCenter, self.text)
         p.end()
 
+
+# ---------- Main window ----------
+
 class DebugWindow(QMainWindow):
     TITLES = ["Setup", "Keys", "Debug"]
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("IkoDECk")
+        self.setWindowTitle("IkoDECK")
+        if PFP_PATH.is_file():
+            self.setWindowIcon(QIcon(str(PFP_PATH)))
         self.resize(1000, 700)
         self.setStyleSheet(STYLE)
 
+        # State
+        self.ser = None
+        self.worker = None
+        self.scanner = None
+        self.pictures = [None] * KEYS
+        self.bindings = load_bindings() or {}
+        self.encoder_last = {}
+        self.osd = VolumeOSD()  # keep a reference so the window stays alive
+
+        # Serial polling timer
         self.timer = QTimer(self)
         self.timer.setInterval(POLL_MS)
         self.timer.timeout.connect(self.poll_serial)
 
+        # ----- Header: character, deck icon, current page title -----
         logo = QLabel()
-        if LOGO_PATH.is_file():
-            logo.setPixmap(QPixmap(str(LOGO_PATH)).scaledToHeight(96, Qt.SmoothTransformation))
+        logo_file = LOGO_PATH if LOGO_PATH.is_file() else PFP_PATH
+        if logo_file.is_file():
+            logo.setPixmap(QPixmap(str(logo_file)).scaledToHeight(96, Qt.SmoothTransformation))
         else:
             logo.setText("Iko")
-        deck_logo = QLabel("IkoDECK")
+
+        deck_logo = QLabel()
         deck_logo.setObjectName("deckbox")
+        if DECK_ICON_PATH.is_file():
+            deck_logo.setPixmap(QPixmap(str(DECK_ICON_PATH)).scaledToHeight(96, Qt.SmoothTransformation))
+        else:
+            deck_logo.setText("IkoDECK")
+
         self.title = QLabel("Setup")
         self.title.setObjectName("title")
 
+        header = QHBoxLayout()
+        header.addWidget(logo)
+        header.addWidget(deck_logo)
+        header.addStretch(1)
+        header.addWidget(self.title)
+
+        # ----- Pages -----
         self.stack = QStackedWidget()
         self.stack.addWidget(self._setup_page())
         self.stack.addWidget(self._keys_page())
         self.stack.addWidget(self._debug_page())
 
+        # ----- Left navigation -----
         nav_col = QVBoxLayout()
         self.nav_buttons: list[QPushButton] = []
         group = QButtonGroup(self)
@@ -238,36 +267,36 @@ class DebugWindow(QMainWindow):
             group.addButton(btn)
             self.nav_buttons.append(btn)
             nav_col.addWidget(btn)
-            self.nav_buttons.append(btn)
-            nav_col.addWidget(btn)
         nav_col.addStretch(1)
 
         body = QHBoxLayout()
         body.addLayout(nav_col)
         body.addWidget(self.stack, 1)
 
-        root = QHBoxLayout()
+        root = QVBoxLayout()
         root.addLayout(header)
-        root.addWidget(body, 1)
+        root.addLayout(body, 1)
 
         central = QWidget()
         central.setLayout(root)
         self.setCentralWidget(central)
 
+        # ----- Initial state -----
         self.show_page(0)
         self.refresh_ports()
         for n in range(1, KEYS + 1):
-            self.refresh_key_titles(n)
+            self.refresh_key_title(n)
         self.update_send_button()
 
         for key, path in sorted(self.bindings.items()):
-            self.log_line(f"Loaded bindings: key {key} -> {path}")
+            self.log_line(f"Loaded binding: key {key} -> {path}")
 
         try:
             self.dial1.set_text(f"{round(get_volume() * 100)}%")
         except Exception:
             pass
 
+    # ----- Page builders -----
 
     def _setup_page(self) -> QWidget:
         page = QFrame()
@@ -285,7 +314,7 @@ class DebugWindow(QMainWindow):
 
         self.port_box = QComboBox()
         self.port_list = QListWidget()
-        self.port_list.itemClicked.connect(lambda item: self._select_port(item.text()))
+        self.port_list.itemClicked.connect(lambda item: self.select_port(item.text()))
         refresh_btn = QPushButton("Refresh ports")
 
         layout.addLayout(row)
@@ -305,15 +334,15 @@ class DebugWindow(QMainWindow):
         layout = QVBoxLayout(page)
 
         grid = QGridLayout()
-        self.keys_buttons: list[QToolButton] = []
+        self.key_buttons: list[QToolButton] = []
         for n in range(1, KEYS + 1):
             btn = QToolButton()
             btn.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
             btn.setIconSize(QSize(96, 96))
             btn.setMinimumSize(190, 170)
-            btn.clicked.connect(lambda checked=False, k=n: self.open_picture_digialog(k))
-            self.keys_buttons.append(btn)
-            row, col = divmod(n - 1 , 3)
+            btn.clicked.connect(lambda checked=False, k=n: self.open_picture_dialog(k))
+            self.key_buttons.append(btn)
+            row, col = divmod(n - 1, 3)
             grid.addWidget(btn, row, col)
 
         self.dial1 = EncoderDial("--%")
@@ -333,7 +362,7 @@ class DebugWindow(QMainWindow):
 
     def _debug_page(self) -> QWidget:
         page = QFrame()
-        self.setObjectName("panel")
+        page.setObjectName("panel")
         layout = QVBoxLayout(page)
 
         row = QHBoxLayout()
@@ -354,7 +383,7 @@ class DebugWindow(QMainWindow):
         bottom.addStretch(1)
         bottom.addWidget(save_btn)
         bottom.addWidget(clear_btn)
-        
+
         layout.addLayout(row)
         layout.addWidget(self.log, 1)
         layout.addLayout(bottom)
@@ -365,6 +394,8 @@ class DebugWindow(QMainWindow):
         clear_btn.clicked.connect(self.log.clear)
         return page
 
+    # ----- Navigation and logging -----
+
     def show_page(self, index: int):
         self.stack.setCurrentIndex(index)
         self.title.setText(self.TITLES[index])
@@ -372,6 +403,8 @@ class DebugWindow(QMainWindow):
 
     def log_line(self, text: str):
         self.log.appendPlainText(text)
+
+    # ----- Ports and connection -----
 
     def refresh_ports(self):
         current = self.port_box.currentText()
@@ -384,7 +417,7 @@ class DebugWindow(QMainWindow):
         if idx >= 0:
             self.port_box.setCurrentIndex(idx)
 
-    def select_ports(self, name: str):
+    def select_port(self, name: str):
         idx = self.port_box.findText(name)
         if idx >= 0:
             self.port_box.setCurrentIndex(idx)
@@ -411,7 +444,7 @@ class DebugWindow(QMainWindow):
         if self.ser:
             self.log_line("Already connected")
             return
-        self.log_line("Scanning for IkoDECK (this might take a few seconds)...")
+        self.log_line("Scanning for IkoDECK (this can take a few seconds)...")
         self.auto_find_btn.setEnabled(False)
         self.connect_btn.setEnabled(False)
         self.scanner = FindWorker()
@@ -423,23 +456,23 @@ class DebugWindow(QMainWindow):
         self.connect_btn.setEnabled(True)
         if ser is None:
             self.log_line("No IkoDECK found")
-            QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable (it must support data transfare)")
+            QMessageBox.warning(self, "Not found", "No IkoDECK found. Check the cable and drivers.")
             return
         self.ser = ser
         self.finish_connect(ser.port)
 
     def finish_connect(self, port):
-        self.ser.timeout=IDLE_TIMEOUT
+        self.ser.timeout = IDLE_TIMEOUT
         self.encoder_last.clear()
         self.status_label.setText(f"Connected: {port}")
-        self.connect_btn.setText("Disconnected")
+        self.connect_btn.setText("Disconnect")
         self.log_line(f"Connected to {port} at {BAUD} baud")
         self.timer.start()
         self.update_send_button()
 
     def disconnect_port(self):
         if self.worker is not None:
-            self.log_line("Cannot disconnect while update is running")
+            self.log_line("Cannot disconnect while an update is running")
             return
         self.timer.stop()
         if self.ser:
@@ -450,23 +483,31 @@ class DebugWindow(QMainWindow):
         self.log_line("Disconnected")
         self.update_send_button()
 
+    # ----- Keys and pictures -----
+
     def refresh_key_title(self, n: int):
         btn = self.key_buttons[n - 1]
         path = self.pictures[n - 1]
+
         if path and Path(path).is_file():
+            btn.setIcon(QIcon(str(path)))
+        else:
             btn.setIcon(QIcon())
+
         if n in self.bindings:
             name = Path(self.bindings[n]).stem
         elif n in ACTIONS:
             name = "Default"
         else:
             name = "No action"
-            btn.setText(f"Key {n}\n{name}")
 
-    def open_picture_dialog(self, n:int):
+        btn.setText(f"Key {n}\n{name}")
+
+    def open_picture_dialog(self, n: int):
         dlg = QDialog(self)
         dlg.setWindowTitle(f"Key {n} picture")
         layout = QVBoxLayout(dlg)
+
         preview = QLabel()
         preview.setObjectName("preview")
         preview.setFixedSize(131, 131)
@@ -496,17 +537,17 @@ class DebugWindow(QMainWindow):
             if not file:
                 return
             try:
-                self.picture[n - 1] = str(upload_picture(file))
+                self.pictures[n - 1] = str(upload_picture(file))
             except Exception as e:
                 QMessageBox.critical(dlg, "Picture error", f"{type(e).__name__}: {e}")
                 return
-            self.log_line(f"Key {n} picture removed")
+            self.log_line(f"Key {n} picture set: {Path(file).name}")
             self.refresh_key_title(n)
             show_preview()
-            dlg.exec
+            self.update_send_button()
 
         def delete():
-            self.picture[n - 1] = None
+            self.pictures[n - 1] = None
             self.log_line(f"Key {n} picture removed")
             self.refresh_key_title(n)
             show_preview()
@@ -519,6 +560,7 @@ class DebugWindow(QMainWindow):
         dlg.exec()
 
     def blank_picture(self) -> Path:
+        """A black key image, used for keys that have no picture."""
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
         path = IMAGES_DIR / "blank.png"
         if not path.is_file():
@@ -534,7 +576,7 @@ class DebugWindow(QMainWindow):
             return
 
         paths: list[Path] = []
-        for n in enumerate(self.send_pictures, start=1):
+        for n, stored in enumerate(self.pictures, start=1):
             if stored and Path(stored).is_file():
                 paths.append(Path(stored))
             else:
@@ -542,36 +584,52 @@ class DebugWindow(QMainWindow):
                 paths.append(self.blank_picture())
 
         self.timer.stop()
-        self.ser.timeout = IDLE_TIMEOUT
+        self.ser.timeout = UPDATE_TIMEOUT
         self.log_line("TX: STREAM_DECK_UPDATE + 6 pictures")
+
         self.worker = UpdateWorker(self.ser, paths)
-        self.worker.succeeded.connect(self.log_line)
+        self.worker.line.connect(self.log_line)
         self.worker.succeeded.connect(lambda: self.log_line("Update finished"))
-        self.worker.failed.connect(self.log_line(f"ERROR: {msg}"))
+        self.worker.failed.connect(lambda msg: self.log_line(f"ERROR: {msg}"))
         self.worker.finished.connect(self.on_worker_finished)
         self.update_send_button()
         self.worker.start()
 
-    def on_workef_finished(self):
+    def on_worker_finished(self):
         self.worker = None
         if self.ser:
             self.ser.timeout = IDLE_TIMEOUT
             self.timer.start()
         self.update_send_button()
 
+    # ----- Commands -----
+
     def send_raw(self):
         text = self.raw_input.text().strip()
         if not text:
             return
 
-        if text.lower().startswith("connect_key_press"):
+        # connect_KEY_PRESS_n->path binds a program to a key
+        if text.lower().startswith("connect_key_press_"):
             self.connect_key(text)
             self.raw_input.clear()
             return
 
-        if not self.ser:
+        # KEY_PRESS_n runs the key locally, like a real press
+        key = parse_key_press(text)
+        if key is not None:
             self.log_line(f"CMD: {text}")
+            self.handle_key_press(key, "command")
             self.raw_input.clear()
+            return
+
+        # Anything else goes to the deck as a raw line
+        if not self.ser:
+            self.log_line("Not connected")
+            return
+        self.ser.write((text + "\n").encode("ascii", errors="replace"))
+        self.log_line(f"TX: {text}")
+        self.raw_input.clear()
 
     def connect_key(self, text: str):
         parsed = parse_connect(text)
@@ -587,9 +645,10 @@ class DebugWindow(QMainWindow):
             return
         self.bindings[key] = path
         save_bindings(self.bindings)
-        self.refresh_key_tile(key)
+        self.refresh_key_title(key)
         self.log_line(f"Bound key {key} -> {path}")
 
+    # ----- Serial input -----
 
     def poll_serial(self):
         if not self.ser:
@@ -614,9 +673,9 @@ class DebugWindow(QMainWindow):
         self.log_line(f"KEY {key} pressed ({source})")
 
         try:
-            if key in self.bindings:
+            if key in self.bindings:          # user binding first
                 os.startfile(self.bindings[key])
-            elif key in ACTIONS:
+            elif key in ACTIONS:              # default action
                 ACTIONS[key]()
             else:
                 self.log_line(f"No action set for key {key}")
@@ -633,13 +692,14 @@ class DebugWindow(QMainWindow):
         try:
             if kind == "press":
                 self.log_line(f"ENCODER {n} button pressed")
-                if n == 1:
+                if n == 1:                       # encoder 1 mutes/unmutes
                     muted = toggle_mute()
                     self.log_line(f"Output {'muted' if muted else 'unmuted'}")
                     self.dial1.set_text("Muted" if muted else f"{round(get_volume() * 100)}%")
                     self.osd.show_level(get_volume(), muted)
                 return True
 
+            # The DECK sends the absolute position, so compare with the last one
             last = self.encoder_last.get(n)
             self.encoder_last[n] = position
             if n == 2:
@@ -652,7 +712,7 @@ class DebugWindow(QMainWindow):
             if delta == 0:
                 return True
             self.log_line(f"ENCODER {n} turned {delta:+d}")
-            if n == 1:
+            if n == 1:                           # encoder 1 controls volume
                 level = change_volume(delta)
                 self.log_line(f"Volume {round(level * 100)}%")
                 self.dial1.set_text(f"{round(level * 100)}%")
@@ -661,6 +721,7 @@ class DebugWindow(QMainWindow):
             self.log_line(f"Encoder {n} failed: {type(e).__name__}: {e}")
         return True
 
+    # ----- Saving and closing -----
 
     def save_log(self):
         path = dump_to_file("GUI log", self.log.toPlainText())
